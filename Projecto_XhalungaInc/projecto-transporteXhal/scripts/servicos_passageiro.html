@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serviços para Passageiros</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<header>
+<h1>Serviços para Passageiros</h1>
+</header>
+<main>
+<section id="servicos-passageiro">
+<h2>Adesão a Rotas</h2>
+<form id="form-adesao-rota">
+<label for="rota_id">Rota:</label>
+<select id="rota_id" name="rota_id"></select>
+
+<button type="submit">Aderir</button>
+</form>
+
+<h2>Avaliação de Serviços</h2>
+<form id="form-avaliacao-servico">
+<label for="viagem_id">Viagem:</label>
+<select id="viagem_id" name="viagem_id"></select>
+
+<label for="avaliacao_motorista">Avaliação do Motorista:</label>
+<input type="text" id="avaliacao_motorista" name="avaliacao_motorista">
+
+<label for="avaliacao_cobrador">Avaliação do Cobrador:</label>
+<input type="text" id="avaliacao_cobrador" name="avaliacao_cobrador">
+
+<label for="avaliacao_viatura">Avaliação da Viatura:</label>
+<input type="text" id="avaliacao_viatura" name="avaliacao_viatura">
+
+<label for="avaliacao_via">Avaliação da Via:</label>
+<input type="text" id="avaliacao_via" name="avaliacao_via">
+
+<label for="avaliacao_policia">Avaliação da Polícia:</label>
+<input type="text" id="avaliacao_policia" name="avaliacao_policia">
+
+<button type="submit">Avaliar</button>
+</form>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            // Carregar opções de rotas e viagens dinamicamente
+            $.ajax({
+                type: 'GET',
+                url: 'get_rotas.php',
+                success: function(data) {
+                    var rotas = JSON.parse(data);
+                    rotas.forEach(function(rota) {
+                        $('#rota_id').append('<option value="' + rota.id + '">' + rota.provincia + ' - ' + rota.cidade + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar rotas.');
+                }
+            });
+
+            $.ajax({
+                type: 'GET',
+                url: 'get_viagens.php',
+                success: function(data) {
+                    var viagens = JSON.parse(data);
+                    viagens.forEach(function(viagem) {
+                        $('#viagem_id').append('<option value="' + viagem.id + '">' + viagem.viatura + ' - ' + viagem.hora_partida + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar viagens.');
+                }
+            });
+
+            // Submeter formulário de adesão a rota
+            $('#form-adesao-rota').on('submit', function(event
+
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'adesao_rota.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao aderir à rota.');
+                    }
+                });
+            });
+
+            // Submeter formulário de avaliação de serviço
+            $('#form-avaliacao-servico').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'avaliacao_servico.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao avaliar o serviço.');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<?php
+
+include("bancoDadosConect.php");
+
+function verificarNivelEstoque($limite) {
+    global $conexao;
+    $sql = "SELECT nome, quantidade FROM produtos WHERE quantidade < $limite";
+
+    $result = $conexao->query($sql);
+
+    if($result->num_rows > 0) {
+        while($row = $result->fetch_assoc()) {
+            echo "Alerta: O produto " . $row['nome'] . " esta com estoque baixo! <br>  Quantidade Atual: "  . "<div id='verEstoque'>" . $row['quantidade'] . "</div>" . "<br>";
+
+        }
+    } else {
+        echo "Todos os produtos estao com estoque adequado. <br>";
+    }
+}
+ // Definir o limite do estoque baixo
+
+ $limiteEstoqueBaixo = 10;
+ verificarNivelEstoque($limiteEstoqueBaixo);
+
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <?php
+
+$incluirEstilos = true;
+
+   if($incluirEstilos) {
+    echo "<link rel='stylesheet' type='text/css' href='menu2.css'>";
+   }
+
+?>
+
+</head>
+<body>
+
+<h1> Verificar Estoque </h1>
+
+<?php
+
+verificarNivelEstoque(10);
+
+?>
+
+
+
+    
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    </head>
+    <body>
+     <div id="map" style="height: 400px; width: 100%;"></div>
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+<script>
+    function initMap() {
+        const map = new google.maps.Map(document.getElementById('map'), {
+            zoom: 10,
+            center: { lat: -23.55052, lng: -46.633308 } // Exemplo: São Paulo
+        });
+
+        const rotaCoordinates = [
+            { lat: -23.55052, lng: -46.633308 }, // Origem
+            { lat: -23.561414, lng: -46.655881 } // Destino
+        ];
+
+        const rotaPath = new google.maps.Polyline({
+            path: rotaCoordinates,
+            geodesic: true,
+            strokeColor: '#FF0000',
+            strokeOpacity: 1.0,
+            strokeWeight: 2
+        });
+
+        rotaPath.setMap(map);
+    }
+
+    window.onload = initMap;
+</script>
+    </body>
+</html>

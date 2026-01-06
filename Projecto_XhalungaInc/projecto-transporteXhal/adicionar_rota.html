@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Gestão de Transporte</title>
+    <script>
+        // Função para atualizar as cidades de acordo com a província selecionada
+        function updateCities() {
+            var provincia = document.getElementById('provincia').value;
+            var cidadeSelect = document.getElementById('cidade');
+            var nomeRotaSelect = document.getElementById('nome_rota');
+
+            // Limpar as opções anteriores
+            cidadeSelect.innerHTML = '';
+            nomeRotaSelect.innerHTML = '';
+
+            // Exibir cidades baseadas na província selecionada
+            let cidades = [];
+            let rotas = [];
+
+            switch (provincia) {
+                case 'MP': // Maputo Provincia
+                    cidades = ['Matola', 'Boane', 'Malhapsene', 'Mozal'];
+                    rotas = [
+                        {label: 'Matola Gare - Zimpeto', value: 'Matola Gare - Zimpeto'},
+                        {label: 'Zimpeto - Matola Gare', value: 'Zimpeto - Matola Gare'},
+                        {label: 'Malhapsene - Zimpeto', value: 'Malhapsene - Zimpeto'},
+                        {label: 'Zimpeto - Malhapsene', value: 'Zimpeto - Malhapsene'},
+                        {label: 'Mozal - Zimpeto', value: 'Mozal - Zimpeto'},
+                        {label: 'Zimpeto - Mozal', value: 'Zimpeto - Mozal'}
+                    ];
+                    break;
+
+                case 'MC': // Maputo Cidade
+                    cidades = ['Maputo', 'Zimpeto', 'Costa do Sol'];
+                    rotas = [
+                        {label: 'A.Voador - P. Combatentes', value: 'A.Voador - P. Combatentes'},
+                        {label: 'Zimpeto - A.Voador', value: 'Zimpeto - A.Voador'},
+                        {label: 'P. Combatentes - Museu', value: 'P. Combatentes - Museu'},
+                        {label: 'Museu - P. Combatentes', value: 'Museu - P. Combatentes'},
+                        {label: 'P. Combatentes - Zimpeto', value: 'P. Combatentes - Zimpeto'}
+                    ];
+                    break;
+
+                case 'GZ': // Gaza
+                    cidades = ['Xai-Xai', 'Bilene'];
+                    rotas = [
+                        {label: 'Xai-Xai - Bilene', value: 'Xai-Xai - Bilene'},
+                        {label: 'Bilene - Xai-Xai', value: 'Bilene - Xai-Xai'}
+                    ];
+                    break;
+
+                case 'IB': // Inhambane
+                    cidades = ['Inhambane', 'Maxixe'];
+                    rotas = [
+                        {label: 'Inhambane - Maxixe', value: 'Inhambane - Maxixe'},
+                        {label: 'Maxixe - Inhambane', value: 'Maxixe - Inhambane'}
+                    ];
+                    break;
+
+                // Adicione outros casos para as províncias restantes
+
+                default:
+                    cidades = [];
+                    rotas = [];
+                    break;
+            }
+
+            // Atualizar as opções de cidade
+            cidades.forEach(function(cidade) {
+                var option = document.createElement('option');
+                option.value = cidade;
+                option.textContent = cidade;
+                cidadeSelect.appendChild(option);
+            });
+
+            // Atualizar as rotas
+            rotas.forEach(function(rota) {
+                var option = document.createElement('option');
+                option.value = rota.value;
+                option.textContent = rota.label;
+                nomeRotaSelect.appendChild(option);
+            });
+
+            // Mostrar o campo de cidade se necessário
+            document.getElementById('cidade-container').style.display = cidades.length > 0 ? 'block' : 'none';
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container mt-5">
+        <h1 class="mb-4 text-center">Adicionar Nova Rota</h1>
+
+        <form action="adicionar_rota.php" method="POST">
+            <!-- Seção de Província -->
+            <div class="mb-3">
+                <label for="provincia" class="form-label">Provincia:</label>
+                <select name="provincia" id="provincia" class="form-control" onchange="updateCities()">
+                    <option value="MP">Maputo Provincia</option>
+                    <option value="MC">Maputo Cidade</option>
+                    <option value="GZ">Gaza</option>
+                    <option value="IB">Inhambane</option>
+                    <option value="SF">Sofala</option>
+                    <option value="MN">Manica</option>
+                    <option value="TT">Tete</option>
+                    <option value="ZB">Zambezia</option>
+                    <option value="NP">Nampula</option>
+                    <option value="NI">Niassa</option>
+                    <option value="CD">Cabo Delgado</option>
+                </select>
+            </div>
+
+            <!-- Seção de Cidade (será exibida dinamicamente) -->
+            <div class="mb-3" id="cidade-container" style="display: none;">
+                <label for="cidade" class="form-label">Cidade / Vila / Distrito / Localidade / Bairro:</label>
+                <select name="cidade" id="cidade" class="form-control" required>
+                    <!-- As opções serão populadas dinamicamente -->
+                </select>
+            </div>
+
+            <!-- Seção de Cor da Faixa -->
+            <div class="mb-3">
+                <label for="cor_faixa" class="form-label">Cor da Faixa:</label>
+                <input type="color" name="cor_faixa" id="cor_faixa" class="form-control">
+            </div>
+
+            <!-- Seção de Partida -->
+            <div class="mb-3">
+                <label for="partida" class="form-label">Partida:</label>
+                <input type="text" id="partida" name="partida" class="form-control" required>
+            </div>
+
+            <!-- Seção de Destino -->
+            <div class="mb-3">
+                <label for="destino" class="form-label">Destino:</label>
+                <input type="text" id="destino" name="destino" class="form-control" required>
+            </div>
+
+            <!-- Seção de Rota -->
+            <div class="mb-3">
+                <label for="nome_rota" class="form-label">Selecione a Rota:</label>
+                <select name="nome_rota" id="nome_rota" class="form-select">
+                    <!-- As rotas serão populadas dinamicamente -->
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Adicionar Rota</button>
+        </form>
+
+    </div>
+
+</body>
+</html>

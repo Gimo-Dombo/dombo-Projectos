@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotações de Moedas</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ 
+</head>
+<body>
+  <h1>Cotações de Moedas</h1>
+  <div class="search-container">
+    <input type="text" id="search" placeholder="Pesquise por código ou nome da moeda">
+    <button id="refresh">Atualizar Cotações</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Código da Moeda</th>
+        <th>Nome da Moeda</th>
+        <th>Valor em USD</th>
+        <th>Unidade</th>   
+      </tr>
+    </thead>
+    <tbody id="currencyTable">
+      <!-- Dados dinâmicos serão adicionados aqui -->
+    </tbody>
+  </table>
+  <div class="no-results" style="display: none;">Nenhum resultado encontrado.</div>
+
+  <script src="script1.js"></script>
+</body>
+</html>

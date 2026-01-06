@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alternar Visibilidade com jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div id="content">Este é o conteúdo que será ocultado ou mostrado.</div>
+    <button id="toggle-content">Alternar Visibilidade</button>
+    <script>
+        $(document).ready(function() {
+            $('#toggle-content').click(function() {
+                $('#content').toggle();
+            });
+        });
+    </script>
+</body>
+</html>

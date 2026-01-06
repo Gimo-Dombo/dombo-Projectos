@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<h1> Grafico de vendas </h1>
+<div class="table-border">
+
+    <table id="productTable">
+
+       <thead>
+        <tr>
+            <th> Produto </th>
+            <th> Janeiro </th>
+            <th> Fevereiro</th>
+            <th> Marco </th>
+            <th> Abril </th>
+            <th> Maio </th>
+            <th> Junho </th>
+            <th>Julho </th>
+            <th> Agosto  </th>
+            <th> Setembro </th>
+
+        </tr>
+       </thead>
+       <tbody>
+        <tr data-product="Computadores">
+             <td> Computadores</td>
+             <td> 20 </td>
+             <td> 30 </td>
+             <td> 25 </td>
+             <td> 27 </td>
+             <td> 50 </td>
+             <td> 60 </td>
+             <td> 55 </td>
+             <td> 40 </td>
+             <td> 65 </td>
+        </tr>
+        <tr data-product="Monitores">
+           <td> Monitores </td>
+           <td> 15 </td>
+           <td> 25 </td>
+           <td> 20 </td>
+           <td> 24 </td>
+           <td> 30 </td>
+           <td> 35 </td>
+           <td> 40 </td>
+           <td> 37 </td>
+           <td> 37 </td> 
+        </tr>
+        <tr data-product="Teclados">
+            <td> 50 </td>
+            <td> 45 </td>
+            <td> 55 </td>
+            <td> 50 </td>
+            <td> 70 </td>
+            <td> 80 </td>
+            <td> 70 </td>
+            <td> 80 </td>
+            <td> 80 </td>
+
+
+        </tr>
+        <tr data-product="Mouses">
+            <td> Mouses </td>
+            <td> 45 </td>
+            <td> 50 </td>
+            <td> 48 </td>
+            <td> 47 </td>
+            <td> 55 </td>
+            <td> 60 </td>
+            <td> 58 </td>
+            <td> 50 </td>
+            <td> 65 </td>
+            
+        </tr>
+        <tr data-product="Impressoras">
+            <td> Impressoras </td>
+            <td> 10 </td>
+            <td> 15 </td>
+            <td> 12 </td>
+            <td> 14 </td>
+            <td> 18 </td>
+            <td> 20 </td>
+            <td> 19 </td>
+            <td> 15 </td>
+            <td> 22 </td>
+
+
+        </tr>
+       </tbody>
+        
+    </table>
+
+</div>
+
+<canvas id="barChart" width="800" height="400"></canvas>
+<canvas id="pieChart" width="500" height="500">  </canvas>
+
+
+<script>
+
+// Definicao dos dados que brepresentao as vendas em cada mes do ano
+const data = {
+    'Computadores': [20, 30, 25, 27, 50, 60, 55, 40, 65],
+    'Monitores': [15, 25, 20, 24, 30, 35, 40, 37, 37],
+    'Teclados': [50, 45, 55, 50, 70, 80, 70, 80, 80],
+    'Mouses': [45, 50, 48, 47, 55, 60, 58, 50, 65],
+    'Impressoras': [10, 15, 12, 14 , 18, 20, 19, 15, 22]
+};
+
+// Desenhado o grafico de barras 
+function drawBarChart(product) {
+    const canvas = document.getElementById('barChart');
+    const ctx = canvas.getContext('2d');
+    const values = data [product];
+    const labels = ['Janeiro', 'Fevereiro', 'Marco', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro'];
+    const maxVal = Math.max(...values);
+
+    // Limpando o grafico
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Desenhado as eixos x e y
+    ctx.beginPath();
+    ctx.moveTo(50, 50);
+    ctx.lineTo(50, 350);
+    ctx.lineTo(50, y);
+    ctx.lineTo(750, 350);
+    ctx.stroke();
+
+    // Desenhado as linhas horizontais e os rotilos para do eixo y
+    for(let i = 0; i <= 10; i++) {
+
+        let y = 350 - (i * 30);
+        ctx.moveTo(45, y);
+        ctx.lineTo(50, y);
+        ctx.stroke();
+        ctx.fillText((maxVal / 10 * i).toFixed(0), 10, y + 5);
+
+    }
+
+    // Adicionando animacoes
+    for(let i = 0; i < values.length; i++ ) {
+
+        let x = 100 + i * 70 ;
+        let y = 350 - (values[i] / maxVal * 300);
+    }
+
+
+}
+
+function drawPieChart(product) {
+    for(let i = 0; i < values.length; i++) {
+        let x = 100 + i * 70;
+        let y = 350 -  (values [i] / maxVal * 300);
+        let height = 0;
+
+        (function animateBar () {
+            if (height < (350 - y)) {
+                height += 5;
+                ctx.fillstyle ='4b4b4b';
+                ctx.fillrRect (x - 20, y + height, 40, 5);
+                ctx.fillRect (x - 20, y + height - 6, 40, 5);
+                requestAnimationFrame (animateBar);
+
+            }
+        }();
+
+        ctx.fillStyle = 'black';
+        ctx.fillText(values[i], x - 10, y - 5);{
+
+
+        }
+        
+
+    }
+}
+
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Virtual</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script defer src="scripts.js"></script>
+    <style>
+     
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Loja Virtual</h1>
+        <input type="text" id="search" placeholder="Buscar produtos...">
+        <div class="cart-info">
+            <span id="cart-count">0</span> itens - R$ <span id="cart-total">0.00</span>
+        </div>
+    </header>
+    <main>
+        <div id="product-gallery"></div>
+    </main>
+    <div id="cart-details">
+        <h2>Carrinho</h2>
+        <ul id="cart-items"></ul>
+    </div>
+    <div id="notification"></div>
+    
+    <script>
+        $(document).ready(function () {
+            const products = [
+                { nome: "Produto 1", preco: 50, imagem: "img1.jpg" },
+                { nome: "Produto 2", preco: 80, imagem: "img2.jpg" },
+                { nome: "Produto 3", preco: 120, imagem: "img3.jpg" },
+                { nome: "Produto 4", preco: 40, imagem: "img4.jpg" },
+                { nome: "Produto 5", preco: 60, imagem: "img5.jpg" }
+            ];
+            
+            let cart = {};
+            
+            function renderProducts(filteredProducts = products) {
+                $('#product-gallery').html('');
+                filteredProducts.forEach((product, index) => {
+                    $('#product-gallery').append(`
+                        <div class="product" data-index="${index}">
+                            <img src="${product.imagem}" alt="${product.nome}">
+                            <h3>${product.nome}</h3>
+                            <p>R$ ${product.preco.toFixed(2)}</p>
+                            <button class="add-to-cart">Adicionar ao carrinho</button>
+                        </div>
+                    `);
+                });
+            }
+            
+            function updateCart() {
+                let cartCount = 0;
+                let cartTotal = 0;
+                $('#cart-items').html('');
+                for (let key in cart) {
+                    let item = cart[key];
+                    cartCount += item.qtd;
+                    cartTotal += item.qtd * item.preco;
+                    $('#cart-items').append(`
+                        <li class="cart-item">
+                            ${item.nome} - R$ ${item.preco.toFixed(2)} x ${item.qtd}
+                            <button class="increase" data-key="${key}">+</button>
+                            <button class="decrease" data-key="${key}">-</button>
+                        </li>
+                    `);
+                }
+                $('#cart-count').text(cartCount);
+                $('#cart-total').text(cartTotal.toFixed(2));
+                $('#cart-details').fadeIn();
+            }
+            
+            renderProducts();
+            
+            $(document).on('click', '.add-to-cart', function () {
+                const index = $(this).parent().data('index');
+                const product = products[index];
+                cart[product.nome] = cart[product.nome] || { ...product, qtd: 0 };
+                cart[product.nome].qtd++;
+                updateCart();
+                $('#notification').text(`Produto ${product.nome} adicionado!`).fadeIn().delay(2000).fadeOut();
+            });
+            
+            $(document).on('click', '.increase', function () {
+                cart[$(this).data('key')].qtd++;
+                updateCart();
+            });
+            
+            $(document).on('click', '.decrease', function () {
+                let key = $(this).data('key');
+                if (--cart[key].qtd <= 0) delete cart[key];
+                updateCart();
+            });
+            
+            $('#search').on('keyup', function () {
+                renderProducts(products.filter(p => p.nome.toLowerCase().includes($(this).val().toLowerCase())));
+            });
+        });
+    </script>
+</body>
+</html>

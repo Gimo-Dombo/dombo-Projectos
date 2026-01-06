@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação de Serviços</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Avaliação de Serviços</h1>
+<form id="form-avaliacao-servico" method="POST" action="avaliacao_servico.php">
+<label for="usuario_id">Usuário:</label>
+<select id="usuario_id" name="usuario_id"></select>
+
+<label for="tipo_avaliacao">Tipo de Avaliação:</label>
+<select id="tipo_avaliacao" name="tipo_avaliacao" required>
+<option value="motorista">Motorista</option>
+<option value="cobrador">Cobrador</option>
+<option value="veiculo">Veículo</option>
+<option value="via">Via</option>
+<option value="policia">Polícia</option>
+</select>
+
+<label for="id_avaliado">ID Avaliado:</label>
+<input type="text" id="id_avaliado" name="id_avaliado" required>
+
+<label for="nota">Nota:</label>
+<input type="number" id="nota" name="nota" min="1" max="5" required>
+
+<label for="comentario">Comentário:</label>
+<textarea id="comentario" name="comentario" required></textarea>
+
+<button type="submit">Enviar Avaliação</button>
+</form>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            // Carregar opções de usuários dinamicamente
+            $.ajax({
+                type: 'GET',
+                url: 'get_usuarios.php',
+                success: function(data) {
+                    var usuarios = JSON.parse(data);
+                    usuarios.forEach(function(usuario) {
+                        $('#usuario_id').append('<option value="' + usuario.id + '">' + usuario.nome + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar usuários.');
+                }
+            });
+
+            // Submeter formulário de avaliação de serviço
+            $('#form-avaliacao-servico').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'avaliacao_servico.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao enviar avaliação.');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

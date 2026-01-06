@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotações de Moedas</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        /* Global styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        #search {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px;
+            margin: 20px auto;
+            display: block;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        #refresh {
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 10px auto;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        #refresh:hover {
+            background-color: #45a049;
+        }
+        #noResults {
+            display: none;
+            color: red;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            text-align: left;
+            padding: 10px;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr.highlight {
+            background-color: #fffae6;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+            th, td {
+                padding: 8px;
+            }
+        }
+        @media (max-width: 480px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            #search {
+                font-size: 14px;
+            }
+            #refresh {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Cotações de Moedas</h1>
+    <input type="text" id="search" placeholder="Pesquise pelo código ou nome da moeda">
+    <button id="refresh">Atualizar Cotações</button>
+    <p id="noResults">Nenhuma moeda encontrada.</p>
+    <table id="currencyTable">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Valor em relação ao USD</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <script>
+        $(document).ready(function () {
+            const apiUrl = 'https://cdn.moeda.info/api/latest.json'; // API para buscar os dados
+
+            function fetchCurrencyData() {
+                $.ajax({
+                    url: apiUrl,
+                    method: 'GET',
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data && data.rates) {
+                            populateTable(data.rates);
+                        } else {
+                            alert('Os dados não foram encontrados. A API pode estar fora do ar.');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Erro:', error);
+                        alert('Erro ao buscar dados. Verifique sua conexão ou tente novamente mais tarde.');
+                    }
+                });
+            }
+
+            function populateTable(rates) {
+                const $tableBody = $('#currencyTable tbody');
+                $tableBody.empty();
+
+                const currencyNames = {
+                    USD: "Dólar Americano",
+                    MZN: "Metical Moçambicano",
+                    EUR: "Euro",
+                    GBP: "Libra Esterlina",
+                    ZAR: "Rand Sul-Africano"
+                };
+
+                $.each(rates, function (currencyCode, currencyValue) {
+                    const currencyName = currencyNames[currencyCode] || "Moeda Desconhecida";
+
+                    const isMetical = currencyCode === 'MZN';
+                    const isDollar = currencyCode === 'USD';
+
+                    $tableBody.append(`
+                        <tr class="${isMetical || isDollar ? 'highlight' : ''}">
+                            <td>${currencyCode}</td>
+                            <td>${currencyName}</td>
+                            <td>${currencyValue.toFixed(2)}</td>
+                        </tr>
+                    `);
+                });
+
+                $('#noResults').hide();
+            }
+
+            $('#search').on('input', function () {
+                const searchTerm = $(this).val().toLowerCase();
+                const $rows = $('#currencyTable tbody tr');
+
+                let hasResults = false;
+                $rows.each(function () {
+                    const currencyCode = $(this).find('td').eq(0).text().toLowerCase();
+                    const currencyName = $(this).find('td').eq(1).text().toLowerCase();
+
+                    if (currencyCode.includes(searchTerm) || currencyName.includes(searchTerm)) {
+                        $(this).show();
+                        hasResults = true;
+                    } else {
+                        $(this).hide();
+                    }
+                });
+
+                $('#noResults').toggle(!hasResults);
+            });
+
+            $('#refresh').on('click', function () {
+                fetchCurrencyData();
+            });
+
+            fetchCurrencyData();
+        });
+    </script>
+</body>
+</html>

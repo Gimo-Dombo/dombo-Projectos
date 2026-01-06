@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Rotas</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Cadastro de Rotas</h1>
+<form id="form-cadastro-rota" method="POST" action="cadastro_rota.php">
+<label for="partida">Partida:</label>
+<input type="text" id="partida" name="partida" required>
+
+<label for="destino">Destino:</label>
+<input type="text" id="destino" name="destino" required>
+
+<label for="paragens">Paragens (separadas por vírgula):</label>
+<input type="text" id="paragens" name="paragens" required>
+
+<button type="submit">Cadastrar</button>
+</form>
+<div id="map" style="height: 500px; width: 100%;"></div>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            $('#form-cadastro-rota').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'cadastro_rota.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                        plotRouteOnMap();
+                    },
+                    error: function() {
+                        alert('Erro ao cadastrar rota.');
+                    }
+                });
+            });
+
+            function plotRouteOnMap() {
+                var partida = $('#partida').val();
+                var destino = $('#destino').val();
+                var paragens = $('#paragens').val().split(',');
+
+                var directionsService = new google.maps.DirectionsService();
+                var directionsRenderer = new google.maps.DirectionsRenderer();
+                var map = new google.maps.Map(document.getElementById('map'), {
+                    zoom: 7,
+                    center: {lat: -25.9653, lng: 32.5832} // Coordenadas de Maputo
+                });
+                directionsRenderer.setMap(map);
+
+                var waypoints = paragens.map(function(paragem) {
+                    return {
+                        location: paragem.trim(),
+                        stopover: true
+                    };
+                });
+
+                var request = {
+                    origin: partida,
+                    destination: destino,
+                    waypoints: waypoints,
+                    travelMode: 'DRIVING'
+                };
+
+                directionsService.route(request, function(result, status) {
+                    if (status == 'OK') {
+                        directionsRenderer.setDirections(result);
+                    } else {
+                        alert('Erro ao traçar rota: ' + status);
+                    }
+                });
+            }
+        });
+</script>
+</body>
+</html>

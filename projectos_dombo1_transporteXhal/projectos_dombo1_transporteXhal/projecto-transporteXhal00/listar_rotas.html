@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+ 
+  <div id="rotas"></div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: 'listar_rotas.php',
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                let rotasHtml = '';
+                data.forEach(ro => {
+                    rotasHtml += `<p>${ro.nome_rota}: ${ro.descricao}</p>`;
+                });
+                $('#rotas').html(rotasHtml);
+            },
+            error: function () {
+                $('#rotas').html('<p>Erro ao carregar rotas.</p>');
+            }
+        });
+    });
+</script>
+  
+</body>
+</html>

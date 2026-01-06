@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>Dashboard</title>
+</head>
+<body>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title" id="totalUsuarios">0</h5>
+                    <p class="card-text">Total de Usuários</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title" id="totalAtividades">0</h5>
+                    <p class="card-text">Total de Atividades</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function() {
+            // Faz a requisição para o PHP
+            $.ajax({
+                url: 'dados.php', // Arquivo PHP
+                method: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    // Atualiza os valores no HTML
+                    $('#totalUsuarios').text(data.total_usuarios);
+                    $('#totalAtividades').text(data.total_atividades);
+                },
+                error: function(error) {
+                    console.error('Erro ao buscar os dados:', error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

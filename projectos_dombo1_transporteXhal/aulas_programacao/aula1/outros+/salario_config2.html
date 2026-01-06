@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Definir Salário</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="salario_config.css" />
+</head>
+<body>
+  <h2>Definir Salário Base por Cargo</h2>
+
+  <form id="formSalario" action="php1/definir_salario.php" method="POST">
+    <label for="cargo">Cargo:</label>
+    <select id="cargo">
+        <option value="gerente">Gerente</option>
+        <option value="funcionario-plus">Funcionário Plus</option>
+        <option value="funcionario-balcao">Funcionário Balcão</option>
+        <option value="funcionario-interacao">Funcionário Interação</option>
+        <option value="administrador">Administrador</option>
+        <option value="patrao">Patrão</option>
+      </select>
+
+    <label for="salario">Salário Base:</label>
+    <input type="number" id="salario" name="salario" required>
+
+    <label for="bonus">Bónus:</label>
+    <input type="number" id="bonus" name="bonus" value="0">
+
+    <button type="submit">Salvar</button>
+  </form>
+
+  <h3>Salários Atuais</h3>
+  <table border="1" cellpadding="5">
+    <thead>
+      <tr>
+        <th>Cargo</th>
+        <th>Salário Base</th>
+        <th>Bónus</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="tabelaSalarios">
+      <!-- Conteúdo gerado pelo JS -->
+    </tbody>
+  </table>
+
+  <script src="salario_config.js"></script>
+</body>
+</html>

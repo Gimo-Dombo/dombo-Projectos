@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    </head>
+    <body>
+    
+    <div class="mb-3">
+    <input type="text" id="pesquisa" class="form-control" placeholder="Buscar usuários por nome, email ou categoria">
+
+</div>
+
+<button class="btn btn-warning btn-sm redefinir-senha" data-id="${user.id}">Redefinir Senha</button>
+
+<script> 
+
+$('#pesquisa').on('keyup', function () {
+    let termo = $(this).val().toLowerCase();
+    $('#usuarios table tbody tr').filter(function () {
+        $(this).toggle($(this).text().toLowerCase().indexOf(termo) > -1);
+    });
+});
+
+// Redifinir a senha 
+
+$(document).on('click', '.redefinir-senha', function () {
+    let id = $(this).data('id');
+    if (confirm('Deseja realmente redefinir a senha deste usuário?')) {
+        $.ajax({
+            url: "redefinir_senha.php",
+            method: "POST",
+            data: { usuario_id: id },
+            success: function (response) {
+                alert(response.mensagem);
+            },
+            error: function () {
+                alert("Erro ao redefinir senha.");
+            }
+        });
+    }
+});
+
+</script>
+    </body>
+</html>

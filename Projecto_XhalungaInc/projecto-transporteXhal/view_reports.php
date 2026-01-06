@@ -1,0 +1,50 @@
+<?php
+include 'db.php';
+session_start();
+/*  if ($_SESSION['tipo'] !== 'admin') {
+    header('Location: login.php');
+    exit();
+}
+
+*/
+
+$sql = "SELECT tipo, COUNT(*) as total FROM usuarios GROUP BY tipo";
+$result = mysqli_query($mysqli, $sql);
+
+$data = [];
+while ($row = mysqli_fetch_assoc($result)) {
+    $data[] = $row;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Relatórios de Usuários</h1>
+        <canvas id="relatorioUsuarios"></canvas>
+    </div>
+    <script>
+        const data = <?= json_encode($data); ?>;
+        const categorias = data.map(item => item.categoria);
+        const totais = data.map(item => item.total);
+
+        new Chart(document.getElementById('relatorioUsuarios'), {
+            type: 'pie',
+            data: {
+                labels: categorias,
+                datasets: [{
+                    label: 'Usuários por Categoria',
+                    data: totais,
+                    backgroundColor: ['#ff6384', '#36a2eb', '#ffcd56', '#4bc0c0']
+                }]
+            }
+        });
+    </script>
+</body>
+</html>

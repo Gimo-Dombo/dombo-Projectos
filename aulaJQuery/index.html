@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <style>
+        #formularioCadastro {
+            display: none;
+        }
+        #mensagemConfirmacao {
+            display: none;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <button id="mostrarFormulario">Cadastrar</button>
+    <div id="formularioCadastro">
+        <form id="cadastroForm">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required><br><br>
+          <label for="apelido">Apelido:</label>
+            <input type="text" id="apelido" name="apelido" required><br><br>
+          
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required><br><br>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+    <div id="mensagemConfirmacao">Cadastro realizado com sucesso!</div>
+    <div id="dadosCadastrados"></div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+  
+  <script>
+  
+  $(document).ready(function() {
+    // Mostrar o formulário ao clicar no botão
+    $('#mostrarFormulario').click(function() {
+        $('#formularioCadastro').slideDown();
+    });
+
+    // Manipular a submissão do formulário
+    $('#cadastroForm').submit(function(event) {
+        event.preventDefault(); // Evitar o envio padrão do formulário
+
+        // Exibir mensagem de confirmação
+        $('#mensagemConfirmacao').fadeIn().delay(2000).fadeOut();
+
+        // Exibir os dados cadastrados
+        let nome = $('#nome').val();
+        let email = $('#email').val();
+        let apelido = $('#apelido').val();
+        let 
+      
+        $('#dadosCadastrados').html('<p>Nome: ' + nome + '</p><p> Apelido: ' + apelido + '</p><p>Email: ' + email + '</p>');
+
+        // Limpar o formulário
+        $('#cadastroForm')[0].reset();
+    });
+});
+
+  
+  </script> 
+  
+</body>
+</html>
+

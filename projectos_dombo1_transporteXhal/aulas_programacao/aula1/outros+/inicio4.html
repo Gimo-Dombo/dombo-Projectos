@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍽️ Restaurante & Bar</title>
+  <link rel="stylesheet" href="estilo7bbb2.css">
+</head>
+<body>
+
+  <header>
+    <h1>🍽️ Restaurante & Bar</h1>
+  </header>
+
+  <aside>
+    <nav>
+      <ul>
+        <li><a href="#">🏠 Início</a></li>
+        <li><a href="#menu_cardapio">📖 Cardápio</a></li>
+        <li><a href="#menu_bar">🍹 Bar</a></li>
+        <li><a href="#">🛒 Pedidos Online</a></li>
+        <li><a href="#">📍 Localização</a></li>
+        <li><a href="#">📞 Contato / Reservas</a></li>
+        <li><a href="#">👤 Área do Cliente</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- Área para adicionar/editar o Cardápio -->
+    <section id="menu_cardapio">
+      <h2>📖 Inserir Cardápio do Dia</h2>
+      <form id="formCardapioDia" enctype="multipart/form-data">
+        <select name="categoria">
+          <option value="entradas">Entradas</option>
+          <option value="pratos_principais">Pratos Principais</option>
+          <option value="lanches">Lanches e Sanduíches</option>
+          <option value="bebidas">Bebidas</option>
+          <option value="sobremesas">Sobremesas</option>
+        </select>
+        <input type="text" name="nome" placeholder="Nome do Prato" required>
+        <input type="file" name="imagem" accept="image/*" required>
+        <textarea name="descricao" placeholder="Descrição" required></textarea>
+        <button type="submit">Adicionar/Atualizar</button>
+      </form>
+    </section>
+
+    <!-- Área para adicionar/editar o Bar -->
+    <section id="menu_bar">
+      <h2>🍸 Inserir Cardápio do Bar</h2>
+      <form id="formCardapioBar" enctype="multipart/form-data">
+        <select name="categoria">
+          <option value="cocktails">Cocktails Clássicos</option>
+          <option value="shots">Shots e Especiais</option>
+          <option value="combos">Combos</option>
+        </select>
+        <input type="text" name="nome" placeholder="Nome da Bebida" required>
+        <input type="file" name="imagem" accept="image/*" required>
+        <textarea name="descricao" placeholder="Descrição" required></textarea>
+        <button type="submit">Adicionar/Atualizar</button>
+      </form>
+    </section>
+
+    <!-- Exibição do cardápio do dia -->
+    <section id="exibir_cardapio">
+      <h2>🍽️ Pratos do Dia</h2>
+      <div id="lista_cardapio" class="grid"></div>
+    </section>
+
+    <!-- Exibição do cardápio do bar -->
+    <section id="exibir_bar">
+      <h2>🍹 Menu do Bar</h2>
+      <div id="lista_bar" class="grid"></div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="js/cardapio.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

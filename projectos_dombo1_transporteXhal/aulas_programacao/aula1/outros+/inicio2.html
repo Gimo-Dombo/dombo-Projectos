@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    
+    <header>
+        <h1>🍽️ Restaurante & Bar</h1>
+      </header>
+      <aside>
+      <nav>
+        <ul>
+          <li><a href="#">🏠 Início</a></li>
+          
+          <li>
+            <a href="#">📖 Cardápio</a>
+            <ul>
+              <li><a href="#">Entradas</a></li>
+              <li><a href="#">Pratos Principais</a></li>
+              <li><a href="#">Lanches & Sanduíches</a></li>
+              <li><a href="#">Bebidas</a></li>
+              <li><a href="#">Sobremesas</a></li>
+            </ul>
+          </li>
+          
+          <li>
+            <a href="#">🍹 Bar</a>
+            <ul>
+              <li><a href="#">Cocktails Clássicos</a></li>
+              <li><a href="#">Shots & Especiais</a></li>
+              <li><a href="#">Combos</a></li>
+            </ul>
+          </li>
+          
+          <li><a href="#">🛒 Pedidos Online</a></li>
+          <li><a href="#">📍 Localização</a></li>
+          <li><a href="#">📞 Contato / Reservas</a></li>
+          <li><a href="#">👤 Área do Cliente</a></li>
+        </ul>
+      </nav>
+      </aside>
+
+      <main>
+
+        <section class="AA">
+
+        <section id="AAa">
+          <h1> Registar Produtos para o Estoque</h1>
+
+            <label for="nome_produto"> Nome do Produto: </label>
+            <input type="text" id="nome_produto" name="nome_produto" required><br><br>
+            <label for="extensao_produto"> Extensão do Produto </label>
+            <select name="extensao_produto" id="extensao_produto">
+                <option value="caixa">Caixa</option>
+                <option value="unidade">Unidade</option>
+                <option value="embalagem">Embalagem </option>
+            </select>
+            <label for="quantidade"> Quantidade: </label>
+            <input type="number" id="quantidade" name="quantidade" required><br><br>
+            <label for="preco_compra"> Preço da Compra: </label>
+            <input type="number" id="preco_compra" name="preco_compra" required><br><br>
+            <label for="preco_venda"> Preço de Venda: </label>
+            <input type="number" id="preco_venda" name="preco_venda" ><br><br>
+            <label for="data_validade"> Data de Validade: </label>
+            <input type="date" id="data_validade" name="data_validade" required><br><br>
+            <label for="data_fabricacao"> Data de Fabricação: </label>
+            <input type="date" id="data_fabricacao" name="data_fabricacao" required><br><br>
+            <label for="fornecedor"> Fornecedor: </label>
+            <input type="text" id="fornecedor" name="fornecedor" required><br><br>
+            <label for="localizacao"> Localização: </label>
+            <input type="text" id="localizacao" name="localizacao" required><br><br>
+            <label for="observacoes"> Observações: </label>
+            <input type="text" id="observacoes" name="observacoes"><br><br>
+            <label for="id_produto"> ID do Produto: </label>
+            <input type="text" id="id_produto" name="id_produto" required><br><br>
+            <!-- <label for="id_categoria"> ID da Categoria: </label>
+           <input type="text" id="id_categoria" name="id_categoria" required><br><br>
+            <label for="id_subcategoria"> ID da Subcategoria: </label>
+            <input type="text" id="id_subcategoria" name="id_subcategoria" required><br><br>    -->
+
+            <button type="submit">Adicionar Produto</button> <br> <br>
+            <button type="reset">Limpar Campos</button> <br> <br>
+
+            <button type="button" onclick="window.location.href='inicio.html'">Voltar</button>
+        </section>
+
+        <section class="AAb">
+
+          <h1> Actualizar o Produto </h1>
+
+          <label for="selecioionar_produto"> Selecione o Produto </label>
+          <select name="selecionar_produto" id="selecionar_produto">
+              <option value="produto1">Produto 1</option>
+              <option value="produto2">Produto 2</option>
+              <option value="produto3">Produto 3</option>
+          </select><br>
+          <label for="unidade"> Unidade</label>
+          <select name="unidade" id="unidade">
+              <option value="caixa">Caixa</option>
+              <option value="unidade">Unidade</option>
+              <option value="embalagem">Embalagem </option> 
+          </select> <br>
+          <label for="quantidade"> Quantidade </label>
+          <input type="number" id="quantidade" name="quantidade" required><br><br>
+          <button type="submit"> Actualizar </button> <br> <br>
+          <button type="reset"> Limpar Campos </button> <br> <br>
+
+<p> Exibir a actualizacao do produto selecionado ou, o numero total do produto </p>
+
+          <button type="button" onclick="window.location.href='inicio.html'">Voltar</button>
+
+        </section>
+
+      </section>
+      </main>
+
+</body>
+</html>

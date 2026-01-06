@@ -1,0 +1,77 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard do Restaurante</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex h-screen">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-md px-6 py-4 flex flex-col">
+    <h2 class="text-2xl font-bold text-green-600 mb-6">Restaurante</h2>
+    <nav class="flex flex-col gap-4 text-gray-700">
+      <a href="#" class="hover:text-green-600 font-medium">🏠 Dashboard</a>
+      <a href="#" class="hover:text-green-600">🍽️ Cardápio</a>
+      <a href="#" class="hover:text-green-600">🧾 Pedidos</a>
+      <a href="#" class="hover:text-green-600">📦 Estoque</a>
+      <a href="#" class="hover:text-green-600">👥 Funcionários</a>
+      <a href="#" class="hover:text-green-600 mt-auto text-red-600">🚪 Sair</a>
+    </nav>
+  </aside>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 p-8 overflow-auto">
+    <h1 class="text-3xl font-bold mb-6 text-gray-800">Painel de Controle</h1>
+
+    <!-- Cards de Estatísticas -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white rounded-xl p-6 shadow hover:shadow-md transition">
+        <h2 class="text-lg font-semibold text-gray-600">Pedidos do Dia</h2>
+        <p class="text-3xl font-bold text-green-600 mt-2">127</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow hover:shadow-md transition">
+        <h2 class="text-lg font-semibold text-gray-600">Receita (MZN)</h2>
+        <p class="text-3xl font-bold text-green-600 mt-2">24,500</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow hover:shadow-md transition">
+        <h2 class="text-lg font-semibold text-gray-600">Clientes Atendidos</h2>
+        <p class="text-3xl font-bold text-green-600 mt-2">89</p>
+      </div>
+    </div>
+
+    <!-- Pedidos Recentes -->
+    <section class="bg-white rounded-xl p-6 shadow">
+      <h2 class="text-xl font-bold mb-4">Pedidos Recentes</h2>
+      <table class="w-full text-left">
+        <thead>
+          <tr class="text-gray-500 border-b">
+            <th class="py-2">Cliente</th>
+            <th>Pedido</th>
+            <th>Status</th>
+            <th>Hora</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b hover:bg-gray-50">
+            <td class="py-2">Carlos M.</td>
+            <td>Pizza Marguerita</td>
+            <td><span class="text-green-600 font-semibold">Entregue</span></td>
+            <td>12:30</td>
+          </tr>
+          <tr class="border-b hover:bg-gray-50">
+            <td class="py-2">Ana P.</td>
+            <td>Frango Grelhado</td>
+            <td><span class="text-yellow-500 font-semibold">Em preparo</span></td>
+            <td>13:15</td>
+          </tr>
+          <!-- Adicione mais aqui -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+</body>
+</html>

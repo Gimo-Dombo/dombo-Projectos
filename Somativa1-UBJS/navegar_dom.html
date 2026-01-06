@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navegar no DOM com jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <p id="intro">Este é um parágrafo original.</p>
+    <p>Este é o próximo parágrafo.</p>
+    <script>
+        $(document).ready(function() {
+            $('#intro').next().css('background-color', 'lightblue');
+        });
+    </script>
+</body>
+</html>

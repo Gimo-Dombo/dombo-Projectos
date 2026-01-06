@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestão de Estoque</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="estoque4.css">
+   <!-- <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        th { background: #eee; }
+        .btn { padding: 6px 12px; border: none; cursor: pointer; border-radius: 4px; }
+        .editar { background: orange; color: white; }
+        .remover { background: red; color: white; }
+        .retirar { background: #007bff; color: white; }
+        .baixo-estoque { background-color: #ffd6d6; }
+        input[type="text"] { padding: 8px; width: 300px; margin-bottom: 10px; border: 1px solid #ccc; }
+    </style>    -->
+</head>
+<body>
+
+    <h2>Gestão de Estoque</h2>
+
+    🔍 <input type="text" id="filtro" placeholder="Buscar produto...">
+
+    <table id="tabelaEstoque">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Unidade</th>
+                <th>Alerta</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        let dadosEstoque = [];
+
+        function carregarEstoque() {
+            $.getJSON("obter_estoque.php", function (dados) {
+                dadosEstoque = dados;
+                renderizarTabela(dados);
+            });
+        }
+
+        function renderizarTabela(lista) {
+            let linhas = "";
+            lista.forEach(function (item) {
+                const classeAlerta = item.quantidade <= item.alerta_minimo ? 'baixo-estoque' : '';
+                linhas += `
+                    <tr class="${classeAlerta}">
+                        <td>${item.nome_produto}</td>
+                        <td>${item.quantidade}</td>
+                        <td>${item.unidade}</td>
+                        <td>${item.alerta_minimo}</td>
+                        <td>
+                            <button class="btn editar" onclick="editar(${item.id}, '${item.nome_produto}', ${item.quantidade}, '${item.unidade}', ${item.alerta_minimo})">Editar</button>
+                            <button class="btn retirar" onclick="retirar(${item.id}, '${item.nome_produto}', ${item.quantidade})">Retirar</button>
+                            <button class="btn remover" onclick="remover(${item.id})">Remover</button>
+                        </td>
+                    </tr>`;
+            });
+            $('#tabelaEstoque tbody').html(linhas);
+        }
+
+        function remover(id) {
+            if (confirm("Deseja realmente remover este produto?")) {
+                $.post("remover_estoque.php", { id: id }, function (resposta) {
+                    alert(resposta);
+                    carregarEstoque();
+                });
+            }
+        }
+
+        function editar(id, nome, qtd, unidade, alerta) {
+            let novoNome = prompt("Novo nome:", nome);
+            let novaQtd = prompt("Nova quantidade:", qtd);
+            let novaUnidade = prompt("Nova unidade:", unidade);
+            let novoAlerta = prompt("Novo alerta mínimo:", alerta);
+
+            if (novoNome && novaQtd && novaUnidade && novoAlerta) {
+                $.post("atualizar_estoque.php", {
+                    id: id,
+                    nome_produto: novoNome,
+                    quantidade: novaQtd,
+                    unidade: novaUnidade,
+                    alerta_minimo: novoAlerta
+                }, function (res) {
+                    alert(res);
+                    carregarEstoque();
+                });
+            }
+        }
+
+        function retirar(id, nome, qtdAtual) {
+            let qtdRetirar = prompt(`Quantidade a retirar de "${nome}" (Atual: ${qtdAtual}):`);
+            qtdRetirar = parseInt(qtdRetirar);
+            if (!isNaN(qtdRetirar) && qtdRetirar > 0 && qtdRetirar <= qtdAtual) {
+                $.post("retirar_estoque.php", {
+                    id: id,
+                    quantidade: qtdRetirar
+                }, function (res) {
+                    alert(res);
+                    carregarEstoque();
+                });
+            } else {
+                alert("Quantidade inválida!");
+            }
+        }
+
+        $("#filtro").on("input", function () {
+            const termo = $(this).val().toLowerCase();
+            const filtrado = dadosEstoque.filter(item => item.nome_produto.toLowerCase().includes(termo));
+            renderizarTabela(filtrado);
+        });
+
+        $(document).ready(function () {
+            carregarEstoque();
+        });
+    </script>
+
+</body>
+</html>

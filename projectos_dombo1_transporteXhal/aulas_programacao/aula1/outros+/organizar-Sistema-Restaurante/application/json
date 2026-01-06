@@ -1,0 +1,14 @@
+{
+    "success": true,
+    "data": {
+        "id": 1,
+        "nome": "Caipirinha",
+        "categoria": "Coquetéis",
+        "descricao": "Tradicional caipirinha de limão",
+        "preco": 15.50,
+        "has_image": 1,
+        "data_formatada": "15/06/2023 14:30",
+        "preco_formatado": "15,50",
+        "imagem_base64": "base64_encoded_image_data..."
+    }
+}

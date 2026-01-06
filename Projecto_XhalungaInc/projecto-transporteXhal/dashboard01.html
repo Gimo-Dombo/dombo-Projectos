@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Principal</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="logo">Sistema de Gestão de Veículos</div>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#perfil">Perfil</a>
+            <a href="#configuracoes">Configurações</a>
+            <a href="#sair">Sair</a>
+        </nav>
+    </header>
+
+    <!-- Menu Lateral -->
+    <div class="sidebar">
+        <ul>
+            <li><a href="#home">Início</a></li>
+            <li><a href="#viaturas">Viaturas</a></li>
+            <li><a href="#motoristas">Motoristas</a></li>
+            <li><a href="#relatorios">Relatórios</a></li>
+            <li><a href="#historico">Histórico</a></li>
+        </ul>
+    </div>
+
+    <!-- Container de Conteúdo Principal -->
+    <div class="container">
+        <!-- Conteúdo do Dashboard -->
+        <div id="dashboard">
+            <h2>Bem-vindo ao Painel</h2>
+            <p>Exibindo informações detalhadas do sistema.</p>
+        </div>
+
+        <!-- Perfil do Usuário -->
+        <div id="perfil">
+            <h2>Meu Perfil</h2>
+            <div class="card-perfil">
+                <img src="user-profile.jpg" alt="Foto de Perfil" class="profile-img">
+                <h3>Nome do Usuário</h3>
+                <p>Tipo: Motorista</p>
+                <button>Editar Perfil</button>
+            </div>
+        </div>
+
+        <!-- Configurações -->
+        <div id="configuracoes">
+            <h2>Configurações</h2>
+            <form>
+                <input type="text" placeholder="Alterar Nome">
+                <input type="email" placeholder="Alterar E-mail">
+                <button type="submit">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts01.js"></script>
+</body>
+</html>

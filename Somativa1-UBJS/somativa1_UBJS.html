@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulação de Elementos com jQuery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        .list-item {
+            padding: 10px;
+            margin: 5px;
+        }
+        .animation-box {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4 text-center"> O que é o modelo DOM? </h1>
+
+        <!-- Selecionar e modificar conteúdo -->
+        <p id="intro"> O Document Object Model (DOM) é uma interface de programação para documentos HTML e XML. <br>
+             Ele representa a estrutura hierárquica de uma página web como uma árvore de nós, <br>
+              onde cada nó corresponde a uma parte do documento (como um elemento, atributo ou texto). O DOM permite que os desenvolvedores acessem e manipulem o conteúdo, estrutura e estilo de uma página web de forma dinâmica </p>
+        <script>
+            $(document).ready(function() {
+                $('#intro').text('Este é um parágrafo alterado!');
+            });
+        </script>
+
+        <!-- Adicionar novos elementos -->
+        <ul id="carro">
+            <li class="list-item">Ford</li>
+            <li class="list-item">Chevrolet</li>
+        </ul>
+        <button id="add-carro" class="btn btn-primary">Adicionar Carro</button>
+        <script>
+            $(document).ready(function() {
+                $('#add-carro').click(function() {
+                    $('#carro').append('<li class="list-item">Honda</li>');
+                });
+            });
+        </script>
+
+        <!-- Alternar visibilidade -->
+        <div id="content" class="mt-4">Este é o conteúdo que será ocultado ou mostrado.</div>
+        <button id="toggle-content" class="btn btn-secondary mt-2">Alternar Visibilidade</button>
+        <script>
+            $(document).ready(function() {
+                $('#toggle-content').click(function() {
+                    $('#content').toggle();
+                });
+            });
+        </script>
+
+        <!-- Interagir com atributos -->
+        <script>
+            $(document).ready(function() {
+                $('.list-item').hover(
+                    function() {
+                        $(this).css('background-color', 'yellow');
+                    },
+                    function() {
+                        $(this).css('background-color', '');
+                    }
+                );
+            });
+        </script>
+
+        <!-- Navegar no DOM -->
+        <script>
+            $(document).ready(function() {
+                $('#intro').next().css('background-color', 'lightblue');
+            });
+        </script>
+
+        <!-- Efeito fade -->
+        <div class="animation-box bg-danger mt-4"></div>
+        <button id="fade-box" class="btn btn-warning mt-2">Fade</button>
+        <script>
+            $(document).ready(function() {
+                $('#fade-box').click(function() {
+                    $('.animation-box').fadeToggle();
+                });
+            });
+        </script>
+
+        <!-- Efeito slide -->
+        <div class="animation-box bg-primary mt-4"></div>
+        <button id="slide-box" class="btn btn-info mt-2">Slide</button>
+        <script>
+            $(document).ready(function() {
+                $('#slide-box').click(function() {
+                    $('.animation-box').slideToggle();
+                });
+            });
+        </script>
+
+        <!-- Alterar propriedades de CSS -->
+        <div class="animation-box bg-success mt-4"></div>
+        <button id="animate-box" class="btn btn-success mt-2">Animar</button>
+        <script>
+            $(document).ready(function() {
+                $('#animate-box').click(function() {
+                    $('.animation-box').animate({
+                        width: '200px',
+                        height: '200px',
+                        left: '+=100px'
+                    }, 1000, function() {
+                        // Retornar à posição original
+                        $(this).animate({
+                            width: '100px',
+                            height: '100px',
+                            left: '-=100px'
+                        }, 1000);
+                    });
+                });
+            });
+        </script>
+
+        <!-- Encadear animações -->
+        <div class="animation-box bg-purple mt-4"></div>
+        <button id="zigzag-box" class="btn btn-dark mt-2">Ziguezague</button>
+        <script>
+            $(document).ready(function() {
+                $('#zigzag-box').click(function() {
+                    $('.animation-box').animate({ left: '+=50px' }, 500)
+                                      .animate({ top: '+=50px' }, 500)
+                                      .animate({ left: '-=50px' }, 500)
+                                      .animate({ top: '-=50px' }, 500);
+                });
+            });
+        </script>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

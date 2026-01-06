@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualização de Rotas</title>
+    <link rel="stylesheet" href="estilo12991.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>Visualização de Rotas</h1>
+            <div id="rotas-container"></div>
+        </section>
+    </main>
+    <script>
+        $(document).ready(function () {
+            // Faz uma requisição AJAX para obter os dados das rotas
+            $.ajax({
+                type: 'GET',
+                url: 'visualizar_rotas2.php',
+                success: function (data) {
+                    try {
+                        var rotas = JSON.parse(data);
+                        var container = $('#rotas-container');
+
+                        // Renderiza as rotas no HTML
+                        for (var id in rotas) {
+                            var rota = rotas[id];
+                            var rotaHtml = `
+                                <div class="rota">
+                                    <h2>Rota: ${rota.partida} - ${rota.destino}</h2>
+                                    <ul>
+                                        ${rota.paragens.map((paragem, index) => `
+                                            <li>${index + 1} - ${paragem}</li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+                            `;
+                            container.append(rotaHtml);
+                        }
+                    } catch (error) {
+                        console.error("Erro ao processar os dados: ", error);
+                        alert('Erro ao processar os dados das rotas.');
+                    }
+                },
+                error: function () {
+                    alert('Erro ao carregar rotas.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

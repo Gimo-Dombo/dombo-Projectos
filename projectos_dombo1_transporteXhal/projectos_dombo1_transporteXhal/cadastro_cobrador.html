@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Cobradores</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Cadastro de Cobradores</h1>
+<form id="form-cadastro-cobrador" method="POST" action="cadastro_cobrador.php">
+<label for="usuario_id">Usuário:</label>
+<select id="usuario_id" name="usuario_id"></select>
+
+<label for="viatura_id">Viatura:</label>
+<select id="viatura_id" name="viatura_id"></select>
+
+<button type="submit">Cadastrar</button>
+</form>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            // Carregar opções de usuários dinamicamente
+            $.ajax({
+                type: 'GET',
+                url: 'get_usuarios_cobradores.php',
+                success: function(data) {
+                    let usuarios = JSON.parse(data);
+                    usuarios.forEach(function(usuario) {
+                        $('#usuario_id').append('<option value="' + usuario.id + '">' + usuario.nome + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar usuários.');
+                }
+            });
+
+            // Carregar opções de viaturas dinamicamente
+            $.ajax({
+                type: 'GET',
+                url: 'get_viaturas.php',
+                success: function(data) {
+                    let viaturas = JSON.parse(data);
+                    viaturas.forEach(function(viatura) {
+                        $('#viatura_id').append('<option value="' + viatura.id + '">' + viatura.matricula + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar viaturas.');
+                }
+            });
+
+            // Submeter formulário de cadastro de cobrador
+            $('#form-cadastro-cobrador').on('submit', function(event) {
+                event.preventDefault();
+                let formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'cadastro_cobrador.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao cadastrar cobrador.');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

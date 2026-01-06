@@ -1,0 +1,102 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fafafa;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background-color: #333;
+    color: white;
+    padding: 1em;
+    text-align: center;
+  }
+
+  aside {
+    background-color: #444;
+    color: white;
+    padding: 1em;
+    width: 200px;
+    float: left;
+    height: 100vh;
+  }
+
+  aside ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  aside li {
+    margin-bottom: 10px;
+  }
+
+  aside a {
+    color: white;
+    text-decoration: none;
+  }
+
+  main {
+    margin-left: 220px;
+    padding: 2em;
+  }
+
+  section {
+    margin-bottom: 40px;
+  }
+
+  form {
+    background-color: #fff;
+    padding: 1.5em;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    max-width: 600px;
+  }
+
+  label, input, select, textarea, button {
+    display: block;
+    width: 100%;
+    margin-bottom: 1em;
+    font-size: 1em;
+  }
+
+  input, select, textarea {
+    padding: 0.5em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+
+  button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    padding: 0.7em;
+    border-radius: 5px;
+  }
+
+  button:hover {
+    background-color: #45a049;
+    transform: scale(1.03);
+  }
+
+  .file-label {
+    font-weight: bold;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5em;
+  }
+
+  .C {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2em;
+  }
+
+  .C1, .C2 {
+    flex: 1;
+    min-width: 300px;
+  }

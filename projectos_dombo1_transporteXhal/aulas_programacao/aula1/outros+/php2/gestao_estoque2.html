@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Estoque</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background-color: #333; color: #fff; }
+        .baixo-estoque { background-color: #f44336; color: white; }
+        .btn-retirar { background-color: #ff9800; color: white; border: none; padding: 5px 10px; cursor: pointer; }
+        select, input { padding: 5px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h2>Estoque - Filtros e Retirada</h2>
+
+    <label for="filtro_categoria">Filtrar por categoria:</label>
+    <select id="filtro_categoria">
+        <option value="">Todos</option>
+        <option value="Alimentos Congelados">Alimentos Congelados</option>
+        <option value="Alimentos Perecíveis">Alimentos Perecíveis</option>
+        <option value="Bebidas">Bebidas</option>
+        <option value="Outros">Outros</option>
+    </select>
+
+    <div id="tabela_estoque"></div>
+
+    <script>
+        function carregarEstoque(categoria = '') {
+            $.ajax({
+                url: "obter_estoque.php",
+                type: "POST",
+                data: { categoria: categoria },
+                success: function(data) {
+                    const estoque = JSON.parse(data);
+                    let html = `<table>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Quantidade</th>
+                            <th>Unidade</th>
+                            <th>Alerta Mínimo</th>
+                            <th>Ação</th>
+                        </tr>`;
+
+                    estoque.forEach(e => {
+                        const classe = e.quantidade <= e.alerta_minimo ? 'baixo-estoque' : '';
+                        html += `<tr class="${classe}">
+                            <td>${e.nome_produto}</td>
+                            <td>${e.categoria}</td>
+                            <td>${e.quantidade}</td>
+                            <td>${e.unidade}</td>
+                            <td>${e.alerta_minimo}</td>
+                            <td>
+                                <input type="number" min="1" placeholder="Qtd" id="qtd_${e.id}" style="width: 60px">
+                                <button class="btn-retirar" onclick="retirar(${e.id})">Retirar</button>
+                            </td>
+                        </tr>`;
+                    });
+
+                    html += '</table>';
+                    $("#tabela_estoque").html(html);
+                }
+            });
+        }
+
+        function retirar(id) {
+            const qtd = parseInt($(`#qtd_${id}`).val());
+            if (!qtd || qtd < 1) {
+                alert("Digite uma quantidade válida.");
+                return;
+            }
+
+            $.post("retirar_estoque.php", { id: id, quantidade: qtd }, function(resposta) {
+                alert(resposta);
+                carregarEstoque($('#filtro_categoria').val());
+            });
+        }
+
+        $(document).ready(function() {
+            carregarEstoque();
+
+            $('#filtro_categoria').on('change', function() {
+                carregarEstoque($(this).val());
+            });
+        });
+    </script>
+</body>
+</html>

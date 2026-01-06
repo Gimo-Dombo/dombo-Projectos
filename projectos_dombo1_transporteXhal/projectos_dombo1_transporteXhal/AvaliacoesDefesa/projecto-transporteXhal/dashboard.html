@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transporte Xhal - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Menu Lateral -->
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#home"><i class="icon-home"></i> Início</a></li>
+                <li><a href="#chat"><i class="icon-chat"></i> Chat</a></li>
+                <li><a href="#monitoring"><i class="icon-map"></i> Monitoramento</a></li>
+                <li><a href="#routes"><i class="icon-routes"></i> Rotas</a></li>
+                <li><a href="#reports"><i class="icon-reports"></i> Relatórios</a></li>
+                <li><a href="#settings"><i class="icon-settings"></i> Configurações</a></li>
+            </ul>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <div class="main-content">
+            <header>
+                <h1>Bem-vindo ao Sistema de Transporte Xhal</h1>
+            </header>
+            <section id="home">
+                <h2>Dashboard</h2>
+                <p>Gerencie todas as operações de transporte aqui.</p>
+            </section>
+            <section id="chat">
+                <h2>Chat Entre Usuários</h2>
+                <div id="chat-container">
+                    <div id="chat-messages"></div>
+                    <div id="chat-input">
+                        <input type="text" id="chat-text" placeholder="Digite sua mensagem...">
+                        <button id="send-chat">Enviar</button>
+                    </div>
+                </div>
+            </section>
+            <section id="monitoring">
+                <h2>Monitoramento em Tempo Real</h2>
+                <div id="map" style="height: 400px;"></div>
+            </section>
+            <section id="routes">
+                <h2>Gerenciamento de Rotas</h2>
+                <form id="route-form">
+                    <label for="start-point">Ponto de Partida:</label>
+                    <input type="text" id="start-point" required>
+                    <label for="end-point">Destino:</label>
+                    <input type="text" id="end-point" required>
+                    <button type="button" id="calculate-route">Calcular Rota</button>
+                </form>
+                <p id="route-details"></p>
+            </section>
+            <section id="reports">
+                <h2>Relatórios</h2>
+                <p>Relatórios detalhados estarão disponíveis aqui.</p>
+            </section>
+            <section id="weather">
+    <h2>Previsão do Tempo</h2>
+    <input type="text" id="weather-city" placeholder="Digite a cidade">
+    <button id="get-weather">Obter Clima</button>
+    <div id="weather-info"></div>
+</section>
+
+<section id="passenger-registration">
+    <h2>Registro de Passageiros</h2>
+    <form id="passenger-form">
+        <label for="route-id">ID da Rota:</label>
+        <input type="text" id="route-id" required>
+
+        <label for="boarding-passengers">Número de Passageiros (Embarque):</label>
+        <input type="number" id="boarding-passengers" required>
+
+        <label for="alighting-passengers">Número de Passageiros (Desembarque):</label>
+        <input type="number" id="alighting-passengers" required>
+
+        <button type="button" id="register-passengers">Registrar</button>
+    </form>
+</section>
+
+<section id="travel-time-section">
+    <h2>Calcular Tempo de Viagem</h2>
+    <form>
+        <label for="start-time">Hora de Partida:</label>
+        <input type="time" id="start-time" required>
+
+        <label for="end-time">Hora de Chegada:</label>
+        <input type="time" id="end-time" required>
+
+        <button type="button" id="calculate-time">Calcular</button>
+    </form>
+    <p id="travel-time"></p>
+</section>
+
+<section id="distance-calculator">
+    <h2>Calculadora de Quilometragem</h2>
+    <form>
+        <label for="start-lat">Latitude Inicial:</label>
+        <input type="number" step="0.0001" id="start-lat" required>
+
+        <label for="start-lng">Longitude Inicial:</label>
+        <input type="number" step="0.0001" id="start-lng" required>
+
+        <label for="end-lat">Latitude Final:</label>
+        <input type="number" step="0.0001" id="end-lat" required>
+
+        <label for="end-lng">Longitude Final:</label>
+        <input type="number" step="0.0001" id="end-lng" required>
+
+        <label for="rate-per-km">Valor por Quilômetro (MZN):</label>
+        <input type="number" step="0.01" id="rate-per-km" required>
+
+        <button type="button" id="calculate-distance">Calcular</button>
+    </form>
+    <div id="distance-info"></div>
+</section>
+
+<section id="owner-registration">
+    <h2>Registro de Proprietário</h2>
+    <form id="owner-form">
+        <label for="owner-name">Nome do Proprietário:</label>
+        <input type="text" id="owner-name" required>
+
+        <label for="vehicle-number">Número do Veículo:</label>
+        <input type="text" id="vehicle-number" required>
+
+        <label for="owner-contact">Contato:</label>
+        <input type="text" id="owner-contact" required>
+
+        <button type="button" id="register-owner">Registrar</button>
+    </form>
+</section>
+
+<section id="passenger-log">
+    <h2>Registro de Embarque e Desembarque</h2>
+    <form id="passenger-log-form">
+        <label for="log-vehicle-number">Número do Veículo:</label>
+        <input type="text" id="log-vehicle-number" required>
+
+        <label for="log-stop-name">Nome da Paragem:</label>
+        <input type="text" id="log-stop-name" required>
+
+        <label for="boarding-passengers">Passageiros Embarcados:</label>
+        <input type="number" id="boarding-passengers" min="0" required>
+
+        <label for="alighting-passengers">Passageiros Desembarcados:</label>
+        <input type="number" id="alighting-passengers" min="0" required>
+
+        <button type="button" id="register-passenger-log">Registrar</button>
+    </form>
+</section>
+
+<section id="trip-time">
+    <h2>Cálculo do Tempo de Viagem</h2>
+    <form>
+        <label for="departure-time">Hora de Partida:</label>
+        <input type="datetime-local" id="departure-time" required>
+
+        <label for="arrival-time">Hora de Chegada:</label>
+        <input type="datetime-local" id="arrival-time" required>
+
+        <button type="button" id="calculate-trip-time">Calcular</button>
+    </form>
+    <div id="trip-time-info"></div>
+</section>
+
+<section id="owner-vehicle">
+    <h2>Registrar Proprietário e Veículo</h2>
+    <form id="owner-vehicle-form">
+        <label for="owner-name">Nome do Proprietário:</label>
+        <input type="text" id="owner-name" required>
+
+        <label for="owner-contact">Contato do Proprietário:</label>
+        <input type="text" id="owner-contact" required>
+
+        <label for="vehicle-number">Número do Veículo:</label>
+        <input type="text" id="vehicle-number" required>
+
+        <label for="vehicle-type">Tipo de Veículo:</label>
+        <input type="text" id="vehicle-type" required>
+
+        <button type="button" id="register-owner-vehicle">Registrar</button>
+    </form>
+</section>
+
+<section id="trip-history">
+    <h2>Histórico de Viagens</h2>
+    <form>
+        <label for="history-vehicle-number">Número do Veículo:</label>
+        <input type="text" id="history-vehicle-number" required>
+
+        <button type="button" id="view-trip-history">Ver Histórico</button>
+    </form>
+    <div id="trip-history-info"></div>
+</section>
+
+<section id="fare-calculator">
+    <h2>Calculadora de Tarifa</h2>
+    <form>
+        <label for="distance">Distância (km):</label>
+        <input type="number" id="distance" min="1" required>
+
+        <label for="rate-per-km">Tarifa por km (MZN):</label>
+        <input type="number" id="rate-per-km" min="1" required>
+
+        <button type="button" id="calculate-fare">Calcular Tarifa</button>
+    </form>
+    <div id="fare-result"></div>
+</section>
+
+<section id="system-stats">
+    <h2>Estatísticas do Sistema</h2>
+    <canvas id="system-stats-chart" width="400" height="200"></canvas>
+</section>
+
+<section id="weather">
+    <h2>Previsão do Tempo</h2>
+    <form>
+        <label for="weather-location">Localização:</label>
+        <input type="text" id="weather-location" required>
+
+        <button type="button" id="get-weather">Obter Previsão</button>
+    </form>
+    <div id="weather-info"></div>
+</section>
+
+<section id="passenger-report">
+    <h2>Relatório de Passageiros</h2>
+    <form>
+        <label for="report-route-id">ID da Rota:</label>
+        <input type="text" id="report-route-id" required>
+
+        <button type="button" id="generate-passenger-report">Gerar Relatório</button>
+    </form>
+    <div id="passenger-report"></div>
+</section>
+
+<section id="maintenance">
+    <h2>Alertas de Manutenção</h2>
+    <button type="button" id="check-maintenance-alerts">Verificar Alertas</button>
+    <div id="maintenance-alerts"></div>
+</section>
+
+<section id="route">
+    <h2>Definir Rota</h2>
+    <form>
+        <label for="route-origin">Origem:</label>
+        <input type="text" id="route-origin" required>
+
+        <label for="route-destination">Destino:</label>
+        <input type="text" id="route-destination" required>
+
+        <button type="button" id="define-route">Definir Rota</button>
+    </form>
+    <div id="route-info"></div>
+</section>
+
+        </div>
+        
+    </div>
+    <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciamento de Estoque</title>
+  <link rel="stylesheet" href="estoque.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <!-- FORMULÁRIO: REGISTO DE PRODUTO -->
+  <div class="flex-container">
+    <div class="container animada">
+      <h2>Registar Novo Produto para o Estoque</h2>
+      <form id="form-registro" action="registar_estoque3.php" method="POST">
+        <label>Nome do Produto</label>
+        <input type="text" name="nome_produto" placeholder="Digite o nome do produto" required />
+
+        <label>Quantidade</label>
+        <input type="number" name="quantidade" min="1" required placeholder="Digite a quantidade" />
+
+        <label for="unidade">Unidade</label>
+        <select name="unidade" id="unidade" required title="Unidade">
+          <option value="kg">Kg</option>
+          <option value="g">g</option>
+          <option value="litro">Litro</option>
+          <option value="caixa">Caixa</option>
+        </select>
+
+        <div class="itens-caixa unidade hidden">
+          <label>Itens por Caixa</label>
+          <input type="number" name="itens_por_caixa" min="1" placeholder="Digite os itens por caixa" />
+        </div>
+
+        <label>Categoria</label>
+        <select name="categoria" title="Categoria">
+          <option value="Alimentos Congelados">Alimentos Congelados</option>
+          <option value="Alimentos Perecíveis">Alimentos Perecíveis</option>
+          <option value="Bebidas">Bebidas</option>
+          <option value="Outros">Outros</option>
+        </select>
+
+        <label>Alerta Mínimo</label>
+        <input type="number" name="alerta_minimo" min="1" required placeholder="Digite o alerta mínimo" />
+
+        <button type="submit">Registar</button>
+      </form>
+    </div>
+
+    <!-- FORMULÁRIO: RETIRAR PRODUTO -->
+    <div class="container animada">
+      <h2>Retirar Produto do Estoque</h2>
+      <form id="form-retirar">
+        <label>Produto</label>
+        <select name="id" id="produto" required title="Produto"></select>
+
+        <label>Quantidade a Retirar</label>
+        <input type="number" name="quantidade" min="1" required placeholder="Digite a quantidade" />
+
+        <label>Tipo de Retirada</label>
+        <select name="tipo" id="tipo" required title="Tipo de Retirada">
+          <option value="unidade">Unidade</option>
+          <option value="caixa">Caixa</option>
+        </select>
+
+        <div class="itens-caixa retirada hidden">
+          <label>Itens por Caixa</label>
+          <input type="number" name="itens_por_caixa" id="itens_por_caixa" min="1" placeholder="Digite os itens por caixa" />
+        </div>
+
+        <button type="submit">Retirar</button>
+      </form>
+      <div id="mensagem-retirada" class=""></div>
+    </div>
+  </div> <br> <br>
+
+  <!-- FORMULÁRIO: ADICIONAR PRODUTO -->
+  <div class="flex-container">
+    <div class="container animada">
+      <h2>Actualizar Produto do Estoque</h2>
+      <form id="form-adicionar">
+        <label>Produto</label>
+        <select name="id" id="produto1" required title="Produto"></select>
+
+        <label>Quantidade a Adicionar</label>
+        <input type="number" name="quantidade1" min="1" required placeholder="Digite a quantidade" />
+
+        <label>Tipo</label>
+        <select name="tipo1" id="tipo1" required title="Tipo">
+          <option value="unidade">Unidade</option>
+          <option value="caixa">Caixa</option>
+        </select>
+
+        <div class="itens-caixa adicionar hidden">
+          <label>Itens por Caixa</label>
+          <input type="number" name="itens_por_caixa1" id="itens_por_caixa1" min="1" placeholder="Digite os itens por caixa" />
+        </div>
+
+        <button type="submit">Adicionar</button>
+      </form>
+      <div id="mensagem-adicionar" class=""></div>
+    </div>   
+
+    <div class="container animada"> 
+
+          <!-- DUPLICADOS -->
+ 
+    <h2>Duplicados no Estoque</h2>
+    <button id="btn-consolidar">Consolidar Duplicados</button>
+    <table id="tabela-duplicados">
+      <thead>
+        <tr>
+          <th>Nome do Produto</th>
+          <th>Quantidade Total</th>
+          <th>Registros Removidos</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+        
+    
+  </div>
+
+  <!-- TABELA DE PRODUTOS -->
+  <h2 class="categoria-titulo">Produtos no Estoque</h2>
+  <table class="produto-tabela">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Quantidade</th>
+        <th>Unidade</th>
+        <th>Categoria</th>
+        <th>Alerta Mínimo</th>
+      </tr>
+    </thead>
+    <tbody id="tabela-produtos"></tbody>
+  </table>
+
+
+
+  <!-- ESTOQUE POR CATEGORIA -->
+  <h2>Visualizar Estoque Atual por Categoria</h2>
+  <div id="tabela-estoque"></div>
+
+  <!-- SCRIPT -->
+  <script>
+    function toggleItensCaixa(selectId, targetClass) {
+      document.querySelector(`.itens-caixa.${targetClass}`).classList.toggle('hidden',
+        document.getElementById(selectId).value !== 'caixa');
+    }
+
+    // Eventos para mostrar ou esconder "Itens por Caixa"
+    document.getElementById('unidade').addEventListener('change', () => toggleItensCaixa('unidade', 'unidade'));
+    document.getElementById('tipo').addEventListener('change', () => toggleItensCaixa('tipo', 'retirada'));
+    document.getElementById('tipo1').addEventListener('change', () => toggleItensCaixa('tipo1', 'adicionar'));
+
+    // Carregar produtos nos selects
+    function carregarProdutosSelect(idSelect) {
+      fetch('obter_estoque.php')
+        .then(res => res.json())
+        .then(data => {
+          const select = document.getElementById(idSelect);
+          select.innerHTML = '';
+          data.forEach(p => {
+            const op = document.createElement('option');
+            op.value = p.id;
+            op.textContent = `${p.nome_produto} - ${p.quantidade} ${p.unidade}`;
+            select.appendChild(op);
+          });
+        });
+    }
+
+    // Submeter retirada
+    document.getElementById('form-retirar').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const msg = document.getElementById('mensagem-retirada');
+      fetch('retirar1_estoque.php', { method: 'POST', body: new FormData(this) })
+        .then(res => res.json())
+        .then(data => {
+          msg.textContent = data.status === 'sucesso' ? 'Produto retirado com sucesso!' : data.mensagem;
+          msg.className = data.status;
+          if (data.status === 'sucesso') {
+            this.reset();
+            carregarTabelaProdutos();
+            carregarProdutosSelect('produto');
+          }
+        });
+    });
+
+    // Submeter adição
+    document.getElementById('form-adicionar').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const msg = document.getElementById('mensagem-adicionar');
+      fetch('adicionar1_estoque.php', { method: 'POST', body: new FormData(this) })
+        .then(res => res.json())
+        .then(data => {
+          msg.textContent = data.status === 'sucesso' ? 'Produto adicionado com sucesso!' : data.mensagem;
+          msg.className = data.status;
+          if (data.status === 'sucesso') {
+            this.reset();
+            carregarTabelaProdutos();
+            carregarProdutosSelect('produto1');
+          }
+        });
+    });
+
+    // Tabela de estoque atual
+    function carregarTabelaProdutos() {
+      fetch('obter_estoque.php')
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.getElementById('tabela-produtos');
+          tbody.innerHTML = '';
+          data.forEach(p => {
+            tbody.innerHTML += `
+              <tr>
+                <td>${p.nome_produto}</td>
+                <td>${p.quantidade}</td>
+                <td>${p.unidade}</td>
+                <td>${p.categoria}</td>
+                <td>${p.alerta_minimo}</td>
+              </tr>`;
+          });
+        });
+    }
+
+    // Tabela por categoria
+    function carregarTabelaEstoqueCategoria() {
+      fetch('tabela_estoque_conteudo.php')
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById('tabela-estoque').innerHTML = html;
+        });
+    }
+
+    // Consolidar duplicados
+    document.getElementById('btn-consolidar').addEventListener('click', () => {
+      fetch('consolidar_duplicados.php')
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.querySelector('#tabela-duplicados tbody');
+          tbody.innerHTML = '';
+          data.forEach(p => {
+            tbody.innerHTML += `
+              <tr>
+                <td>${p.nome}</td>
+                <td>${p.quantidade_total}</td>
+                <td>${p.removidos}</td>
+              </tr>`;
+          });
+          carregarTabelaProdutos();
+        });
+    });
+
+    // Inicialização
+    carregarProdutosSelect('produto');
+    carregarProdutosSelect('produto1');
+    carregarTabelaProdutos();
+    carregarTabelaEstoqueCategoria();
+  </script>
+</body>
+</html>

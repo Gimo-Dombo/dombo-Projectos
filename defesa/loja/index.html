@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Loja Virtual</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="script.js"></script>
+</head>
+
+<h1>Loja Virtual</h1>
+<input type="text" id="search" placeholder="Buscar produtos...">
+
+<div id="productGallery"></div>
+
+
+
+<div id="cartInfo">
+  <p>Itens no carrinho: <span id="itemCount">0</span></p>
+  <p>Valor total: <span id="totalValue">0</span> MZN</p>
+  <button id="viewCart">Ver Produtos no Carrinho</button>
+</div>
+<div id="cartImages" style="display: none;">
+  <h3>Produtos no Carrinho:</h3>
+  <div id="imageGallery"></div>
+</div>
+
+
+<div id="confirmationMessage" style="display:none;">Produto adicionado ao carrinho!</div>
+
+</body>
+</html>

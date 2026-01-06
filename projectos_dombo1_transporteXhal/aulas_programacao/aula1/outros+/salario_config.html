@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurar Salário por Cargo</title>
+  <link rel="stylesheet" href="estilo12.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f2f2f2; }
+    h2 { color: #333; }
+    .form-box { background: #fff; padding: 20px; border-radius: 10px; width: 500px; margin-bottom: 20px; }
+    input, select, button { padding: 10px; width: 100%; margin: 10px 0; }
+    .resultado { background: #e8ffe8; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+
+  <h2>Definir Salário Base por Cargo</h2>
+  <div class="form-box">
+    <label for="cargo">Cargo:</label>
+    <select id="cargo">
+      <option value="gerente">Gerente</option>
+      <option value="funcionario-plus">Funcionário Plus</option>
+      <option value="funcionario-balcao">Funcionário Balcão</option>
+      <option value="funcionario-interacao">Funcionário Interação</option>
+      <option value="administrador">Administrador</option>
+      <option value="patrao">Patrão</option>
+    </select>
+
+    <label for="salario">Salário Base (MT):</label>
+    <input type="number" id="salario" placeholder="Insira o salário base" required>
+
+    <label for="bonus">Bônus (MT):</label>
+    <input type="number" id="bonus" placeholder="Insira o bônus (opcional)">
+
+    <button id="definirSalario">Salvar Configuração</button>
+    <div id="resultado" class="resultado"></div>
+  </div> 
+
+  <div class="form-box">
+    <h3>Horas Extras Registradas por Cargo</h3>
+    <button id="verHoras">Verificar</button>
+    <div id="extras"></div> 
+  </div>
+
+  <script>
+   $(document).ready(function () {
+  $("#definirSalario").click(function () {
+    const cargo = $("#cargo").val();
+    const salario = parseFloat($("#salario").val());
+    const bonus = parseFloat($("#bonus").val()) || 0;
+
+    if (!cargo || isNaN(salario) || salario <= 0) {
+      mostrarMensagem("Preencha os campos corretamente.", false);
+      return;
+    }
+
+    $.ajax({
+      url: "php1/definir_salario.php",
+      method: "POST",
+      dataType: "json",
+      data: {
+        cargo: cargo,
+        salario: salario,
+        bonus: bonus
+      },
+      success: function (res) {
+        mostrarMensagem(res.mensagem, true);
+        $("#salario").val("");
+        $("#bonus").val("");
+      },
+      error: function () {
+        mostrarMensagem("Erro ao salvar configuração. Tente novamente.", false);
+      }
+    });
+  });
+
+  $("#verHoras").click(function () {
+    $.get("php1/ver_horas_extras.php", function (data) {
+      $("#extras").html(data);
+    }).fail(function () {
+      $("#extras").html("<p style='color:red;'>Erro ao buscar horas extras.</p>");
+    });
+  });
+
+  function mostrarMensagem(mensagem, sucesso) {
+    const cor = sucesso ? "#d4f8d4" : "#f8d4d4";
+    $("#resultado")
+      .css({ "background-color": cor })
+      .hide()
+      .html(mensagem)
+      .fadeIn(400)
+      .delay(3000)
+      .fadeOut(400);
+  }
+});
+
+  </script>
+
+</body>
+</html>

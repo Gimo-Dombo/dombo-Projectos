@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cadastro de Prato</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    fieldset {
+      margin-bottom: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      background-color: #fff;
+      border: 1px solid #ccc;
+    }
+    legend {
+      font-weight: bold;
+      padding: 0 10px;
+    }
+    label, input, select, textarea, button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #resposta {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #e0ffe0;
+      border-left: 4px solid #28a745;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Gestão de Pratos e Ingredientes</h2>
+
+  <!-- Cadastro de Prato -->
+  <form id="form-prato" action="php2/cadastrar_prato.php" method="post">
+    <fieldset>
+      <legend>Cadastro de Novo Prato</legend>
+      <label for="nome_prato">Nome do prato:</label>
+      <input type="text" name="nome_prato" id="nome_prato" required>
+
+      <label for="descricao">Descrição:</label>
+      <textarea name="descricao" id="descricao" required></textarea>
+
+      <label for="categoria">Categoria:</label>
+      <select name="categoria" id="categoria" required>
+        <option value="">-- Selecione --</option>
+        <option value="Entrada">Entrada</option>
+        <option value="Prato Principal">Prato Principal</option>
+        <option value="Lanche/Sanduíche">Lanche/Sanduíche</option>
+        <option value="Bebida">Bebida</option>
+        <option value="Sobremesa">Sobremesa</option>
+      </select>
+
+      <label for="preco">Preço:</label>
+      <input type="number" step="0.01" name="preco" id="preco" required>
+
+      <label for="pratos_por_panela">Pratos por panela:</label>
+      <input type="number" name="pratos_por_panela" id="pratos_por_panela" required>
+
+      <button type="submit">Cadastrar Prato</button>
+    </fieldset>
+  </form>
+
+  <!-- Cadastro de Ingredientes -->
+  <form id="form-ingrediente">
+    <fieldset>
+      <legend>Adicionar Ingredientes ao Prato</legend>
+
+      <label for="prato_id">Selecione o Prato:</label>
+      <select name="prato_id" id="prato_id" required></select>
+
+      <label for="ingrediente_id">Ingrediente:</label>
+      <select name="ingrediente_id" id="ingrediente_id" required></select>
+
+      <label for="quantidade_por_panela">Quantidade por Panela:</label>
+      <input type="number" name="quantidade_por_panela" id="quantidade_por_panela" step="0.01" required>
+
+      <button type="submit">Adicionar Ingrediente</button>
+    </fieldset>
+  </form>
+
+  <div id="resposta"></div>
+
+  <script>
+    async function carregarDados() {
+      try {
+        const pratos = await fetch("listar_pratos.php").then(r => r.json());
+        const ingredientes = await fetch("listar_estoque1.php").then(r => r.json());
+
+        const pratoSelect = document.getElementById("prato_id");
+        pratoSelect.innerHTML = pratos.map(p => `<option value="${p.id}">${p.nome}</option>`).join("");
+
+        const ingrSelect = document.getElementById("ingrediente_id");
+        ingrSelect.innerHTML = ingredientes.map(i => `<option value="${i.id}">${i.nome} (${i.tipo})</option>`).join("");
+      } catch (erro) {
+        document.getElementById("resposta").innerText = "Erro ao carregar dados: " + erro;
+      }
+    }
+
+    document.getElementById("form-prato").addEventListener("submit", async e => {
+      e.preventDefault();
+      const form = new FormData(e.target);
+
+      const res = await fetch("cadastrar_prato.php", {
+        method: "POST",
+        body: form
+      });
+
+      const texto = await res.text();
+      document.getElementById("resposta").innerText = texto;
+      e.target.reset();
+      await carregarDados(); // Atualiza lista de pratos
+    });
+
+    document.getElementById("form-ingrediente").addEventListener("submit", async e => {
+      e.preventDefault();
+      const form = new FormData(e.target);
+
+      const res = await fetch("cadastrar_ingrediente_prato.php", {
+        method: "POST",
+        body: form
+      });
+
+      const texto = await res.text();
+      document.getElementById("resposta").innerText = texto;
+      e.target.reset();
+    });
+
+    carregarDados(); // Executa ao carregar a página
+  </script>
+
+</body>
+</html>

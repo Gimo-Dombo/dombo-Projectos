@@ -1,0 +1,21 @@
+<?php
+
+include("bancoDadosConect.php");
+
+$sql = "SELECT * FROM produtos ORDER BY procurados  DESC LIMIT 10";
+$result = $conexao->query($sql);
+
+$produtosProcurados = [];
+if ($result->num_rows > 0) {
+    while($row = $result->fetch_assoc()) {
+        $produtosProcurados[] = $row;
+    }
+}
+
+echo 
+json_encode($produtosProcurados);
+
+
+
+
+?>

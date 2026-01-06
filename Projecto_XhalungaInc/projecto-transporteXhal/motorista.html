@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Motorista</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <h1>Cadastro de Motorista</h1>
+        <form id="motoristaForm">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="anos_experiencia">Anos de Experiência:</label>
+            <input type="number" id="anos_experiencia" name="anos_experiencia" required>
+
+            <label for="tipo_carta">Tipo de Carta de Condução:</label>
+            <select id="tipo_carta" name="tipo_carta" required>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+
+            <label for="veiculo_id">Veículo Associado:</label>
+            <input type="number" id="veiculo_id" name="veiculo_id" required>
+
+            <label for="cobrador_id">Cobrador Associado:</label>
+            <input type="number" id="cobrador_id" name="cobrador_id" required>
+
+            <label for="proprietario_id">Proprietário Associado:</label>
+            <input type="number" id="proprietario_id" name="proprietario_id" required>
+
+            <button type="submit">Registrar Motorista</button>
+        </form>
+
+        <div id="mensagem"></div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $("#motoristaForm").submit(function(event) {
+                event.preventDefault();
+                $.ajax({
+                    url: 'api/motorista.php',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function(response) {
+                        $("#mensagem").html(`<p>${response.mensagem}</p>`);
+                        if (response.status === 'sucesso') {
+                            $("#motoristaForm")[0].reset();
+                        }
+                    },
+                    error: function() {
+                        $("#mensagem").html('<p>Erro ao processar a requisição.</p>');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Pagamentos - Patrão</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body { font-family: Arial; background: linear-gradient(to right, #1f4037, #99f2c8); color: #fff; padding: 20px; }
+    select, button, input { padding: 10px; margin: 5px; }
+    .resultado { background: #fff; color: #000; padding: 15px; border-radius: 10px; margin-top: 15px; }
+    .hidden { display: none; }
+    .resultado.hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <h2>Painel de Pagamentos - Acesso Exclusivo do Patrão</h2>
+
+  <label for="funcionario">Selecionar Funcionário:</label>
+  <select id="funcionario"></select>
+  <button id="calcular">Calcular Pagamento</button>
+  <div class="resultado hidden">
+  <div class="resultado" style="display:none;">
+    <h3>Resumo do Pagamento</h3>
+    <p id="salario_mensal"></p>
+    <p id="adicional_noturno"></p>
+    <p id="decimo_terceiro"></p>
+    <p id="ferias"></p>
+    <button id="confirmar_pagamento">Confirmar Pagamento</button>
+    <button id="liberar_ferias">Liberar Férias</button>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      // Buscar lista de funcionários
+      $.getJSON("php1/buscar_funcionario.php", function(data) {
+        $.each(data, function(index, item) {
+          $('#funcionario').append('<option value="'+item.id+'">'+item.nome+'</option>');
+          
+        });
+      });
+
+      // Calcular pagamento
+      $('#calcular').click(function () {
+        let id = $('#funcionario').val();
+
+        $.ajax({
+          url: 'php1/calcular_pagamentos.php',
+          method: 'POST',
+          data: { id_funcionario: id },
+          dataType: 'json',
+          success: function (res) {
+            $('.resultado').show();
+            $('#salario_mensal').text("Salário Mensal: " + res.salario_mensal + " MZN");
+            $('#adicional_noturno').text("Adicional Noturno: " + res.adicional_noturno + " MZN");
+            $('#decimo_terceiro').text("Décimo Terceiro: " + res.decimo_terceiro + " MZN");
+            $('#ferias').text("Férias: " + res.ferias + " MZN");
+
+            $('#confirmar_pagamento').off().click(function () {
+              alert('Pagamento confirmado para ' + res.nome_funcionario);
+              // Aqui poderia ser feito um POST para salvar no banco
+                $.post('php1/confirmar_pagamento.php', { id_funcionario: id }, function(resp) {
+                    alert(resp.mensagem);
+                }, 'json');
+
+            });
+
+            $('#liberar_ferias').off().click(function () {
+              $.post('php1/liberar_ferias.php', { id_funcionario: id }, function(resp) {
+                alert(resp.mensagem);
+              }, 'json');
+            });
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

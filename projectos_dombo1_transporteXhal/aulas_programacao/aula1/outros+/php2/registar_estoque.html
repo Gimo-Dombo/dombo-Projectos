@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Estoque</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #218838;
+        }
+        #mensagem {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <form id="formEstoque">
+        <h2>Registrar Produto no Estoque</h2>
+        <input type="text" name="nome_produto" placeholder="Nome do Produto" required>
+        <input type="number" name="quantidade" placeholder="Quantidade" required min="1">
+        <label for="unidade">Unidade</label>
+        <select id="unidade" name="unidade" required>
+            <option value="">-- Unidade --</option>
+            <option value="un">Unidade</option>
+            <option value="kg">Kg</option>
+            <option value="L">Litro</option>
+            <option value="g">Grama</option>
+        </select>
+        <input type="number" name="alerta_minimo" placeholder="Alerta Mínimo" required min="0">
+        <button type="submit">Registrar</button>
+        <div id="mensagem"></div>
+    </form>
+
+    <script>
+        $(document).ready(function () {
+            $('#formEstoque').on('submit', function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: 'registar_estoque.php',
+                    method: 'POST',
+                    data: $(this).serialize(),
+                    success: function (resposta) {
+                        $('#mensagem').html(resposta).css('color', 'green');
+                        $('#formEstoque')[0].reset();
+                    },
+                    error: function () {
+                        $('#mensagem').html('Erro ao registrar o produto!').css('color', 'red');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

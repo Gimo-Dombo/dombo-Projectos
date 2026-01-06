@@ -1,0 +1,369 @@
+/* Resetando margens e paddings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+}
+
+/* Barra Lateral */
+.sidebar {
+    width: 250px;
+    height: 100%;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding-top: 20px;
+    position: fixed;
+}
+
+.sidebar-header {
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.sidebar ul li {
+    padding: 10px;
+    border-bottom: 1px solid #34495e;
+}
+
+.sidebar ul li a {
+    color: #ecf0f1;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+}
+
+.sidebar ul li a:hover {
+    background-color: #34495e;
+}
+
+/* Barra Superior */
+.header {
+    width: 100%;
+    background-color: #34495e;
+    color: #ecf0f1;
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header nav ul {
+    list-style-type: none;
+}
+
+.header nav ul li {
+    display: inline;
+    margin-left: 20px;
+}
+
+.header nav ul li a {
+    color: #ecf0f1;
+    text-decoration: none;
+}
+
+.header nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Conteúdo Principal */
+.content {
+    margin-left: 250px;
+    margin-top: 60px;
+    padding: 20px;
+    width: 100%;
+}
+
+section {
+    display: none;
+}
+
+section h2 {
+    margin-bottom: 20px;
+}
+
+/* Mostrar a seção ativa */
+section:target {
+    display: block;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .content {
+        margin-left: 200px;
+    }
+
+    .header-content {
+        font-size: 14px;
+    }
+
+    .sidebar ul li {
+        font-size: 14px;
+    }
+}
+/* Efeito de transição suave para o menu lateral */
+.sidebar ul li a {
+    color: #ecf0f1;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+    background-color: #34495e;
+    transform: scale(1.05);
+}
+
+/* Animação para as seções do conteúdo */
+section {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+section:target {
+    display: block;
+    opacity: 1;
+}
+
+/* Animação de carregamento */
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+#sidebar {
+    animation: slideIn 0.5s ease;
+}
+/* Carro em Movimento */
+.carro {
+    position: fixed;
+    bottom: 50px;
+    left: -200px;  /* Começa fora da tela à esquerda */
+    animation: moverCarro 10s linear infinite;
+}
+
+.carro img {
+    width: 100px; /* Ajuste o tamanho do carro */
+}
+
+/* Animação para o carro */
+@keyframes moverCarro {
+    0% {
+        left: -200px;
+    }
+    50% {
+        left: 50%;
+        transform: translateX(-50%); /* Centraliza o carro */
+    }
+    100% {
+        left: 100%;
+    }
+}
+/* Transições suaves entre seções */
+section {
+    display: none;
+    opacity: 0;
+    transform: translateX(-100%);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+/* Ao clicar, a seção será exibida com animação */
+section:target {
+    display: block;
+    opacity: 1;
+    transform: translateX(0);
+}
+/* Menu lateral */
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 15px 20px;
+    transition: background-color 0.3s ease, transform 0.3s ease, padding 0.3s ease;
+}
+
+.sidebar ul li a i {
+    margin-right: 10px;
+}
+
+.sidebar ul li a:hover {
+    background-color: #34495e;
+    transform: scale(1.05);
+    padding-left: 30px;
+}
+/* Layout Responsivo */
+@media (max-width: 768px) {
+    .sidebar {
+        position: absolute;
+        left: -250px; /* Ocultar a barra lateral */
+        width: 250px;
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.show {
+        left: 0; /* Exibir a barra lateral ao clicar */
+    }
+
+    .main-content {
+        margin-left: 0; /* Remover o deslocamento da barra lateral */
+    }
+
+    #toggle-sidebar {
+        display: block; /* Mostrar o botão de abrir/fechar menu */
+    }
+}
+
+/* Botão para abrir barra lateral em dispositivos móveis */
+#toggle-sidebar {
+    display: flex;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background-color: #34495e;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Estilo para notificações */
+.notifications {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+}
+
+.notification {
+    background-color: #f39c12;
+    color: #fff;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 5px;
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.notification i {
+    margin-right: 10px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Exibir notificações */
+.notifications .notification.show {
+    display: block;
+}
+
+.search-bar {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.search-bar input {
+    padding: 10px;
+    font-size: 16px;
+    width: 300px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#dataList {
+    list-style-type: none;
+    padding: 0;
+}
+
+#dataList li {
+    margin: 10px 0;
+}
+   
+/* Layout Responsivo para telas grandes */
+@media (min-width: 768px) {
+    .sidebar {
+        width: 250px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+    }
+
+    .main-content {
+        margin-left: 250px;
+    }
+
+    .header {
+        padding: 20px;
+        background-color: #34495e;
+        color: #fff;
+        text-align: center;
+    }
+}
+
+/* Layout para dispositivos móveis */
+@media (max-width: 768px) {
+    .sidebar {
+        position: absolute;
+        left: -250px;
+        width: 250px;
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    #toggle-sidebar {
+        display: block;
+    }
+}
+
+#toggle-sidebar {
+    display: flex;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background-color: #34495e;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}

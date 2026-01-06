@@ -1,0 +1,24 @@
+if (!function_exists('verificar_acesso')) {
+    function verificar_acesso(array $cargosPermitidos = []) {
+        if (empty($_SESSION['cargo']) || !in_array($_SESSION['cargo'], $cargosPermitidos)) {
+            // Caminho do arquivo de log
+            $logFile = __DIR__ . '/../logs/acessos_negados.log'; // Ajuste o caminho conforme necessário
+
+            // Dados para registrar
+            $data = date("Y-m-d H:i:s");
+            $ip = $_SERVER['REMOTE_ADDR'] ?? 'IP desconhecido';
+            $usuario = $_SESSION['email'] ?? 'usuário não autenticado';
+            $pagina = $_SERVER['REQUEST_URI'];
+
+            $mensagem = "[$data] Acesso negado para $usuario (IP: $ip) na página $pagina\n";
+
+            // Grava no log
+            file_put_contents($logFile, $mensagem, FILE_APPEND);
+
+            // Redireciona para a página de login
+            header("Location: login.php?erro=acesso_negado");
+            exit();
+        }
+    }
+}
+

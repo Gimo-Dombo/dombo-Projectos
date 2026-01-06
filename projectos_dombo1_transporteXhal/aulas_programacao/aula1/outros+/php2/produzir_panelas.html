@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h3>Produzir Panela</h3>
+<form id="form-panela">
+  <select name="prato_id">
+    <option value="1">Feijoada</option>
+    <option value="2">Sopa de Legumes</option>
+  </select>
+  <input type="number" name="quantidade_panela" placeholder="Qtd panelas" required>
+  <button type="submit">Produzir</button>
+</form>
+
+<div id="resultado"></div>
+
+<script>
+document.getElementById('form-panela').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = new FormData(e.target);
+
+  const res = await fetch('produzir_panela.php', {
+    method: 'POST',
+    body: form
+  });
+
+  const texto = await res.text();
+  document.getElementById('resultado').textContent = texto;
+});
+</script>
+
+
+
+</body>
+</html>

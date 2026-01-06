@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Viagem</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Registro de Viagem</h1>
+<form id="form-registro-viagem" method="POST" action="registro_viagem.php">
+<label for="rota_id">ID da Rota:</label>
+<input type="text" id="rota_id" name="rota_id" required>
+
+<label for="hora_partida">Hora de Partida:</label>
+<input type="datetime-local" id="hora_partida" name="hora_partida" required>
+
+<label for="hora_chegada">Hora de Chegada:</label>
+<input type="datetime-local" id="hora_chegada" name="hora_chegada" required>
+
+<label for="paragens">Paragens (JSON):</label>
+<textarea id="paragens" name="paragens" required></textarea>
+
+<button type="submit">Registrar Viagem</button>
+</form>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            $('#form-registro-viagem').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'registro_viagem.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao registrar viagem.');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Elementos com jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <ul id="carro">
+        <li>Ford</li>
+        <li>Chevrolet</li>
+    </ul>
+    <button id="add-carro">Adicionar Carro</button>
+    <script>
+        $(document).ready(function() {
+            $('#add-carro').click(function() {
+                $('#carro').append('<li>Honda</li>');
+            });
+        });
+    </script>
+</body>
+</html>

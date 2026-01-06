@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estlos.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Gestão de Transporte</title>
+</head>
+<body>
+
+    <div class="container mt-5">
+        <h1 class="mb-4 text-center"> Adicionar Nova Rota</h1>
+   
+    <form action="adicionar_rota.php" method="POST">
+<div class="mb-3">
+        <label for="provincia" class="form-label"> Provincia: </label>
+        <select name="provincia" id="provincia" class="form-control">
+            <option value="MP"> Maputo Provincia </option>
+            <option value="MC"> Maputo Cidade </option>
+            <option value="GZ"> Gaza </option>
+            <option value="IB"> Inhambane </option>
+            <option value="SF"> Sofala </option>
+            <option value="MN"> Manica </option>
+            <option value="TT"> Tete </option>
+            <option value="ZB"> Zambezia </option>
+            <option value="NP"> Nampula </option>
+            <option value="NI">Niassa </option>
+            <option value="CD"> Cabo Delgado </option>
+        </select>
+</div>
+<div class="mb-3">
+        <label for="cidade" class="form-label">Cidade:</label>
+        <input type="text" id="cidade" name="cidade" class="form-control" required><br><br>
+        </div>
+        <div class="mb-3">
+        <label for="cor_faixa" class="form-label"> Cor da Faixa: </label>
+        <input type="color" name="cor_faixa" id="cor_faixa" class="form-control">
+        </div>
+        <div class="mb-3">
+        <label for="partida" class="form-label">Partida:</label>
+        <input type="text" id="partida" name="partida" class="form-control" required><br><br>
+        </div>
+        <div class="mb-3">
+        <label for="destino" class="form-label">Destino:</label>
+        <input type="text" id="destino" name="destino" class="form-control" required><br><br>
+        </div>
+        <div class="mb-3">
+            <label for="nome_rota" class="form-label"> Selecione a Rota: </label>
+            <select name="nome_rota" id="nome_rota" class="form-select">
+               
+                <optgroup label="Maputo Cidade - Maputo Cidade "> 
+                    <option value="A.Voador - P. Combatentes">A. Voador ' P. Combatentes </option>
+                      <option value="Zimpeto - A.Voador"> Zimpeto - A. Voador </option>
+                     <option value="A. Voador - P. Combatentes"> A. Voador - P. Combatentes </option> </optgroup>
+                     <option value="P. Combatentes - Museu"> P. Combatentes - Museu </option>
+                     <option value="Museu - P. Combatentes"> Museu - P. Combatentes </option>
+                     <option value="P. Combatentes - Zimpeto"> P. Combatentes - Zimpeto </option>
+                     <option value="Zimpeto - P. Combatentes"> Zimpeto - P. Combatentes </option>
+                      <optgroup label="Maputo Província - Maputo Cidade ">
+                         <option value="matola Gare - Zimpeto">Matola Gare - Zimpeto </option> 
+                         <option value="Zimpeto - Matola Gare"> Zimpeto - Matola Gare </option>
+                         <option value="Malhapsene - Zimpeto"> Malhapsene - Zimpeto </option>
+                         <option value="Zimpeto - Malhapsene"> Zimpeto - Malhapsene </option>
+                    <option value="Mozal - Zimpeto"> Mozal - Zimpeto </option>
+                    <option value="Zimpeto - Mozal"> Zimpeto - Mozal </option>
+                </optgroup>
+                    <optgroup label="Maputo Provincia - Maputo Provincia ">
+                        <option value="Muhalaze - H. Provincial"> Muhalaze - H.Provincial </option>
+                        <option value="Malhapsene - Boane "> Malhapsene - Boane</option>
+                        <option value="Matola Gare - Boane"> Matola Gare - Boane </option>
+                    </optgroup>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Adicionar Rota</button>
+    </form>
+
+    </div>
+</body>
+</html>

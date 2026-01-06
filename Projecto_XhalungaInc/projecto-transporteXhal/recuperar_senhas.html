@@ -1,0 +1,33 @@
+<div id="passwordRecoveryModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Recuperar Senha</h2>
+        <form id="recoverForm" action="recuperar_senha.php" method="POST">
+            <label for="emailOrPhone">E-mail ou Número de Celular:</label>
+            <input type="text" id="emailOrPhone" name="emailOrPhone" required>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+</div>
+<script>
+$(document).ready(function () {
+    const modal = $("#passwordRecoveryModal");
+    const closeBtn = $(".close");
+
+    $("#recoverPassword").click(function (e) {
+        e.preventDefault();
+        modal.show();
+    });
+
+    closeBtn.click(function () {
+        modal.hide();
+    });
+
+    $(window).click(function (event) {
+        if ($(event.target).is(modal)) {
+            modal.hide();
+        }
+    });
+});
+  
+</script>

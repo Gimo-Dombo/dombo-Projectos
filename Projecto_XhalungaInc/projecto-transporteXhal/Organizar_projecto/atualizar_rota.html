@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atualização de Rotas</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Atualização de Rotas</h1>
+<form id="form-atualizar-rota" method="POST" action="atualizar_rota.php">
+<label for="rota_id">ID da Rota:</label>
+<input type="text" id="rota_id" name="rota_id" required>
+
+<label for="partida">Partida:</label>
+<input type="text" id="partida" name="partida" required>
+
+<label for="destino">Destino:</label>
+<input type="text" id="destino" name="destino" required>
+
+<label for="paragens">Paragens (separadas por vírgula):</label>
+<input type="text" id="paragens" name="paragens" required>
+
+<button type="submit">Atualizar</button>
+</form>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            $('#form-atualizar-rota').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'atualizar_rota.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao atualizar rota.');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

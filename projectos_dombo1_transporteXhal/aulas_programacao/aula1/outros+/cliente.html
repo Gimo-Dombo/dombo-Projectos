@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍽️ Restaurante & Bar</title>
+  <link rel="stylesheet" href="estilo3.css">
+</head>
+<body>
+
+  <header>
+    <h1>🍽️ Restaurante & Bar</h1>
+  </header>
+
+  <aside>
+    <nav>
+      <ul>
+        <li><a href="#">🏠 Início</a></li>
+        <li><a href="#menu_cardapio">📖 Cardápio</a></li>
+        <li><a href="#menu_bar">🍹 Bar</a></li>
+        <li><a href="#">🛒 Pedidos Online</a></li>
+        <li><a href="#">📍 Localização</a></li>
+        <li><a href="#">📞 Contato / Reservas</a></li>
+        <li><a href="#">👤 Área do Cliente</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    
+
+    <div class="C">
+      <div class="C1">
+        <!-- Área para exibir o Cardápio do Dia -->
+        <section id="exibir_cardapio">
+          <h2>Pratos do Dia</h2>
+          <div id="lista_cardapio" class="grid"></div>
+        </section>
+      </div>
+
+      <div class="C2">
+        <!-- Área para exibir o Cardápio do Bar -->
+        <section id="exibir_bar">
+          <h2>Menu do Bar</h2>
+          <div id="lista_bar" class="grid"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="C">
+      <div class="C1">
+        <div class="C">
+            <div class="C1">
+              <section id="pedido_cardapio_dia">
+                <h2>Pedido do Cardápio do Dia</h2>
+          
+                <label for="mesa_nome">Nome da Mesa:</label>
+                <input type="text" id="mesa_nome" placeholder="Ex: Mesa João" required>
+          
+                <label for="mesa_numero">Número da Mesa:</label>
+                <input type="number" id="mesa_numero" placeholder="Ex: 5" required>
+          
+                <label for="selectUpdateCardapio">Selecione um Prato:</label>
+                <select id="selectUpdateCardapio">
+                  <option value="">Selecione um prato</option>
+                </select>
+          
+                <label for="selectUpdateBar">Selecione uma Bebida:</label>
+                <select id="selectUpdateBar">
+                  <option value="">Selecione uma bebida</option>
+                </select>
+          
+                <button type="button" id="adicionarPedido">Adicionar Pedido</button>
+                <button type="button" id="removerPedido">Remover Pedido</button>
+                <button type="button" id="limparPedido">Limpar Pedido</button>
+
+                
+          
+                <!-- Tabela dos pedidos -->
+                <table id="tabelaPedidos">
+                  <thead>
+                    <tr>
+                      <th>Nome Mesa</th>
+                      <th>Nº Mesa</th>
+                      <th>Prato</th>
+                      <th>Bebida</th>
+                      <th>Preço</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+          
+                <p>Total de Itens: <span id="totalItens">0</span></p>
+                <p>Preço Total: <span id="precoTotal">0 MZN</span></p>
+          
+                <form id="formEnviarPedido" method="POST" action="salvar_pedido.php">
+                  <input type="hidden" name="dados_pedido" id="dados_pedido">
+                  <button type="submit">Fazer o Pedido</button>
+                </form>
+          
+                <div id="mensagem_pedido"></div>
+              </section>
+            </div>
+          </div>
+          
+
+          <div id="mensagem"></div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="js/cardapio1.js"></script>
+  <script src="pedido_cardapio.js"></script>
+</body>
+</html>

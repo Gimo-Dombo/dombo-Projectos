@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Controle do Proprietário</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Painel de Controle do Proprietário</h1>
+<table id="tabela-viaturas">
+<thead>
+<tr>
+<th>Matrícula</th>
+<th>Modelo</th>
+<th>Capacidade</th>
+<th>Motorista</th>
+<th>Cobrador</th>
+</tr>
+</thead>
+<tbody>
+<!-- Dados das viaturas serão inseridos aqui -->
+</tbody>
+</table>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            var proprietario_id = 1; // Substitua pelo ID do proprietário logado
+
+            $.ajax({
+                type: 'GET',
+                url: 'painel_proprietario.php',
+                data: { proprietario_id: proprietario_id },
+                success: function(data) {
+                    var viaturas = JSON.parse(data);
+                    viaturas.forEach(function(viatura) {
+                        $('#tabela-viaturas tbody').append(
+'<tr>' +
+'<td>' + viatura.matricula + '</td>' +
+'<td>' + viatura.modelo + '</td>' +
+'<td>' + viatura.capacidade + '</td>' +
+'<td>' + (viatura.motorista ? viatura.motorista : 'N/A') + '</td>' +
+'<td>' + (viatura.cobrador ? viatura.cobrador : 'N/A') + '</td>' +
+'</tr>'
+                        );
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar dados das viaturas.');
+                }
+            });
+        });
+</script>
+</body>
+</html>

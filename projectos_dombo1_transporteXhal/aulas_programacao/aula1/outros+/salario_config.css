@@ -1,0 +1,107 @@
+/* Reset básico */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #1f1c2c, #928dab);
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+  }
+  
+  h2, h3 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  /* Formulário */
+  form {
+    max-width: 500px;
+    margin: 0 auto 30px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  }
+  
+  label {
+    display: block;
+    margin: 10px 0 5px;
+  }
+  
+  input[type="text"],
+  input[type="number"] {
+    width: 100%;
+    padding: 8px 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+    color: #000;
+  }
+  
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #28a745;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  button:hover {
+    background-color: #218838;
+  }
+  
+  /* Tabela */
+  table {
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  
+  th, td {
+    padding: 12px;
+    text-align: center;
+    color: #fff;
+  }
+  
+  th {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+  
+  tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+  
+  input.editar-salario,
+  input.editar-bonus {
+    width: 80px;
+    text-align: center;
+    padding: 5px;
+    border-radius: 6px;
+    border: none;
+  }
+  
+  .salvar-edicao {
+    background-color: #007bff;
+    color: white;
+    margin-right: 5px;
+  }
+  
+  .salvar-edicao:hover {
+    background-color: #0056b3;
+  }
+  
+  .excluir-salario {
+    background-color: #dc3545;
+    color: white;
+  }
+  
+  .excluir-salario:hover {
+    background-color: #a71d2a;
+  }
+  

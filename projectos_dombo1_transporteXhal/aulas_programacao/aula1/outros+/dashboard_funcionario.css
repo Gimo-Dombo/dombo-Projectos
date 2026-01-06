@@ -1,0 +1,81 @@
+/* Estilo do sidebar, tema, responsividade */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 100vh;
+    background: #222;
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+    z-index: 1000;
+  }
+  
+  .sidebar .logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  
+  .sidebar nav a {
+    display: flex;
+    align-items: center;
+    color: #ddd;
+    text-decoration: none;
+    padding: 12px 10px;
+    border-radius: 6px;
+    margin: 5px 0;
+    transition: 0.3s;
+  }
+  
+  .sidebar nav a:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+  }
+  
+  .main-content {
+    margin-left: 260px;
+    padding: 20px;
+  }
+  
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  body.dark {
+    background: #1a1a1a;
+    color: #eee;
+  }
+  
+  body.dark .sidebar {
+    background: #111;
+  }
+  
+  body.dark input, body.dark button, body.dark table {
+    background: #2c2c2c;
+    color: #fff;
+  }
+  
+  /* Responsivo */
+  @media (max-width: 768px) {
+    .sidebar {
+      width: 100%;
+      height: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+      padding: 10px;
+    }
+    .main-content {
+      margin-left: 0;
+    }
+  }
+  

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animações Personalizadas com jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="animation-box" style="width: 100px; height: 100px; background-color: green; position: relative;"></div>
+    <button id="animate-box">Animar</button>
+    <script>
+        $(document).ready(function() {
+            $('#animate-box').click(function() {
+                $('.animation-box').animate({
+                    width: '200px',
+                    height: '200px',
+                    left: '+=100px'
+                }, 1000, function() {
+                    // Retornar à posição original
+                    $(this).animate({
+                        width: '100px',
+                        height: '100px',
+                        left: '-=100px'
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

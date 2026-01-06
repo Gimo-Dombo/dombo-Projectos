@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>Login</h1>
+        <form id="loginForm" onsubmit="validarLogin(event)">
+            <label for="nomeUtilizador">Nome de Utilizador:</label>
+            <input type="text" id="nomeUtilizador" name="nome_utilizador" required>
+            
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required>
+            
+            <button type="submit">Entrar</button>
+        </form>
+        <p>
+            <a href="recuperar_senha.html">Esqueci minha senha</a> |
+            <a href="cadastro.html">Não tenho cadastro</a>
+        </p>
+    </div>
+
+    <script>
+        // Simula validação de login (banco de dados ou API seria necessário em um sistema real)
+        function validarLogin(event) {
+            event.preventDefault();
+            const nomeUtilizador = document.getElementById("nomeUtilizador").value;
+            const senha = document.getElementById("senha").value;
+
+            // Simulação de autenticação
+            if (nomeUtilizador === "admin" && senha === "1234") {
+                window.location.href = "painel_principal.html";
+            } else {
+                alert("Nome de utilizador ou senha inválidos!");
+            }
+        }
+    </script>
+</body>
+</html>

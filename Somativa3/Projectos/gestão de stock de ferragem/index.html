@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Estoque</title>
+    <link rel="stylesheet" href="styles.css">
+  
+  <style>
+  
+  /* styles.css */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+}
+
+form {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+input, button {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+button {
+    background-color: #0074D9;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+}
+
+  
+  </style>
+  
+</head>
+<body>
+    <h1>Cadastro de Produtos</h1>
+    <form id="product-form">
+        <label for="product-name">Nome do Produto:</label>
+        <input type="text" id="product-name" required>
+        <br>
+        <label for="product-quantity">Quantidade:</label>
+        <input type="number" id="product-quantity" required>
+        <br>
+        <label for="product-price">Valor:</label>
+        <input type="number" id="product-price" step="0.01" required>
+        <br>
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <div id="product-list">
+        <!-- Tabela de registros será preenchida via JavaScript -->
+    </div>
+  
+  <h2>Produtos Disponíveis</h2>
+    <table id="product-table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Quantidade</th>
+                <th>Preço</th>
+                <th>Selecionar</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Linhas da tabela serão preenchidas via JavaScript -->
+        </tbody>
+    </table>
+  
+  
+<h2>Produtos Selecionados</h2>
+<ul id="selected-products"></ul
+<button onclick="exibirInformacoesProduto()">Imprimir Informações</button>
+
+    <script src="script1.js"></script>
+</body>
+</html>

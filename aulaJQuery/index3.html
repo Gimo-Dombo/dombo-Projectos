@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registo</title>
+</head>
+<body>
+    <button id="mostrarFormulario"> Registar </button>
+    <div id="formularioCadastro">
+        <form id="cadastroForm">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required><br><br>
+            <label for="apelido">Apelido:</label>
+            <input type="text" id="apelido" name="apelido" required><br><br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required><br><br>
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required><br><br>
+            <label for="confirmarSenha">Confirmar Senha:</label>
+            <input type="password" id="confirmarSenha" name="confirmarSenha" required><br><br>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+    <div id="mensagemConfirmacao">Cadastro realizado com sucesso!</div>
+    <div id="dadosCadastrados"></div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+  
+  <script>
+  
+  $(document).ready(function() {
+    // Aplicar estilos dinâmicos ao carregar a página
+    $('body').css({
+        'font-family': 'Arial, sans-serif',
+        'background-color': '#f4f4f4',
+        'display': 'flex',
+        'flex-direction': 'column',
+        'align-items': 'center',
+        'height': '100vh',
+        'margin': '0',
+        'padding': '20px'
+    });
+
+    $('#formularioCadastro').css({
+        'display': 'none',
+        'background': '#fff',
+        'padding': '20px',
+        'border-radius': '8px',
+        'box-shadow': '0 0 10px rgba(0, 0, 0, 0.1)',
+        'max-width': '400px',
+        'width': '100%',
+        'margin-bottom': '20px'
+    });
+
+    $('#mensagemConfirmacao').css({
+        'display': 'none',
+        'color': 'green',
+        'margin-top': '10px'
+    });
+
+    $('.error').css('color', 'red');
+    $('.success').css('color', 'green');
+
+    $('button').css({
+        'background-color': '#007BFF',
+        'color': 'white',
+        'border': 'none',
+        'padding': '10px 20px',
+        'border-radius': '5px',
+        'cursor': 'pointer',
+        'transition': 'background-color 0.3s ease'
+    }).hover(function() {
+        $(this).css('background-color', '#0056b3');
+    }, function() {
+        $(this).css('background-color', '#007BFF');
+    });
+
+    $('input').css({
+        'width': 'calc(100% - 22px)',
+        'padding': '10px',
+        'margin': '5px 0',
+        'border': '1px solid #ccc',
+        'border-radius': '5px'
+    });
+
+    $('#dadosCadastrados').css({
+        'display': 'none',
+        'margin-top': '20px',
+        'background': '#fff',
+        'padding': '20px',
+        'border-radius': '8px',
+        'box-shadow': '0 0 10px rgba(0, 0, 0, 0.1)',
+        'max-width': '400px',
+        'width': '100%'
+    });
+
+    $('.dados-item').css('margin-bottom', '10px');
+
+    // Mostrar o formulário ao clicar no botão
+    $('#mostrarFormulario').click(function() {
+        $('#formularioCadastro').slideDown();
+        $(this).css({
+            'background-color': '#28a745',
+            'color': '#fff'
+        }).text('Formulário Aberto');
+    });
+
+    // Validar senha e confirmar senha
+    $('#confirmarSenha').on('keyup', function() {
+        let senha = $('#senha').val();
+        let confirmarSenha = $('#confirmarSenha').val();
+        if (senha !== confirmarSenha) {
+            $('#confirmarSenha').css('border', '2px solid red');
+            $('#confirmarSenha').next('.error').remove();
+            $('#confirmarSenha').after('<span class="error">Senhas não coincidem!</span>');
+        } else {
+            $('#confirmarSenha').css('border', '2px solid green');
+            $('#confirmarSenha').next('.error').remove();
+        }
+    });
+
+    // Manipular a submissão do formulário
+    $('#cadastroForm').submit(function(event) {
+        event.preventDefault(); // Evitar o envio padrão do formulário
+
+        // Verificar se as senhas coincidem antes de enviar
+        let senha = $('#senha').val();
+        let confirmarSenha = $('#confirmarSenha').val();
+        if (senha !== confirmarSenha) {
+            alert('As senhas não coincidem!');
+            return;
+        }
+
+        // Exibir mensagem de confirmação
+        $('#mensagemConfirmacao').fadeIn().delay(2000).fadeOut();
+
+        // Exibir os dados cadastrados de forma organizada
+        let nome = $('#nome').val();
+        let apelido = $('#apelido').val();
+        let email = $('#email').val();
+        $('#dadosCadastrados').html(
+            '<div class="dados-item"><strong>Nome: </strong> ' + nome + '</div>' +
+            '<div class="dados-item"><strong>Apelido: </strong> ' + apelido + '</div>' +
+            '<div class="dados-item"><strong>Email: </strong> ' + email + '</div>'
+        ).slideDown();
+
+        // Limpar o formulário
+        $('#cadastroForm')[0].reset();
+        $('#confirmarSenha').css('border', ''); // Resetar o estilo do campo de confirmar senha
+    });
+
+    // Estilizar dinamicamente os inputs ao focar
+    $('input').focus(function() {
+        $(this).css({
+            'border': '2px solid #007BFF',
+            'box-shadow': '0 0 5px rgba(0, 123, 255, 0.5)'
+        });
+    }).blur(function() {
+        $(this).css({
+            'border': '1px solid #ccc',
+            'box-shadow': 'none'
+        });
+    });
+});
+
+  
+  </script>
+  
+  
+</body>
+</html>
+

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Atendimento Bancário</title>
+</head>
+<body>
+    <h1>Sistema de Atendimento Bancário</h1>
+    <form action="processa_cliente.php" method="post">
+        <label for="nome">Nome do Cliente:</label>
+        <input type="text" id="nome" name="nome" required><br><br>
+        
+        <label for="tipo">Tipo de Cliente:</label>
+        <select id="tipo" name="tipo" required>
+            <option value="Prioritário">Prioritário</option>
+            <option value="Regular">Regular</option>
+        </select><br><br>
+        
+        <label for="servico">Tipo de Serviço:</label>
+        <select id="servico" name="servico" required>
+            <option value="Atendimento">Atendimento</option>
+            <option value="Depósito">Depósito</option>
+        </select><br><br>
+        
+        <button type="submit">Adicionar Cliente</button>
+    </form>
+</body>
+</html>

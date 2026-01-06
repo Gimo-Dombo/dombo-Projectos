@@ -1,0 +1,53 @@
+{
+    "Mocambique": {
+        "Maputo Cidade": {
+            "Cidade de Maputo": {
+                "Distrito Municipal KaMpfumu": ["Alto Maé A", "Alto Maé B", "Central A", "Central B", "Central C", "Coop", "Malhangalene A", "Malhangalene B", "Polana-Cimento A", "Polana-Cimento B", "Sommerschield"],
+                "Distrito Municipal Nlhamankulu": ["Aeroporto A", "Aeroporto B", "Chamanculo A", "Chamanculo B", "Chamanculo C", "Chamanculo D", "Malanga", "Minkadjuine", "Munhuana", "Unidade 7", "Xipamanine"],
+                "Distrito Municipal KaMaxakeni": ["Bairro E", "Bairro F"],
+                "Distrito Municipal 3": ["Mafalala", "Maxaquene A", "Maxaquene B", "Maxaquene C", "Maxaquene D", "Polana Caniço A", "Polana Caniço B", "Urbanização"],
+                "Distrito Municipal KaMavota": ["3 de Fevereiro", "Albazine", "Costa do Sol", "F.P.L.M.", "Ferroviário", "Hulene A", "Hulene B", "Laulane", "Mahotas", "Mavalane A", "Mavalane B"]
+            },
+            "Maputo Cidade adiante": {
+                "Distrito Municipal KaTembe": ["Inguide", "Incassane", "Guachene", "Chali", "Chamissava"],
+                "Distrito Municipal KaNyaka": ["Ribzwene", "Inguane", "Nhanquene"]
+            }
+        },
+        "Maputo Provincia": {
+            "Posto Administrativo Boane": {
+                "Distrito de Boane": ["Vila de Boane", "Eduardo Mondlane", "Gueguegue"],
+                "Distrito Magude": ["Bairro G", "Bairro H"],
+                "Distrito Manhiça": ["Bairro G", "Bairro H"],
+                "Distrito Marracuene": ["Bairro G", "Bairro H"],
+                "Distrito Matola": ["Bairro G", "Bairro H"],
+                "Distrito Matutuíne": ["Bairro G", "Bairro H"],
+                "Distrito Moamba": ["Bairro G", "Bairro H"],
+                "Distrito Namaacha": ["Bairro G", "Bairro H"]
+            },
+            "Posto Administrativo de Matola-Rio": {
+                "Matola-Rio Sede": ["Bairro G", "Bairro H"]
+            },
+            "Distrito de Marracuene": {
+                "Posto Administrativo de Machubo": ["Macandza", "Thaula"],
+                "Posto Administrativo de Marracuene": ["Vila de Marracuene", "Marracuene", "Michafutene", "Nhomgonhama"]
+            }
+        },
+        "Gaza": {
+            "Xai-xai": {
+                "Distrito Municipal 5": ["Bairro I", "Bairro J"]
+            }
+        }
+    },
+    "Africa do Sul": {
+        "Gauteng": {
+            "Joanesburg": {
+                "Distrito Municipal 6": ["Bairro K", "Bairro L"]
+            }
+        },
+        "Pretoria": {
+            "Pretoria City": {
+                "Distrito Municipal 7": ["Bairro M", "Bairro N"]
+            }
+        }
+    }
+}

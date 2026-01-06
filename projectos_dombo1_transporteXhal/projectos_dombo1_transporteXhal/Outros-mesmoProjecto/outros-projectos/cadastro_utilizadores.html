@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Usuários</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>Cadastro de Usuários</h1>
+            <form id="form-cadastro-usuario" method="POST" action="cadastro_utilizadores.php">
+                <label for="tipo_usuario">Tipo de Usuário:</label>
+                <select id="tipo_usuario" name="tipo_usuario" required>
+                    <option value="passageiro">Passageiro</option>
+                    <option value="proprietario">Proprietário</option>
+                    <option value="motorista">Motorista</option>
+                    <option value="cobrador">Cobrador</option>
+                </select>
+
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="nome_utilizador">Nome de Usuário:</label>
+                <input type="text" id="nome_utilizador" name="nome_utilizador" placeholder="Ex.: joao123" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="data_nascimento">Data de Nascimento:</label>
+                <input type="date" id="data_nascimento" name="data_nascimento" required>
+                <p>Idade: <span id="idade">0</span> anos</p>
+
+                <label for="genero"> Genero:</label>
+                <select id="genero" name="genero" required>
+                    <option value="Masculino"> Masculino</option>
+                    <option value="Femenino"> Femenino </option>
+                    <option value="Outros"> Outros </option>
+                </select>
+
+               
+
+                <label for="pais">País:</label>
+                <select id="pais" name="pais" required>
+                    <option value="">Selecione um país</option>
+                    <option value="Mocambique">Moçambique</option>
+                    <option value="Africa do Sul">África do Sul</option>
+                </select>
+
+                <label for="provincia">Província:</label>
+                <select id="provincia" name="provincia" required>
+                    <option value="">Selecione uma província</option>
+                </select>
+
+                <label for="cidade">Cidade:</label>
+                <select id="cidade" name="cidade" required>
+                    <option value="">Selecione uma cidade</option>
+                </select>
+
+                <div id="tipo_carta_container" style="display: none;">
+                    <label for="tipo_carta">Tipo de Carta:</label>
+                    <select id="tipo_carta" name="tipo_carta">
+                        <option value="">Selecione o tipo de carta</option>
+                        <option value="Profissional">Profissional</option>
+                        <option value="Publico">Público</option>
+                        <option value="Ligeiro-Pesado">Ligeiro-Pesado</option>
+                        <option value="Ligeiro">Ligeiro</option>
+                        <option value="Cargas-Perigosas">Cargas Perigosas</option>
+                    </select>
+                </div>
+
+                <label for="senha">Senha:</label>
+                <input type="password" id="senha" name="senha" required>
+
+                <label for="confirmar_senha">Confirmar Senha:</label>
+                <input type="password" id="confirmar_senha" name="confirmar_senha" required>
+
+                <button type="submit">Cadastrar</button>
+            </form>
+        </section>
+    </main>
+
+<script>
+$(document).ready(function() {
+    const localizacao = {
+        "Mocambique": {
+            "Maputo Cidade": ["Maputo", "Zimpeto", "Museu", "Maxaquene"],
+            "Maputo Provincia": ["Muhalaze", "Malhapsene", "Matola"],
+            "Gaza": ["Xai-xai", "Bilene"],
+            "Inhambane": ["Vilanculos", "Panda", "Maxixe", "Massinga"]
+        },
+        "Africa do Sul": {
+            "Gauteng": ["Komati"],
+            "Joanesburg": ["Joanesburg City"],
+            "Durban": ["Durban City"],
+            "Pretoria": ["Pretoria City"]
+        }
+    };
+
+    // Atualizar províncias e cidades dinamicamente
+    $("#pais").on("change", function() {
+        const paisSelecionado = $(this).val();
+        const provincias = localizacao[paisSelecionado] || {};
+
+        $("#provincia").empty().append('<option value="">Selecione uma província</option>');
+        $("#cidade").empty().append('<option value="">Selecione uma cidade</option>');
+
+        $.each(provincias, function(provincia, cidades) {
+            $("#provincia").append(new Option(provincia, provincia));
+        });
+    });
+
+    $("#provincia").on("change", function() {
+        const paisSelecionado = $("#pais").val();
+        const provinciaSelecionada = $(this).val();
+        const cidades = localizacao[paisSelecionado][provinciaSelecionada] || [];
+
+        $("#cidade").empty().append('<option value="">Selecione uma cidade</option>');
+        $.each(cidades, function(index, cidade) {
+            $("#cidade").append(new Option(cidade, cidade));
+        });
+    });
+
+    // Exibir o campo de "Tipo de Carta" para motoristas
+    $("#tipo_usuario").on("change", function() {
+        const tipo = $(this).val();
+        if (tipo === "motorista") {
+            $("#tipo_carta_container").show();
+        } else {
+            $("#tipo_carta_container").hide();
+        }
+    });
+
+    // Calcular idade com base na data de nascimento
+    $("#data_nascimento").on("change", function() {
+        const dataNascimento = new Date($(this).val());
+        const hoje = new Date();
+        const idade = hoje.getFullYear() - dataNascimento.getFullYear();
+        const mes = hoje.getMonth() - dataNascimento.getMonth();
+        if (mes < 0 || (mes === 0 && hoje.getDate() < dataNascimento.getDate())) {
+            idade--;
+        }
+        $("#idade").text(idade);
+    });
+
+    // Validação de senha
+    $("#form-cadastro-usuario").on("submit", function(event) {
+        const senha = $("#senha").val();
+        const confirmarSenha = $("#confirmar_senha").val();
+
+        if (senha !== confirmarSenha) {
+            alert("As senhas não coincidem.");
+            event.preventDefault();
+        }
+    });
+});
+</script>
+</body>
+</html>

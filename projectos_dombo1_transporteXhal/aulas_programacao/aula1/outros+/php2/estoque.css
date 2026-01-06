@@ -1,0 +1,300 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+  }
+  
+  body {
+    background: linear-gradient(to right, #f0f4f8, #d9e2ec);
+    padding: 20px;
+    color: #333;
+  }
+  
+  .flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+  }
+  
+  .container {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 400px;
+    flex: 1 1 350px;
+  }
+  
+  .container:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+  }
+  
+  form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+  }
+  
+  form input,
+  form select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    outline: none;
+  }
+  
+  form input:focus,
+  form select:focus {
+    transform: scale(1.03);
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+  }
+  
+  form select:hover,
+  form input:hover {
+    background-color: #f2faff;
+  }
+  
+  button {
+    margin-top: 20px;
+    padding: 12px;
+    width: 100%;
+    background: #3498db;
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  button:hover {
+    background: #2980b9;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  #mensagem {
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+  }
+  
+  .success {
+    color: green;
+  }
+  
+  .error {
+    color: red;
+  }
+  
+  /* Tabela de produtos */
+  
+  .produto-tabela {
+    width: 100%;
+    max-width: 1100px;
+    margin: 40px auto 0;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .produto-tabela th,
+  .produto-tabela td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+  }
+  
+  .produto-tabela th {
+    background-color: #3498db;
+    color: white;
+  }
+  
+  .produto-tabela tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+  
+  .produto-tabela tr:hover {
+    background-color: #ecf6fd;
+    transform: scale(1.01);
+    transition: 0.2s ease-in-out;
+  }
+  
+  .categoria-titulo {
+    text-align: center;
+    font-size: 1.4em;
+    margin: 30px 0 10px;
+    color: #2c3e50;
+  }
+  
+  #tabela-estoque {
+    margin-top: 40px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+  }
+  
+  .tabela-estoque {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .tabela-estoque th, .tabela-estoque td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+  }
+  
+  .tabela-estoque th {
+    background-color: #007BFF;
+    color: white;
+    text-transform: uppercase;
+  }
+  
+  .tabela-estoque tr:hover {
+    background-color: #f1f1f1;
+    transform: scale(1.01);
+    transition: all 0.2s ease-in-out;
+  }
+
+  #tabela-historico {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-family: "Segoe UI", sans-serif;
+  }
+  
+  #tabela-historico thead {
+    background-color: #007acc;
+    color: white;
+  }
+  
+  #tabela-historico th, #tabela-historico td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  #tabela-historico tr:hover {
+    background-color: #f1f1f1;
+  }
+  
+  @media (prefers-color-scheme: dark) {
+    #tabela-historico {
+      background-color: #2a2a2a;
+      color: #f0f0f0;
+    }
+  
+    #tabela-historico thead {
+      background-color: #3f6ec5;
+    }
+  
+    #tabela-historico tr:hover {
+      background-color: #3a3a3a;
+    }
+  }
+  
+  
+
+  /* Responsivo */
+@media (max-width: 768px) {
+    .flex-container {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .container {
+      width: 90%;
+    }
+  
+    #tabela-duplicados th, #tabela-duplicados td {
+      font-size: 14px;
+      padding: 10px;
+    }
+  }
+  
+  /* Ícones opcionais (requer font-awesome) */
+  label::before {
+    content: "";
+    margin-right: 6px;
+    display: inline-block;
+    vertical-align: middle;
+    transition: transform 0.3s;
+  }
+  
+  label:hover::before {
+    transform: scale(1.2);
+  }
+  
+  /* Exemplo com ícones personalizados: Adicione classes específicas se quiser */
+  label[for="produto"]::before { content: "\f187"; font-family: "Font Awesome 5 Free"; font-weight: 900; }
+  label[for="quantidade"]::before { content: "\f0ce"; font-family: "Font Awesome 5 Free"; font-weight: 900; }
+  
+  /* Modo Escuro automático */
+  @media (prefers-color-scheme: dark) {
+    body {
+      background: linear-gradient(135deg, #1f1f1f, #2e2e2e);
+      color: #f0f0f0;
+    }
+  
+    .container {
+      background-color: #2a2a2a;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    }
+  
+    input, select, button {
+      background-color: #3a3a3a;
+      color: #f0f0f0;
+      border-color: #555;
+    }
+  
+    input:focus, select:focus {
+      box-shadow: 0 0 10px rgba(100, 160, 255, 0.5);
+    }
+  
+    button {
+      background-color: #5087e0;
+    }
+  
+    button:hover {
+      background-color: #3b6dbd;
+    }
+  
+    #tabela-duplicados {
+      background-color: #3a3a3a;
+      color: #f0f0f0;
+    }
+  
+    #tabela-duplicados th {
+      background-color: #3f6ec5;
+    }
+  
+    #tabela-duplicados tr:hover {
+      background-color: #4a4a4a;
+    }
+  }
+  

@@ -1,0 +1,153 @@
+$(document).ready(function () {
+    // ==================== FUNÇÕES DE CARGA ====================
+  
+    function carregarCardapioDia() {
+      $.getJSON("php/obter_cardapio.php", function (dados) {
+        $("#lista_cardapio").empty();
+        const select = $("#selectUpdateCardapio");
+        select.empty().append('<option value="">Selecione um prato</option>');
+  
+        dados.forEach(item => {
+          $("#lista_cardapio").append(`
+            <div class="item-cardapio">
+              <img src="data:image/jpeg;base64,${item.imagem}" alt="${item.nome}" />
+              <h3>${item.nome}</h3>
+              <p><strong>Categoria:</strong> ${item.categoria}</p>
+              <p>${item.descricao}</p>
+            </div>
+          `);
+  
+          select.append(`<option value="${item.id}" data-nome="${item.nome}" data-descricao="${item.descricao}" data-categoria="${item.categoria}">${item.nome}</option>`);
+        });
+      });
+    }
+  
+    function carregarCardapioBar() {
+      $.getJSON("buscar_cardapio_bar.php", function (dados) {
+        $("#lista_bar").empty();
+        const select = $("#selectUpdateBar");
+        select.empty().append('<option value="">Selecione uma bebida</option>');
+  
+        dados.forEach(item => {
+          $("#lista_bar").append(`
+            <div class="item-bar">
+              <img src="data:image/jpeg;base64,${item.imagem}" alt="${item.nome}" />
+              <h3>${item.nome}</h3>
+              <p><strong>Categoria:</strong> ${item.categoria}</p>
+              <p>${item.descricao}</p>
+            </div>
+          `);
+  
+          select.append(`<option value="${item.id}">${item.nome}</option>`);
+        });
+      });
+    }
+  
+    // ==================== FORMULÁRIOS DE INSERÇÃO ====================
+  
+    $("#formCardapioDia").submit(function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      $.ajax({
+        url: "php/inserir_cardapio.php",
+        type: "POST",
+        data: formData,
+        contentType: false,
+        processData: false,
+        success: function (res) {
+          alert(res);
+          $("#formCardapioDia")[0].reset();
+          carregarCardapioDia();
+        },
+        error: function () {
+          alert("Erro ao inserir o cardápio.");
+        }
+      });
+    });
+  
+    $("#formCardapioBar").submit(function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      $.ajax({
+        url: "php/inserir_bar.php",
+        type: "POST",
+        data: formData,
+        contentType: false,
+        processData: false,
+        success: function (res) {
+          alert(res);
+          $("#formCardapioBar")[0].reset();
+          carregarCardapioBar();
+        },
+        error: function () {
+          alert("Erro ao inserir no menu do bar.");
+        }
+      });
+    });
+  
+    // ==================== FORMULÁRIOS DE ATUALIZAÇÃO ====================
+  
+    $("#selectUpdateCardapio").change(function () {
+      const option = $(this).find("option:selected");
+      $("#update_id").val(option.val());
+      $("#update_nome").val(option.data("nome"));
+      $("#update_descricao").val(option.data("descricao"));
+      $("#update_categoria").val(option.data("categoria"));
+    });
+  
+    $("#formAtualizaCardapioDia").submit(function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      $.ajax({
+        url: "php/atualizar_cardapio.php",
+        type: "POST",
+        data: formData,
+        contentType: false,
+        processData: false,
+        success: function (res) {
+          $("#updateMessage").html(res);
+          $("#formAtualizaCardapioDia")[0].reset();
+          carregarCardapioDia();
+        },
+        error: function () {
+          $("#updateMessage").html("Erro ao atualizar o prato.");
+        }
+      });
+    });
+  
+    $("#selectUpdateBar").on("change", function () {
+      const id = $(this).val();
+      if (id) {
+        $.getJSON("buscar_dados_bar.php", { id }, function (dados) {
+          $('#categoria_bar').val(dados.categoria);
+          $('#nome_bar').val(dados.nome);
+          $('#descricao_bar').val(dados.descricao);
+        });
+      }
+    });
+  
+    $("#formAtualizarBar").on("submit", function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      $.ajax({
+        url: 'atualizar_bar.php',
+        type: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function (res) {
+          $('#mensagem').html(res);
+          carregarCardapioBar();
+        },
+        error: function () {
+          $('#mensagem').html("Erro ao atualizar bebida.");
+        }
+      });
+    });
+  
+    // ==================== CARREGAMENTO INICIAL ====================
+  
+    carregarCardapioDia();
+    carregarCardapioBar();
+  });
+ 

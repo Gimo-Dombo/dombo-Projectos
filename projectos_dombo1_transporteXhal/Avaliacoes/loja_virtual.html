@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja Virtual</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Loja Virtual</h1>
+    <input type="text" id="search" placeholder="Buscar produtos...">
+    <div id="cart-info">
+      <p>Itens no carrinho: <span id="cart-count">0</span></p>
+      <p>Valor total: MZN <span id="cart-total">0.00</span></p>
+      <div id="cart-items"></div>
+    </div>  
+  </header>
+
+  <main>
+    <div class="category">
+      <button class="category-filter" data-category="mais vendidos">Mais Vendidos</button>
+      <button class="category-filter" data-category="alimentos">Alimentos</button>
+      <button class="category-filter" data-category="roupas">Roupas</button>
+      <button class="category-filter" data-category="electronicos">Eletrônicos</button>
+      <button class="category-filter" data-category="ferragens">Ferragens</button>
+      <button class="category-filter" data-category="adicionados recentemente">Adicionados Recentemente</button>
+      <button class="category-filter" data-category="tudo">Tudo</button>
+    </div>
+    <div id="product-gallery"></div>
+    <div id="confirmation-message"></div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>

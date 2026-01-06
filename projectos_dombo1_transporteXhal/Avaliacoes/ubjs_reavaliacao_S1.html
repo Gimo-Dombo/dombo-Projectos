@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulação DOM com jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        .animation-box {
+            width: 100px;
+            height: 100px;
+            background-color: lightblue;
+            margin: 10px;
+        }
+        #content {
+            display: block;
+            background-color: lightgray;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        li {
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Exercícios de DOM e jQuery</h1>
+
+    <p id="intro">Este é um parágrafo de introdução.</p>
+    <p>Parágrafo secundário.</p>
+
+    <button id="add-carro">Adicionar Carro</button>
+    <ul id="carro">
+        <li>Ferrari</li>
+        <li>BMW</li>
+    </ul>
+
+    <button id="toggle-content">Mostrar/Ocultar Conteúdo</button>
+    <div id="content">Conteúdo inicial.</div>
+
+    <button id="fade-box">Fade Box</button>
+    <button id="slide-box">Slide Box</button>
+    <button id="animate-box">Animar Box</button>
+
+    <div class="animation-box"></div>
+
+    <script>
+        $(document).ready(function() {
+            // Selecionar e modificar conteúdo
+            $("#intro").text("Este é um parágrafo alterado!");
+
+            // Adicionar novos elementos
+            $("#add-carro").click(function() {
+                $("#carro").append("<li>Lamborghini</li>");
+            });
+
+            // Alternar visibilidade
+            $("#toggle-content").click(function() {
+                $("#content").toggle();
+            });
+
+            // Interagir com atributos
+            $("#carro li").hover(
+                function() {
+                    $(this).css("background-color", "yellow");
+                },
+                function() {
+                    $(this).css("background-color", "");
+                }
+            );
+
+            // Navegar no DOM
+            $("#intro").next().css("background-color", "lightgreen");
+
+            // Efeito fade
+            $("#fade-box").click(function() {
+                $(".animation-box").fadeToggle();
+            });
+
+            // Efeito slide
+            $("#slide-box").click(function() {
+                $(".animation-box").slideToggle();
+            });
+
+            // Alterar propriedades de CSS
+            $("#animate-box").click(function() {
+                $(".animation-box").animate(
+                    {
+                        width: "200px",
+                        height: "200px",
+                        marginLeft: "100px",
+                    },
+                    1000,
+                    function() {
+                        $(this).animate({
+                            width: "100px",
+                            height: "100px",
+                            marginLeft: "0px",
+                        });
+                    }
+                );
+            });
+
+            // Encadear animações
+            $(".animation-box").on("dblclick", function() {
+                $(this)
+                    .animate({ left: "+=50px", top: "-=50px" }, 500)
+                    .animate({ left: "-=50px", top: "+=50px" }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

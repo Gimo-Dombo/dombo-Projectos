@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerenciamento de Rotas</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Gerenciamento de Rotas</h1>
+<form id="form-gerenciar-rotas" method="POST" action="gerenciar_rotas.php">
+<label for="acao">Ação:</label>
+<select id="acao" name="acao" required>
+<option value="adicionar">Adicionar</option>
+<option value="editar">Editar</option>
+<option value="deletar">Deletar</option>
+</select>
+
+<label for="rota_id">ID da Rota (para editar/deletar):</label>
+<input type="text" id="rota_id" name="rota_id">
+
+<label for="partida">Partida:</label>
+<input type="text" id="partida" name="partida" required>
+
+<label for="destino">Destino:</label>
+<input type="text" id="destino" name="destino" required>
+
+<button type="submit">Executar</button>
+</form>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            $('#form-gerenciar-rotas').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'gerenciar_rotas.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao gerenciar rota.');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

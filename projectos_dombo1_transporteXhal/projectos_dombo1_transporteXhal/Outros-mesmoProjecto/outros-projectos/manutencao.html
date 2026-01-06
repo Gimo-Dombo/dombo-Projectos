@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Hello, World!</title>
+  <link rel="stylesheet" href="estilo123.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <form id="manutencaoForm">
+    <label>Veículo:</label>
+    <select id="veiculo" name="viatura_id">
+        <!-- Populado via AJAX -->
+    </select>
+    <textarea name="descricao" placeholder="Descrição da manutenção"></textarea>
+    <input type="date" name="data_manutencao" />
+    <input type="number" name="custo" placeholder="Custo" />
+    <button type="submit">Registrar</button>
+  </form>
+
+  <script>
+    $(document).ready(function() {
+        // Popula o select de veículos via AJAX
+        $.ajax({
+            url: 'obter_veiculos.php',
+            method: 'GET',
+            dataType: 'json',
+            success: function(data) {
+                var veiculoSelect = $('#veiculo');
+                veiculoSelect.empty();
+                $.each(data, function(key, value) {
+                    veiculoSelect.append('<option value="' + value.id + '">' + value.tipo_viatura + '</option>');
+                });
+            }
+        });
+
+        // Envia o formulário via AJAX
+        $('#manutencaoForm').submit(function(e) {
+            e.preventDefault();
+            var formData = $(this).serialize();
+            $.ajax({
+                url: 'salvar_manutencao.php',
+                method: 'POST',
+                data: formData,
+                success: function(response) {
+                    alert('Manutenção registrada com sucesso!');
+                },
+                error: function() {
+                    alert('Erro ao registrar manutenção.');
+                }
+            });
+        });
+    });
+  </script>
+</body>
+</html>

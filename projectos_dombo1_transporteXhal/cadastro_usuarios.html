@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Usuários</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Cadastro de Usuários</h1>
+<form id="form-cadastro-usuario" method="POST" action="cadastro_usuarios.php">
+<label for="tipo_usuario">Tipo de Usuário:</label>
+<select id="tipo_usuario" name="tipo_usuario" required>
+<option value="passageiro">Passageiro</option>
+<option value="proprietario">Proprietário</option>
+<option value="motorista">Motorista</option>
+<option value="cobrador">Cobrador</option>
+</select>
+
+<label for="nome">Nome:</label>
+<input type="text" id="nome" name="nome" required>
+
+<label for="email">Email:</label>
+<input type="email" id="email" name="email" required>
+
+<label for="senha">Senha:</label>
+<input type="password" id="senha" name="senha" required>
+
+<button type="submit">Cadastrar</button>
+</form>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            $('#form-cadastro-usuario').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'cadastro_usuario.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao cadastrar usuário.');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

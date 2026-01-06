@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Transporte</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Rotas Disponíveis</h1>
+    <table border="1" style="width: 100%; text-align: left;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Origem</th>
+                <th>Destino</th>
+            </tr>
+        </thead>
+        <tbody id="tabela-rotas">
+            <tr>
+                <td colspan="4" style="text-align: center;">Carregando...</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        $(document).ready(function() {
+            $.ajax({
+                url: 'api_rota2.php',
+                method: 'GET',
+                dataType: 'json', // Garantir que a resposta seja JSON
+                success: function(data) {
+                    if (data.length > 0) {
+                        let html = '';
+                        data.forEach(rota => {
+                            html += `
+                                <tr>
+                                    <td>${rota.id}</td>
+                                    <td>${rota.nome_rota}</td>
+                                    <td>${rota.ponto_partida}</td>
+                                    <td>${rota.ponto_destino}</td>
+                                </tr>
+                            `;
+                        });
+                        $('#tabela-rotas').html(html);
+                    } else {
+                        $('#tabela-rotas').html('<tr><td colspan="4" style="text-align: center;">Nenhuma rota encontrada.</td></tr>');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Erro ao carregar rotas:", error);
+                    $('#tabela-rotas').html('<tr><td colspan="4" style="text-align: center;">Erro ao carregar dados.</td></tr>');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

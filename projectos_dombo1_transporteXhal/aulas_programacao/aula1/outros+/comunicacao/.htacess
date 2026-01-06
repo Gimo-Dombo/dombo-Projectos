@@ -1,0 +1,24 @@
+RewriteEngine On
+RewriteBase /
+
+# Proteger arquivos sensíveis
+<FilesMatch "\.(env|json|config|log|ini)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Redirecionar para HTTPS (opcional)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Front Controller
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+# Na pasta uploads/.htaccess
+<IfModule mod_headers.c>
+    <FilesMatch "\.(jpg|jpeg|png|gif|webm|mp4)$">
+        Header set Content-Disposition inline
+    </FilesMatch>
+</IfModule>

@@ -1,0 +1,35 @@
+CREATE DATABASE banco_atendimento;
+
+USE banco_atendimento;
+
+CREATE TABLE Clientes (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    Nome VARCHAR(100) NOT NULL,
+    Tipo ENUM('Prioritário', 'Regular') NOT NULL
+);
+
+CREATE TABLE Filas_de_Espera (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    Cliente_ID INT,
+    Tipo_de_Serviço ENUM('Atendimento', 'Depósito') NOT NULL,
+    Data_de_Entrada DATETIME NOT NULL,
+    FOREIGN KEY (Cliente_ID) REFERENCES Clientes(ID)
+);
+
+CREATE TABLE Historico_Atendimentos (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    Cliente_ID INT,
+    Tipo_de_Serviço ENUM('Atendimento', 'Depósito') NOT NULL,
+    Data_do_Atendimento DATETIME NOT NULL,
+    FOREIGN KEY (Cliente_ID) REFERENCES Clientes(ID)
+);
+
+CREATE TABLE Relatorios (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    Total_Atendimentos INT,
+    Total_Atendimento INT,
+    Total_Deposito INT,
+    Periodo_Referencia VARCHAR(50)
+);
+
+

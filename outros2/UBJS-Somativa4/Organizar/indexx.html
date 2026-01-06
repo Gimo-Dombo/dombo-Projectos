@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Atendimento Bancário</title>
+    <link rel="stylesheet" href="css/Style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Atendimento Bancário</h1>
+        <div id="clientes">
+            <h2>Clientes na Fila de Espera</h2>
+            <table id="tabela-clientes">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Tipo</th>
+                        <th>Serviço</th>
+                        <th>Data de Entrada</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        
+        <div id="historico">
+            <h2>Histórico de Atendimentos</h2>
+            <input type="number" id="cliente_id" placeholder="ID do Cliente">
+            <button id="buscar-historico">Buscar Histórico</button>
+            <table id="tabela-historico">
+                <thead>
+                    <tr>
+                        <th>Serviço</th>
+                        <th>Data de Atendimento</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div id="estatisticas">
+            <h2>Estatísticas de Atendimentos</h2>
+            <button id="gerar-estatisticas">Gerar Estatísticas</button>
+            <div id="resultado-estatisticas"></div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

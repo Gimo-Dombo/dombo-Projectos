@@ -1,0 +1,127 @@
+ /* Fundo animado com gradiente */
+ body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298, #1e3c72);
+    background-size: 400% 400%;
+    color: #fff;
+    animation: gradientBG 20s ease infinite;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  h1, h2 {
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
+    margin-bottom: 20px;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 100vh;
+    background: #222;
+    color: #fff;
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1000;
+    transition: background 0.4s;
+  }
+
+  .sidebar .logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ddd;
+    text-decoration: none;
+    padding: 12px 10px;
+    border-radius: 6px;
+    margin: 5px 0;
+    transition: background 0.3s;
+  }
+
+  .sidebar nav a:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+  }
+
+  .main-content {
+    margin-left: 260px;
+    padding: 20px;
+    transition: background 0.4s;
+  }
+
+  .users-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .user {
+    background: rgba(255,255,255,0.07);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    width: 280px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .user:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  }
+
+  @media (max-width: 768px) {
+    .sidebar {
+      width: 100%;
+      height: auto;
+      position: relative;
+      flex-direction: row;
+      flex-wrap: wrap;
+      padding: 10px;
+    }
+
+    .main-content {
+      margin-left: 0;
+      padding: 15px;
+    }
+
+    .sidebar nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+
+    .sidebar nav a {
+      flex: 1 1 30%;
+      justify-content: center;
+      font-size: 0.9em;
+    }
+
+    .users-container {
+      flex-direction: column;
+      align-items: center;
+    }
+  }

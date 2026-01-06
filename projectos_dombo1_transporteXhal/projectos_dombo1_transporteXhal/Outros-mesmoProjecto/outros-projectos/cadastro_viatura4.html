@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Viaturas</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Cadastro de Viaturas</h1>
+<form id="form-cadastro-viatura" method="POST" action="cadastro_viatura2.php">
+
+    <label for="proprietario_id">Proprietário:</label>
+    <select id="proprietario_id" name="proprietario_id"></select>
+
+    <label for="matricula">Matrícula:</label>
+    <input type="text" id="matricula" name="matricula" required>
+
+    <label for="modelo">Modelo:</label>
+    <input type="text" id="modelo" name="modelo" required>
+
+    <label for="ano_fabrico">Ano de Fabrico:</label>
+    <input type="number" id="ano_fabrico" name="ano_fabrico" required>
+
+    <label for="cor_veiculo">Cor do Veículo:</label>
+    <input type="text" id="cor_veiculo" name="cor_veiculo" required>
+
+    <label for="cor_faixa">Cor da Faixa:</label>
+    <input type="text" id="cor_faixa" name="cor_faixa">
+
+    <label for="rota_partida">Rota de Partida:</label>
+    <select id="rota_partida" name="rota_partida"></select>
+
+    <label for="rota_destino">Rota de Destino:</label>
+    <select id="rota_destino" name="rota_destino"></select>
+
+    <label for="tipo_veiculo">Tipo de Viatura:</label>
+    <select id="tipo_veiculo" name="tipo_veiculo">
+        <option value="mini_bus">Mini-bus</option>
+        <option value="coaster">Coaster</option>
+        <option value="machibombo">Machibombo</option>
+        <option value="carro-particular">Carro Particular</option>
+        <option value="outros">Outros</option>
+    </select>
+
+    <label for="capacidade">Capacidade Máxima:</label>
+    <input type="text" id="capacidade" name="capacidade" readonly>
+
+    <button type="submit">Cadastrar</button>
+</form>
+</section>
+</main>
+<script>
+$(document).ready(function() {
+    // Carregar opções de proprietários
+    $.ajax({
+        type: 'GET',
+        url: 'get_proprietarios.php',
+        success: function(data) {
+            const proprietarios = JSON.parse(data);
+            proprietarios.forEach(function(proprietario) {
+                $('#proprietario_id').append(`<option value="${proprietario.id}">${proprietario.nome}</option>`);
+            });
+        },
+        error: function() {
+            alert('Erro ao carregar proprietários.');
+        }
+    });
+
+    // Carregar opções de rotas
+    $.ajax({
+        type: 'GET',
+        url: 'get_rotas.php',
+        success: function(data) {
+            const rotas = JSON.parse(data);
+            rotas.forEach(function(rota) {
+                $('#rota_partida, #rota_destino').append(`<option value="${rota.id}">${rota.nome}</option>`);
+            });
+        },
+        error: function() {
+            alert('Erro ao carregar rotas.');
+        }
+    });
+
+    // Atualizar capacidade máxima com base no tipo de viatura
+    $('#tipo_veiculo').on('change', function() {
+        const tipo = $(this).val();
+        let capacidade;
+
+        switch (tipo) {
+            case 'mini_bus':
+                capacidade = 22;
+                break;
+            case 'coaster':
+                capacidade = 38;
+                break;
+            case 'machibombo':
+                capacidade = 72;
+                break;
+            case 'carro-particular':
+                capacidade = '6-12';
+                break;
+            case 'outros':
+                capacidade = '+72';
+                break;
+            default:
+                capacidade = '';
+        }
+
+        $('#capacidade').val(capacidade);
+    });
+
+    // Submeter formulário
+    $('#form-cadastro-viatura').on('submit', function(event) {
+        event.preventDefault();
+        const formData = $(this).serialize();
+
+        $.ajax({
+            type: 'POST',
+            url: 'cadastro_viatura2.php',
+            data: formData,
+            success: function(response) {
+                alert(response);
+            },
+            error: function() {
+                alert('Erro ao cadastrar viatura.');
+            }
+        });
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: thistle;
+  }	
+  
+  #productGallery {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .product {
+    border: 1px solid #ccc;
+    margin: 10px;
+    padding: 10px;
+    width: 150px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  
+  .product img {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .product:hover {
+    border: 1px solid #000;
+    opacity: 0.8;
+  }
+  
+  #cart {
+    margin-top: 20px;
+  }
+  #confirmationMessage {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: #4caf50;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+  }  

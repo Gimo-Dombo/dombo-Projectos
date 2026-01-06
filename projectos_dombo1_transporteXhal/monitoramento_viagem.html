@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoramento de Viagem</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Monitoramento de Viagem</h1>
+<form id="form-monitoramento-viagem" method="POST" action="monitoramento_viagem.php">
+<label for="viagem_id">ID da Viagem:</label>
+<input type="text" id="viagem_id" name="viagem_id" required>
+
+<label for="paragem">Paragem:</label>
+<input type="text" id="paragem" name="paragem" required>
+
+<label for="hora_paragem">Hora da Paragem:</label>
+<input type="datetime-local" id="hora_paragem" name="hora_paragem" required>
+
+<label for="tempo_paragem">Tempo na Paragem (segundos):</label>
+<input type="number" id="tempo_paragem" name="tempo_paragem" required>
+
+<label for="embarques">Número de Embarques:</label>
+<input type="number" id="embarques" name="embarques" required>
+
+<label for="desembarques">Número de Desembarques:</label>
+<input type="number" id="desembarques" name="desembarques" required>
+
+<button type="submit">Registrar Paragem</button>
+</form>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            $('#form-monitoramento-viagem').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'monitoramento_viagem.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao registrar paragem.');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

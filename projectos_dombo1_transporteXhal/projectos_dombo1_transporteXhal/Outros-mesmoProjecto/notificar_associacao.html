@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notificações de Associações</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Notificações de Associações</h1>
+<form id="form-notificar-associacao" method="POST" action="notificar_associacao.php">
+<label for="tipo_associacao">Tipo de Associação:</label>
+<select id="tipo_associacao" name="tipo_associacao" required>
+<option value="motorista">Motorista</option>
+<option value="cobrador">Cobrador</option>
+</select>
+
+<label for="usuario_id">Usuário:</label>
+<select id="usuario_id" name="usuario_id"></select>
+
+<label for="viatura_id">Viatura:</label>
+<select id="viatura_id" name="viatura_id"></select>
+
+<label for="proprietario_id">Proprietário:</label>
+<select id="proprietario_id" name="proprietario_id"></select>
+
+<button type="submit">Notificar</button>
+</form>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            // Carregar opções de usuários dinamicamente
+            $.ajax({
+                type: 'GET',
+                url: 'get_usuarios_motoristas_cobradores.php',
+                success: function(data) {
+                    var usuarios = JSON.parse(data);
+                    usuarios.forEach(function(usuario) {
+                        $('#usuario_id').append('<option value="' + usuario.id + '">' + usuario.nome + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar usuários.');
+                }
+            });
+
+            // Carregar opções de viaturas dinamicamente
+            $.ajax({
+                type: 'GET',
+                url: 'get_viaturas.php',
+                success: function(data) {
+                    var viaturas = JSON.parse(data);
+                    viaturas.forEach(function(viatura) {
+                        $('#viatura_id').append('<option value="' + viatura.id + '">' + viatura.matricula + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar viaturas.');
+                }
+            });
+
+            // Carregar opções de proprietários dinamicamente
+            $.ajax({
+                type: 'GET',
+                url: 'get_proprietarios.php',
+                success: function(data) {
+                    var proprietarios = JSON.parse(data);
+                    proprietarios.forEach(function(proprietario) {
+                        $('#proprietario_id').append('<option value="' + proprietario.id + '">' + proprietario.nome + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar proprietários.');
+                }
+            });
+
+            // Submeter formulário de notificação de associação
+            $('#form-notificar-associacao').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'notificar_associacao.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao enviar notificação.');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Passageiro</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <h1>Cadastro de Passageiro</h1>
+        <form id="passageiroForm">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="telefone">Telefone:</label>
+            <input type="text" id="telefone" name="telefone" required>
+
+            <label for="rotas_predefinidas">Rotas Pré-definidas:</label>
+            <textarea id="rotas_predefinidas" name="rotas_predefinidas"></textarea>
+
+            <label for="outras_rotas">Outras Rotas:</label>
+            <textarea id="outras_rotas" name="outras_rotas"></textarea>
+
+            <button type="submit">Registrar Passageiro</button>
+        </form>
+
+        <div id="mensagem"></div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $("#passageiroForm").submit(function(event) {
+                event.preventDefault();
+                $.ajax({
+                    url: 'api/passageiro.php',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function(response) {
+                        $("#mensagem").html(`<p>${response.mensagem}</p>`);
+                        if (response.status === 'sucesso') {
+                            $("#passageiroForm")[0].reset();
+                        }
+                    },
+                    error: function() {
+                        $("#mensagem").html('<p>Erro ao processar a requisição.</p>');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

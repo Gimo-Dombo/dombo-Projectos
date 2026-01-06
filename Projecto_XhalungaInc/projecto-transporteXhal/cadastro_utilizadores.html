@@ -1,0 +1,83 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuário</title>
+    <link rel="stylesheet" href="estilo.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Cadastro de Usuário</h1>
+        <form id="cadastroForm">
+            <label for="nome">Nome Completo:</label>
+            <input type="text" id="nome" name="nome" required>
+            
+            <label for="apelido">Apelido:</label>
+            <input type="text" id="apelido" name="apelido" required>
+            
+            <label for="cidade">Cidade:</label>
+            <input type="text" id="cidade" name="cidade" required>
+            
+            <label for="bairro">Bairro:</label>
+            <input type="text" id="bairro" name="bairro" required>
+            
+            <label for="nome_utilizador">Nome de Utilizador:</label>
+            <input type="text" id="nome_utilizador" name="nome_utilizador" required>
+            
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required>
+            
+            <label for="confirmar_senha">Confirmar Senha:</label>
+            <input type="password" id="confirmar_senha" name="confirmar_senha" required>
+            
+            <label for="tipo">Tipo de Usuário:</label>
+            <select id="tipo" name="tipo" required>
+                <option value="motorista">Motorista</option>
+                <option value="proprietario">Proprietário</option>
+                <option value="cobrador">Cobrador</option>
+                <option value="passageiro">Passageiro</option>
+                <option value="admin">Admin</option>
+                <option value="outros">Outros</option>
+            </select>
+            
+            <label for="data_nascimento">Data de Nascimento:</label>
+            <input type="date" id="data_nascimento" name="data_nascimento" required>
+            
+            <button type="submit">Cadastrar</button>
+        </form>
+        <div id="response"></div>
+    </div>
+
+    <script>
+        $("#cadastroForm").on("submit", function (e) {
+            e.preventDefault();
+            const senha = $("#senha").val();
+            const confirmarSenha = $("#confirmar_senha").val();
+
+            if (senha !== confirmarSenha) {
+                alert("As senhas não coincidem!");
+                return;
+            }
+
+            $.ajax({
+                url: "cadastro_utilizadores.php",
+                type: "POST",
+                data: $(this).serialize(),
+                dataType: "json",
+                success: function (response) {
+                    if (response.success) {
+                        alert("Cadastro realizado com sucesso!");
+                        window.location.href = response.redirect;
+                    } else {
+                        $("#response").html(`<p style="color: red;">Erro: ${response.error}</p>`);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

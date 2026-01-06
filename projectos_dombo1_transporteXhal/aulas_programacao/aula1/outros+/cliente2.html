@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🍽️ Restaurante & Bar</title>
+  <link rel="stylesheet" href="estilo7bb.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="logo">🍽️ Restaurante & Bar</div>
+    <nav>
+      <a href="#">🏠 Início</a>
+      <a href="#menu_cardapio">📖 Cardápio</a>
+      <a href="#menu_bar">🍹 Bar</a>
+      <a href="#">🛒 Pedidos Online</a>
+      <a href="#">📍 Localização</a>
+      <a href="#">📞 Contato / Reservas</a>
+      <a href="#">👤 Área do Cliente</a>
+    </nav>
+  </aside>
+
+  <main class="conteudo">
+    <section id="exibir_cardapio">
+      <h2>Pratos do Dia</h2>
+      <div id="lista_cardapio" class="grid"></div>
+    </section>
+
+    <section id="exibir_bar">
+      <h2>Menu do Bar</h2>
+      <div id="lista_bar" class="grid"></div>
+    </section>
+
+    <section id="pedido_cardapio_dia">
+      <h2>Pedido do Cardápio do Dia</h2>
+
+      <label for="mesa_nome">Nome da Mesa:</label>
+      <input type="text" id="mesa_nome" placeholder="Ex: Mesa João" required>
+
+      <label for="mesa_numero">Número da Mesa:</label>
+      <input type="number" id="mesa_numero" placeholder="Ex: 5" required>
+
+      <label for="selectUpdateCardapio">Selecione um Prato:</label>
+      <select id="selectUpdateCardapio">
+        <option value="">Selecione um prato</option>
+      </select>
+
+      <label for="selectUpdateBar">Selecione uma Bebida:</label>
+      <select id="selectUpdateBar">
+        <option value="">Selecione uma bebida</option>
+      </select>
+
+      <div class="botoes">
+        <button type="button" id="adicionarPedido">Adicionar Pedido</button>
+        <button type="button" id="removerPedido">Remover Pedido</button>
+        <button type="button" id="limparPedido">Limpar Pedido</button>
+      </div>
+
+      <table id="tabelaPedidos">
+        <thead>
+          <tr>
+            <th>Nome Mesa</th>
+            <th>Nº Mesa</th>
+            <th>Prato</th>
+            <th>Bebida</th>
+            <th>Preço</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <p>Total de Itens: <span id="totalItens">0</span></p>
+      <p>Preço Total: <span id="precoTotal">0 MZN</span></p>
+
+      <form id="formEnviarPedido" method="POST" action="salvar_pedido.php">
+        <input type="hidden" name="dados_pedido" id="dados_pedido">
+        <button type="submit">Fazer o Pedido</button>
+      </form>
+
+      <div id="mensagem_pedido"></div>
+
+
+    </section>
+
+    <section>
+        <audio id="click-sound" src="sons/click.mp3" preload="auto"></audio>
+
+
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="js/cardapio1.js"></script>
+  <script src="pedido_cardapio.js"></script>
+
+  <script>
+    const botoes = document.querySelectorAll("button");
+    const somClique = document.getElementById("click-sound");
+  
+    botoes.forEach(btn => {
+      btn.addEventListener("click", () => {
+        somClique.currentTime = 0;
+        somClique.play();
+      });
+    });
+  </script>
+
+</body>
+</html>

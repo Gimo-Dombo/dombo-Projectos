@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exibição de Viagens</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Exibição de Viagens</h1>
+<div id="viagens-container"></div>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            $.ajax({
+                type: 'GET',
+                url: 'exibir_viagens.php',
+                success: function(data) {
+                    var viagens = JSON.parse(data);
+                    var container = $('#viagens-container');
+                    viagens.forEach(function(viagem) {
+                        var viagemHtml = '<div class="viagem">';
+                        viagemHtml += '<h2>Viagem ID: ' + viagem.id + '</h2>';
+                        viagemHtml += '<p>Rota: ' + viagem.partida + ' - ' + viagem.destino + '</p>';
+                        viagemHtml += '<p>Hora de Partida: ' + viagem.hora_partida + '</p>';
+                        viagemHtml += '<p>Hora de Chegada: ' + viagem.hora_chegada + '</p>';
+                        viagemHtml += '<p>Tempo de Viagem: ' + viagem.tempo_viagem + ' segundos</p>';
+                        viagemHtml += '<h3>Paragens:</h3>';
+                        viagemHtml += '<ul>';
+                        viagem.paragens.forEach(function(paragem) {
+                            viagemHtml += '<li>' + paragem.nome + ' - Hora: ' + paragem.hora_paragem + ' - Tempo: ' + paragem.tempo_paragem + ' segundos - Embarques: ' + paragem.embarques + ' - Desembarques: ' + paragem.desembarques + '</li>';
+                        });
+                        viagemHtml += '</ul>';
+                        viagemHtml += '</div>';
+                        container.append(viagemHtml);
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar viagens.');
+                }
+            });
+        });
+</script>
+</body>
+</html>

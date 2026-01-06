@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transporte Xhal - Dashboard</title>
+    <link rel="stylesheet" href="estilo321.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <header class="top-bar">
+        <h1>Transporte Xhal - Dashboard</h1>
+        <div class="user-info">
+            <span>Bem-vindo, Usuário</span>
+            <a href="logout.php">Sair</a>
+        </div>
+    </header>
+    <div class="main-container">
+        <!-- Menu Lateral -->
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#home"><i class="icon-home"></i> Início</a></li>
+                <li><a href="#chat"><i class="icon-chat"></i> Chat</a></li>
+                <li><a href="#monitoring"><i class="icon-map"></i> Monitoramento</a></li>
+                <li><a href="#routes"><i class="icon-routes"></i> Rotas</a></li>
+                <li><a href="#reports"><i class="icon-reports"></i> Relatórios</a></li>
+                <li><a href="#settings"><i class="icon-settings"></i> Configurações</a></li>
+            </ul>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <main class="content">
+            <section id="home">
+                <h2>Dashboard</h2>
+                <p>Gerencie todas as operações de transporte aqui.</p>
+            </section>
+            <section id="chat">
+                <h2>Chat Entre Usuários</h2>
+                <div id="chat-container">
+                    <div id="chat-messages"></div>
+                    <div id="chat-input">
+                        <input type="text" id="chat-text" placeholder="Digite sua mensagem...">
+                        <button id="send-chat">Enviar</button>
+                    </div>
+                </div>
+            </section>
+            <section id="monitoring">
+                <h2>Monitoramento em Tempo Real</h2>
+                <div id="map" style="height: 400px;"></div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

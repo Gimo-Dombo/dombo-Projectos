@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exemplo de Like e Comentários AJAX</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div class="post" data-post-id="1">
+  <button class="btn-like">Curtir</button> <span class="total-likes">0</span> curtidas
+
+  <div class="comentarios">
+    <ul class="lista-comentarios"></ul>
+
+    <form class="form-comentario">
+      <input type="text" name="nome" placeholder="Seu nome" required />
+      <br />
+      <textarea name="mensagem" placeholder="Escreva um comentário" required></textarea>
+      <br />
+      <button type="submit">Comentar</button>
+    </form>
+  </div>
+</div>
+
+<script>
+$(document).ready(function() {
+  // Ao clicar no botão Curtir
+  $('.btn-like').on('click', function() {
+    const postDiv = $(this).closest('.post');
+    const postId = postDiv.data('post-id');
+
+    $.ajax({
+      url: 'salvar_like2.php',
+      method: 'POST',
+      dataType: 'json',
+      data: { post_id: postId },
+      success: function(response) {
+        if (response.sucesso) {
+          postDiv.find('.total-likes').text(response.total_likes);
+        } else {
+          alert(response.mensagem || 'Erro ao curtir');
+        }
+      },
+      error: function() {
+        alert('Erro na comunicação com o servidor');
+      }
+    });
+  });
+
+  // Enviar comentário
+  $('.form-comentario').on('submit', function(e) {
+    e.preventDefault();
+
+    const form = $(this);
+    const postDiv = form.closest('.post');
+    const postId = postDiv.data('post-id');
+    const nome = form.find('input[name="nome"]').val();
+    const mensagem = form.find('textarea[name="mensagem"]').val();
+
+    $.ajax({
+      url: 'salvar_comentario2.php',
+      method: 'POST',
+      dataType: 'json',
+      data: { post_id: postId, nome: nome, mensagem: mensagem },
+      success: function(response) {
+        if (response.sucesso) {
+          form[0].reset();
+
+          const lista = postDiv.find('.lista-comentarios');
+          const novoComentario = $('<li>').text(response.nome + ': ' + response.mensagem);
+          lista.append(novoComentario);
+        } else {
+          alert(response.mensagem || 'Erro ao enviar comentário');
+        }
+      },
+      error: function() {
+        alert('Erro na comunicação com o servidor');
+      }
+    });
+  });
+
+  // Opcional: carregar comentários iniciais
+  function carregarComentarios() {
+    const postDiv = $('.post');
+    const postId = postDiv.data('post-id');
+    $.ajax({
+      url: 'carregar_comentarios.php',
+      method: 'GET',
+      data: { post_id: postId },
+      dataType: 'json',
+      success: function(response) {
+        if (response.sucesso) {
+          const lista = postDiv.find('.lista-comentarios');
+          lista.empty();
+          response.comentarios.forEach(c => {
+            lista.append($('<li>').text(c.nome + ': ' + c.mensagem));
+          });
+        }
+      }
+    });
+  }
+
+  carregarComentarios();
+});
+</script>
+
+</body>
+</html>

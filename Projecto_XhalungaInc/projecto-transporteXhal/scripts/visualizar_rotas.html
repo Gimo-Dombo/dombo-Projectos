@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visualização de Rotas</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Visualização de Rotas</h1>
+<div id="rotas-container"></div>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            $.ajax({
+                type: 'GET',
+                url: 'visualizar_rotas.php',
+                success: function(data) {
+                    var rotas = JSON.parse(data);
+                    var container = $('#rotas-container');
+                    for (var id in rotas) {
+                        var rota = rotas[id];
+                        var rotaHtml = '<div class="rota">';
+                        rotaHtml += '<h2>Rota: ' + rota.partida + ' - ' + rota.destino + '</h2>';
+                        rotaHtml += '<ul>';
+                        rota.paragens.forEach(function(paragem, index) {
+                            rotaHtml += '<li>' + (index + 1) + ' - ' + paragem + '</li>';
+                        });
+                        rotaHtml += '</ul>';
+                        rotaHtml += '</div>';
+                        container.append(rotaHtml);
+                    }
+                },
+                error: function() {
+                    alert('Erro ao carregar rotas.');
+                }
+            });
+        });
+</script>
+</body>
+</html>

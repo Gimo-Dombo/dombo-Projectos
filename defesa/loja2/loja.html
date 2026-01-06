@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Virtual Interativa</title>
+    <link rel="stylesheet" href="loja.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script defer src="loja.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Loja Virtual</h1>
+            <input type="text" id="search" placeholder="Buscar produtos...">
+            <div class="cart-container">
+                <div class="cart-info">
+                    🛒 <span id="cart-count">0</span> itens - MZN <span id="cart-total">0.00</span>
+                </div>
+                <div id="cart-details" class="hidden">
+                    <h2>Carrinho</h2>
+                    <ul id="cart-items"></ul>
+                    <button id="checkout" class="checkout-button">Finalizar Compra</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="categories">
+            <div class="category" id="alimentos">
+                <h2>Alimentos</h2>
+                <div class="product-gallery"></div>
+            </div>
+            <div class="category" id="vestuario">
+                <h2>Vestuário</h2>
+                <div class="product-gallery"></div>
+            </div>
+            <div class="category" id="ferragem">
+                <h2>Ferragem</h2>
+                <div class="product-gallery"></div>
+            </div>
+            <div class="category" id="outros">
+                <h2>Outros</h2>
+                <div class="product-gallery"></div>
+            </div>
+            <div class="category" id="mais-procurados">
+                <h2>Mais Procurados</h2>
+                <div class="product-gallery"></div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

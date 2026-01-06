@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Pagamentos - Patrão</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f5;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      background: #2d89ef;
+      color: white;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .btn:hover {
+      background: #1c6fd3;
+    }
+    #grafico-salarios {
+      width: 80%;
+      max-width: 600px;
+      margin: auto;
+    }
+  </style>
+</head>
+<body>
+  <h2>🧾 Gestão Salarial e Pagamentos</h2>
+
+  <input type="text" id="filtro" placeholder="🔍 Filtrar funcionários..." onkeyup="filtrarFuncionarios()">
+  <button id="exportarDados">📂 Exportar Dados</button>
+
+  <div id="painel-salarios"></div>
+
+  <canvas id="grafico-salarios"></canvas>
+
+  <script src="gestao_pagamentos.js"></script>
+
+  $(document).ready(function () {
+    // Carregar informações salariais dos funcionários
+    $.ajax({
+        url: 'php1/carregar_pagamentos.php',
+        method: 'GET',
+        dataType: 'json',
+        success: function (resposta) {
+            if (resposta.status === 'sucesso') {
+                let html = '';
+                let nomes = [];
+                let salarios = [];
+
+                resposta.funcionarios.forEach(f => {
+                    html += `
+                        <div class="card">
+                          <h3>${f.nome} (${f.cargo})</h3>
+                          <p>Salário Base: ${f.salario_base} MZN</p>
+                          <p>Horas Trabalhadas: ${f.horas_trabalhadas}h</p>
+                          <p>Faltas: ${f.faltas}</p>
+                          <p>Horas Extras: ${f.horas_extras}</p>
+                          <p>Adicional Noturno: ${f.adicional_noturno} MZN</p>
+                          <p>13º Salário: ${f.decimo_terceiro} MZN</p>
+                          <p>Férias: ${f.ferias} MZN</p>
+                          <h4>Total a Pagar: <span style="color: green;">${f.total_pagamento} MZN</span></h4>
+                          <button class="btn btn-ferias" data-id="${f.id}">Conceder Férias</button>
+                        </div>
+                    `;
+                    nomes.push(f.nome);
+                    salarios.push(parseFloat(f.total_pagamento.replace(",", ".")));
+                });
+
+                $('#painel-salarios').html(html);
+                gerarGraficoSalarios(nomes, salarios);
+            } else {
+                $('#painel-salarios').html('<p>Erro ao carregar dados dos funcionários.</p>');
+            }
+        },
+        error: function () {
+            $('#painel-salarios').html('<p>Falha na comunicação com o servidor.</p>');
+        }
+    });
+
+    // Filtrar funcionários
+    window.filtrarFuncionarios = function () {
+        let termo = $('#filtro').val().toLowerCase();
+        $('.card').each(function () {
+            $(this).toggle($(this).text().toLowerCase().indexOf(termo) > -1);
+        });
+    };
+
+    // Exportar dados
+    $('#exportarDados').click(function () {
+        window.open('php/exportar_pagamentos.php', '_blank');
+    });
+
+    // Gerar gráfico de salários
+    function gerarGraficoSalarios(nomes, valores) {
+        new Chart(document.getElementById('grafico-salarios'), {
+            type: 'bar',
+            data: {
+                labels: nomes,
+                datasets: [{
+                    label: 'Total a Pagar (MZN)',
+                    data: valores,
+                    backgroundColor: 'rgba(45, 137, 239, 0.6)',
+                    borderColor: 'rgba(45, 137, 239, 1)',
+                    borderWidth: 1
+                }]
+            },  
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function (value) {
+                                return value.toLocaleString('pt-MZ', { style: 'currency', currency: 'MZN' });
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            } 
+        });
+    } 
+  });
+  
+</script>
+</body>
+</html>

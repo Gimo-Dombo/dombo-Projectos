@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Estoque</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input, select { padding: 8px; margin: 5px 0; width: 300px; }
+        button { padding: 8px 16px; margin-top: 10px; background-color: green; color: white; border: none; }
+        #campo_caixa { display: none; }
+    </style>
+</head>
+<body>
+
+    <h2>Registrar Novo Produto no Estoque</h2>
+
+    <form id="formEstoque">
+        <input type="text" name="nome_produto" placeholder="Nome do produto" required><br>
+        <input type="number" name="quantidade" placeholder="Quantidade" min="1" required><br>
+
+        <select name="unidade" id="unidade" required>
+            <option value="">Escolha a unidade</option>
+            <option value="kg">kg</option>
+            <option value="g">g</option>
+            <option value="litro">litro</option>
+            <option value="caixa">caixa</option>
+            <option value="unidade">unidade</option>
+        </select><br>
+
+        <div id="campo_caixa">
+            <input type="number" name="itens_por_caixa" placeholder="Itens por caixa" min="1"><br>
+        </div>
+
+        <input type="number" name="alerta_minimo" placeholder="Alerta mínimo" min="1" required><br>
+        <button type="submit">Registrar</button>
+    </form>
+
+    <div id="resultado"></div>
+
+    <script>
+        $("#unidade").on("change", function () {
+            if ($(this).val() === "caixa") {
+                $("#campo_caixa").show();
+                $("#campo_caixa input").attr("required", true);
+            } else {
+                $("#campo_caixa").hide();
+                $("#campo_caixa input").val("").removeAttr("required");
+            }
+        });
+
+        $("#formEstoque").on("submit", function (e) {
+            e.preventDefault();
+            $.ajax({
+                url: "registar_estoque2.php",
+                type: "POST",
+                data: $(this).serialize(),
+                success: function (resposta) {
+                    $("#resultado").html("<p>" + resposta + "</p>");
+                    $("#formEstoque")[0].reset();
+                    $("#campo_caixa").hide();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

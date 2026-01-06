@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversor de Moedas</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cotações de Moedas</h1>
+    <input type="text" id="search" placeholder="Pesquisar moeda (código ou nome)">
+    <button id="refresh">Atualizar Cotações</button>
+    <table>
+        <thead>
+            <tr>
+                <th>Código da Moeda</th>
+                <th>Nome da Moeda</th>
+                <th>Valor em relação ao USD</th>
+            </tr>
+        </thead>
+        <tbody id="currencyTable">
+            <!-- As cotações serão inseridas aqui -->
+        </tbody>
+    </table>
+    <p id="noResults" style="display: none;">Nenhum resultado encontrado.</p>
+
+    <script src="https://api.coingecko.com/api/v3/exchange_rates"></script>
+    <script src="app.js"></script>
+</body>
+</html>

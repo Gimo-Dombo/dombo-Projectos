@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Viagem</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+</head>
+<body>
+<header>
+<h1>Registro de Viagem</h1>
+</header>
+<main>
+<section id="registro-viagem">
+<h2>Registro de Viagem</h2>
+<form id="form-registro-viagem">
+<!-- Campos do formulário -->
+<label for="viatura">Viatura:</label>
+<select id="viatura" name="viatura"></select>
+
+<label for="motorista">Motorista:</label>
+<select id="motorista" name="motorista"></select>
+
+<label for="cobrador">Cobrador:</label>
+<select id="cobrador" name="cobrador"></select>
+
+<label for="hora_partida">Hora de Partida:</label>
+<input type="datetime-local" id="hora_partida" name="hora_partida">
+
+<label for="hora_destino">Hora de Destino:</label>
+<input type="datetime-local" id="hora_destino" name="hora_destino">
+
+<label for="tipo_viatura">Tipo de Viatura:</label>
+<input type="text" id="tipo_viatura" name="tipo_viatura">
+
+<label for="numero_passageiros">Número de Passageiros:</label>
+<input type="number" id="numero_passageiros" name="numero_passageiros">
+
+<label for="lotacao">Lotação:</label>
+<input type="number" id="lotacao" name="lotacao">
+
+<label for="estado_viatura">Estado da Viatura:</label>
+<input type="text" id="estado_viatura" name="estado_viatura">
+
+<label for="condicao_estrada">Condição da Estrada:</label>
+<input type="text" id="condicao_estrada" name="condicao_estrada">
+
+<label for="comportamento_cobrador">Comportamento do Cobrador:</label>
+<input type="text" id="comportamento_cobrador" name="comportamento_cobrador">
+
+<label for="intervencao_policia">Intervenção da Polícia:</label>
+<input type="checkbox" id="intervencao_policia" name="intervencao_policia">
+
+<label for="comportamento_policia">Comportamento da Polícia:</label>
+<input type="text" id="comportamento_policia" name="comportamento_policia">
+
+<label for="comportamento_motorista">Comportamento do Motorista:</label>
+<input type="text" id="comportamento_motorista" name="comportamento_motorista">
+
+<label for="tempo_intervencao">Tempo de Intervenção:</label>
+<input type="time" id="tempo_intervencao" name="tempo_intervencao">
+
+<label for="avaliacao_motorista">Avaliação do Motorista:</label>
+<input type="text" id="avaliacao_motorista" name="avaliacao_motorista">
+
+<label for="avaliacao_cobrador">Avaliação do Cobrador:</label>
+<input type="text" id="avaliacao_cobrador" name="avaliacao_cobrador">
+
+<label for="recomendacao_viatura">Recomendação da Viatura:</label>
+<input type="text" id="recomendacao_viatura" name="recomendacao_viatura">
+
+<button type="submit">Registrar Viagem</button>
+</form>
+</section>
+<section id="mapa-viagem">
+<h2>Mapa da Viagem</h2>
+<div id="map" style="height: 500px; width: 100%;"></div>
+</section>
+</main>
+<script src="scripts.js"></script>
+</body>
+</html>

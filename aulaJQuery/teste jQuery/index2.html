@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Virtual</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Loja Virtual</h1>
+        <input type="text" id="search" placeholder="Buscar produtos...">
+        <div id="cart">
+            <span id="cart-count">0</span> itens - <span id="cart-total">R$ 0,00</span>
+        </div>
+    </header>
+    <main>
+        <div id="product-gallery"></div>
+    </main>
+    <div id="confirmation"></div>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">×</span>
+            <div id="modal-details"></div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>
+

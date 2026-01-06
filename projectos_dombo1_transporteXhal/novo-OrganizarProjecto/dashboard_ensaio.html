@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Cadastro de Viaturas</title>
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/1.3.0/css/line-awesome.min.css">
+    <link rel="stylesheet" href="style2.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-brand">
+        <h2><span class="lab la-accusoft"></span> Sistema</h2>
+    </div>
+    <div class="sidebar-menu">
+        <ul>
+            <li><a href="#" class="active"><span class="las la-igloo"></span> <span>Dashboard</span></a></li>
+            <li><a href="#"><span class="las la-car"></span> <span>Cadastro de Viaturas</span></a></li>
+            <li><a href="#"><span class="las la-users"></span> <span>Proprietários</span></a></li>
+            <li><a href="#"><span class="las la-route"></span> <span>Rotas</span></a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="main-content">
+    <header>
+        <h1>
+            <label for="">
+                <span class="las la-bars"></span>
+            </label>
+            Dashboard
+        </h1>
+        <div class="search-wrapper">
+            <span class="las la-search"></span>
+            <input type="search" placeholder="Procurar...">
+        </div>
+        <div class="user-wrapper">
+            <img src="img/2.jpg" width="30px" height="30px" alt="">
+            <div>
+                <h4>Administrador</h4>
+                <small>Gestor do Sistema</small>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Formulário de Cadastro de Viaturas -->
+        <section>
+            <h2>Cadastro de Viaturas</h2>
+            <form id="form-cadastro-viatura" method="POST" action="cadastro_viatura2.php">
+                <label for="proprietario_id">Proprietário:</label>
+                <select id="proprietario_id" name="proprietario_id"></select>
+
+                <label for="matricula">Matrícula:</label>
+                <input type="text" id="matricula" name="matricula" required>
+
+                <label for="modelo">Modelo:</label>
+                <input type="text" id="modelo" name="modelo" required>
+
+                <label for="ano_fabrico">Ano de Fabrico:</label>
+                <input type="number" id="ano_fabrico" name="ano_fabrico" required>
+
+                <label for="cor_veiculo">Cor do Veículo:</label>
+                <input type="text" id="cor_veiculo" name="cor_veiculo" required>
+
+                <label for="cor_faixa">Cor da Faixa:</label>
+                <input type="text" id="cor_faixa" name="cor_faixa">
+
+                <label for="rota_partida">Rota de Partida:</label>
+                <select id="rota_partida" name="rota_partida"></select>
+
+                <label for="rota_destino">Rota de Destino:</label>
+                <select id="rota_destino" name="rota_destino"></select>
+
+                <label for="tipo_veiculo">Tipo de Viatura:</label>
+                <select id="tipo_veiculo" name="tipo_veiculo">
+                    <option value="mini_bus">Mini-bus</option>
+                    <option value="coaster">Coaster</option>
+                    <option value="machibombo">Machibombo</option>
+                    <option value="carro-particular">Carro Particular</option>
+                    <option value="outros">Outros</option>
+                </select>
+
+                <label for="capacidade">Capacidade Máxima:</label>
+                <input type="text" id="capacidade" name="capacidade" readonly>
+
+                <button type="submit">Cadastrar</button>
+            </form>
+        </section>
+
+        <!-- Tabela de Viaturas Cadastradas -->
+        <section>
+            <h2>Viaturas Cadastradas</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Proprietário</th>
+                            <th>Matrícula</th>
+                            <th>Modelo</th>
+                            <th>Ano</th>
+                            <th>Cor</th>
+                            <th>Rota</th>
+                            <th>Tipo</th>
+                            <th>Capacidade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-viaturas">
+                        <!-- Dados preenchidos via AJAX -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+$(document).ready(function() {
+    // Carregar opções de proprietários
+    $.ajax({
+        type: 'GET',
+        url: 'get_proprietarios.php',
+        success: function(data) {
+            const proprietarios = JSON.parse(data);
+            proprietarios.forEach(function(proprietario) {
+                $('#proprietario_id').append(`<option value="${proprietario.id}">${proprietario.nome}</option>`);
+            });
+        }
+    });
+
+    // Carregar opções de rotas
+    $.ajax({
+        type: 'GET',
+        url: 'get_rotas.php',
+        success: function(data) {
+            const rotas = JSON.parse(data);
+            rotas.forEach(function(rota) {
+                $('#rota_partida, #rota_destino').append(`<option value="${rota.id}">${rota.nome}</option>`);
+            });
+        }
+    });
+
+    // Atualizar capacidade máxima com base no tipo de viatura
+    $('#tipo_veiculo').on('change', function() {
+        const tipo = $(this).val();
+        let capacidade;
+        switch (tipo) {
+            case 'mini_bus': capacidade = 22; break;
+            case 'coaster': capacidade = 38; break;
+            case 'machibombo': capacidade = 72; break;
+            case 'carro-particular': capacidade = '6-12'; break;
+            case 'outros': capacidade = '+72'; break;
+            default: capacidade = '';
+        }
+        $('#capacidade').val(capacidade);
+    });
+
+    // Carregar tabela de viaturas cadastradas
+    function carregarViaturas() {
+        $.ajax({
+            type: 'GET',
+            url: 'get_viaturas.php',
+            success: function(data) {
+                const viaturas = JSON.parse(data);
+                const tabela = viaturas.map(viatura => `
+                    <tr>
+                        <td>${viatura.proprietario}</td>
+                        <td>${viatura.matricula}</td>
+                        <td>${viatura.modelo}</td>
+                        <td>${viatura.ano}</td>
+                        <td>${viatura.cor}</td>
+                        <td>${viatura.rota}</td>
+                        <td>${viatura.tipo}</td>
+                        <td>${viatura.capacidade}</td>
+                    </tr>
+                `).join('');
+                $('#tabela-viaturas').html(tabela);
+            }
+        });
+    }
+
+    // Submeter formulário
+    $('#form-cadastro-viatura').on('submit', function(event) {
+        event.preventDefault();
+        const formData = $(this).serialize();
+        $.ajax({
+            type: 'POST',
+            url: 'cadastro_viatura2.php',
+            data: formData,
+            success: function() {
+                alert('Viatura cadastrada com sucesso!');
+                carregarViaturas();
+            },
+            error: function() {
+                alert('Erro ao cadastrar viatura.');
+            }
+        });
+    });
+
+    carregarViaturas();
+});
+</script>
+</body>
+</html>

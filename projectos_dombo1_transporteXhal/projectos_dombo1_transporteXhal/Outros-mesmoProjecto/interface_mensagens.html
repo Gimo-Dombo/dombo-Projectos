@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    </head>
+    <body>
+     <div>
+    <h3>Enviar Mensagem</h3>
+    <form id="enviarMensagemForm">
+        <div class="mb-3">
+            <label for="destinatario" class="form-label">Destinatário</label>
+            <select id="destinatario" class="form-select">
+                <!-- Opções carregadas dinamicamente via AJAX -->
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="mensagem" class="form-label">Mensagem</label>
+            <textarea id="mensagem" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar</button>
+    </form>
+</div>
+<hr>
+
+<script>
+
+$('#enviarMensagemForm').on('submit', function (e) {
+    e.preventDefault();
+    let destinatario = $('#destinatario').val();
+    let mensagem = $('#mensagem').val();
+
+    $.ajax({
+        url: 'enviar_mensagem.php',
+        method: 'POST',
+        data: { destinatario, mensagem },
+        success: function (response) {
+            alert(response.mensagem);
+            $('#mensagem').val('');
+        },
+        error: function () {
+            alert('Erro ao enviar mensagem.');
+        }
+    });
+});
+
+</script>
+    </body>
+</html>

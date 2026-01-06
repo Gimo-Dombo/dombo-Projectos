@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    </head>
+    <body>
+    <div id="relatorio"></div>
+
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: 'relatorio_viagens.php',
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                let relatorioHtml = '<table><tr><th>Rota</th><th>Motorista</th><th>Partida</th><th>Chegada</th></tr>';
+                data.forEach(viagem => {
+                    relatorioHtml += `<tr>
+                        <td>${viagem.nome_rota}</td>
+                        <td>${viagem.motorista}</td>
+                        <td>${viagem.horario_partida}</td>
+                        <td>${viagem.horario_chegada || 'Em andamento'}</td>
+                    </tr>`;
+                });
+                relatorioHtml += '</table>';
+                $('#relatorio').html(relatorioHtml);
+            },
+            error: function () {
+                $('#relatorio').html('<p>Erro ao carregar relatório.</p>');
+            }
+        });
+    });
+</script>
+    </body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>🍽️ Restaurante & Bar</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>🍽️ Restaurante & Bar</h1>
+  </header>
+
+  <aside>
+    <nav>
+      <ul>
+        <li><a href="#">🏠 Início</a></li>
+        <li><a href="#">📖 Cardápio</a></li>
+        <li><a href="#">🍹 Bar</a></li>
+        <li><a href="#">🛒 Pedidos Online</a></li>
+        <li><a href="#">📍 Localização</a></li>
+        <li><a href="#">📞 Contato / Reservas</a></li>
+        <li><a href="#">👤 Área do Cliente</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="AA">
+      
+      <!-- Formulário de Registro -->
+      <section id="AAa">
+        <h2>Registrar Produto</h2>
+        <form id="formAdicionar">
+          <input type="text" name="nome_produto" placeholder="Nome do Produto" required>
+          <select name="extensao_produto">
+            <option value="caixa">Caixa</option>
+            <option value="unidade">Unidade</option>
+            <option value="embalagem">Embalagem</option>
+          </select>
+          <input type="number" name="quantidade" placeholder="Quantidade" required>
+          <input type="number" name="preco_compra" placeholder="Preço de Compra" required>
+          <input type="number" name="preco_venda" placeholder="Preço de Venda">
+          <input type="date" name="data_validade" required>
+          <input type="date" name="data_fabricacao" required>
+          <input type="text" name="fornecedor" placeholder="Fornecedor" required>
+          <input type="text" name="localizacao" placeholder="Localização" required>
+          <input type="text" name="observacoes" placeholder="Observações">
+          <input type="text" name="id_produto" placeholder="ID do Produto" required>
+          <button type="submit">Adicionar Produto</button>
+        </form>
+        <div id="mensagemAdicionar"></div>
+      </section>
+
+      <!-- Atualizar Produto -->
+      <section class="AAb">
+        <h2>Atualizar Produto</h2>
+        <form id="formAtualizar">
+          <select name="selecionar_produto" id="selecionar_produto">
+            <option value="">Carregando produtos...</option>
+          </select>
+          <select name="unidade">
+            <option value="caixa">Caixa</option>
+            <option value="unidade">Unidade</option>
+            <option value="embalagem">Embalagem</option>
+          </select>
+          <input type="number" name="quantidade" placeholder="Nova Quantidade" required>
+          <button type="submit">Atualizar</button>
+        </form>
+        <p id="resultadoAtualizacao"></p>
+      </section>
+
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

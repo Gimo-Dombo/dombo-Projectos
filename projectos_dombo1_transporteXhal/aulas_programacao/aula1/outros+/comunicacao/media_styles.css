@@ -1,0 +1,67 @@
+/* Estilos para a interface de mídia */
+#media-video, #media-canvas {
+    background-color: #000;
+    transform: scaleX(1); /* Corrige espelhamento da câmera frontal */
+}
+
+#recording-indicator {
+    z-index: 10;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.media-item:hover {
+    background-color: #f8f9fa;
+}
+
+.media-item.active {
+    background-color: #e9ecef;
+}
+
+#media-gallery .card {
+    transition: transform 0.2s;
+}
+
+#media-gallery .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Ajustes para dispositivos móveis */
+@media (max-width: 768px) {
+    #media-controls .btn {
+        font-size: 0.8rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    #media-results .col-md-4, #media-results .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* Efeitos para o vídeo */
+.video-mirror {
+    transform: scaleX(-1);
+}
+
+.filter-grayscale {
+    filter: grayscale(100%);
+}
+
+.filter-sepia {
+    filter: sepia(100%);
+}
+
+.filter-brightness {
+    filter: brightness(150%);
+}
+
+.filter-contrast {
+    filter: contrast(200%);
+}

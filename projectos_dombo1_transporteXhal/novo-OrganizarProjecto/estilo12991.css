@@ -1,0 +1,217 @@
+/* Reset geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Estilização do corpo */
+body {
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centraliza verticalmente */
+    align-items: center;    /* Centraliza horizontalmente */
+    min-height: 100vh;      /* Garante altura mínima de 100% da tela */
+    flex-direction: column;  
+    align-items: center;
+    padding: 20px;
+    line-height: 1.6; /* Mais espaçamento entre as linhas */
+    padding: 20px;
+}
+
+/* Estilização do título */
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+
+
+/* Formulário de Cadastro */
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    transition: transform 0.3s ease-in-out; /* Adicionando a animação */
+}
+
+/* Aumenta o tamanho do formulário ao passar o mouse */
+form:hover {
+    transform: scale(1.05);
+}
+
+/* Estilização das opções de seleção */
+select {
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Efeito nos campos de entrada ao focar */
+input[type="text"]:focus, input[type="number"]:focus, input[type="email"]:focus, select:focus {
+    outline: none;
+    border-color: #2980b9;
+    box-shadow: 0 0 5px rgba(41, 128, 185, 0.6);
+}
+
+/* Estilização do botão */
+button {
+    background: #2980b9;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 100%;
+    transition: background 0.3s ease;
+}
+
+/* Efeito hover no botão */
+button:hover {
+    background: #1f6690;
+}
+
+/* Estilização para o botão de envio */
+button[type="submit"]:hover {
+    background: #0056b3;
+}
+
+/* Ajuste para o layout do formulário */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    max-width: 900px;
+}
+
+.main-container h1 {
+    margin-bottom: 30px;
+}
+
+/* Efeito de transição suave nos elementos do formulário */
+form input, form select, form button {
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Efeito hover nos campos de entrada e botões */
+form input:hover, form select:hover, form button:hover {
+    transform: scale(1.05); /* Aumenta os elementos ao passar o mouse */
+}
+
+/* Efeito na tela com animação */
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 20px;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Aumenta a tela ao mover o mouse sobre o formulário */
+main:hover {
+    transform: scale(1.02);
+}
+
+/* Estilização dos rótulos */
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Estilo do formulário (campo de texto, número, e select) */
+input[type="text"], input[type="number"], input[type="email"], select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+:root {
+    --primary-color: #2980b9;
+    --hover-color: #1f6690;
+    --background-color: #f4f4f4;
+    --font-color: #333;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--font-color);
+}
+
+button {
+    background: var(--primary-color);
+}
+
+button:hover {
+    background: var(--hover-color);
+}
+
+@media (max-width: 768px) {
+    form {
+        padding: 15px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+}
+
+form {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+button {
+    border: 2px solid var(--primary-color);
+}
+
+input[type="text"], input[type="number"], input[type="email"], select {
+    border: 2px solid #ccc;
+    padding: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #eee;
+    }
+
+    form {
+        background-color: #1e1e1e;
+        box-shadow: none;
+    }
+
+    button {
+        background: #444;
+        color: #fff;
+    }
+}

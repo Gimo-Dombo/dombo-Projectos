@@ -1,0 +1,36 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+  }
+  
+  header {
+    background-color: #3e3e3e;
+    color: white;
+    padding: 15px;
+    text-align: center;
+  }
+  
+  aside nav ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  aside nav ul li {
+    background: #e3e3e3;
+    padding: 10px;
+    margin: 2px 0;
+  }
+  
+  main {
+    margin: 20px;
+  }
+  
+  form input, form select, form button {
+    display: block;
+    margin: 8px 0;
+    padding: 8px;
+    width: 300px;
+  }
+  

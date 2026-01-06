@@ -1,0 +1,76 @@
+
+ 
+  <!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Transporte</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Gestão de Transporte</h1>
+
+    <h2>Formulário de Registro de Usuário</h2>
+    <form id="formAdicionarUsuario" method="post" action="formulario.php">
+        Nome: <input type="text" id="nome" required><br>
+        Apelido: <input type="text" id="apelido"><br>
+        Bairro: <input type="text" id="bairro" required><br>
+        Cidade: <input type="text" id="cidade" required><br>
+        Nome do Utilizador: <input type="text" id="nome_utilizador" required><br>
+        Email: <input type="email" id="email" required><br>
+        Celular: <input type="text" id="celular" required><br>
+        Data de Nascimento: <input type="date" id="data_nascimento" required><br>
+        Gênero: 
+        <select id="genero" required>
+            <option value="masculino">Masculino</option>
+            <option value="feminino">Feminino</option>
+            <option value="outro">Outro</option>
+        </select><br>
+        Senha: <input type="password" id="senha" required><br>
+        Confirmar Senha: <input type="password" id="confirmar_senha" required><br>
+        Tipo:
+        <select id="tipo" required>
+            <option value="motorista">Motorista</option>
+            <option value="cobrador">Cobrador</option>
+            <option value="proprietario">Proprietário</option>
+            <option value="passageiro">Passageiro</option>
+            <option value="admin"> Administrador </option>
+            <option value="outros"> Outros </option>
+        </select><br>
+        <button type="submit">Registrar Usuário</button>
+    </form>
+
+    <script>
+        // Enviar formulário via AJAX
+        $("#formAdicionarUsuario").submit(function(e) {
+            e.preventDefault();
+
+            const formData = {
+                acao: "adicionar_usuario",
+                nome: $("#nome").val(),
+                apelido: $("#apelido").val(),
+                bairro: $("#bairro").val(),
+                cidade: $("#cidade").val(),
+                email: $("#email").val(),
+                celular: $("#celular").val(),
+                nome_utilizador: $("#nome_utilizador").val(),
+                data_nascimento: $("#data_nascimento").val(),
+                genero: $("#genero").val(),
+                senha: $("#senha").val(),
+                confirmar_senha: $("#confirmar_senha").val(),
+                tipo: $("#tipo").val()
+            };
+
+            $.post("formulario.php", formData, function(response) {
+                alert(response.message);
+                if (response.status === "sucesso") {
+                    $("#formAdicionarUsuario")[0].reset();
+                }
+            }, "json");
+        });
+    </script>
+</body>
+</html>
+  
+

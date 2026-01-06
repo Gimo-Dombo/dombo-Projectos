@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Viagens</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY"></script>
+    <script src="scripts3.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Registro de Viagens</h1>
+    </header>
+    <main>
+        <section id="formulario">
+            <h2>Registrar Viagem</h2>
+            <form id="form-registro-viagem">
+                <label for="viatura">Viatura:</label>
+                <select id="viatura" name="viatura_id"></select>
+
+                <label for="motorista">Motorista:</label>
+                <select id="motorista" name="motorista_id"></select>
+
+                <label for="cobrador">Cobrador:</label>
+                <select id="cobrador" name="cobrador_id"></select>
+
+                <label for="hora_partida">Hora de Partida:</label>
+                <input type="datetime-local" id="hora_partida" name="hora_partida">
+
+                <label for="hora_destino">Hora de Destino:</label>
+                <input type="datetime-local" id="hora_destino" name="hora_destino">
+
+                <button type="submit">Registrar</button>
+            </form>
+        </section>
+
+        <section id="lista-viagens">
+            <h2>Lista de Viagens</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Viatura</th>
+                        <th>Motorista</th>
+                        <th>Cobrador</th>
+                        <th>Hora de Partida</th>
+                        <th>Hora de Destino</th>
+                        <th>Tempo de Viagem</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-viagens"></tbody>
+            </table>
+        </section>
+
+        <section id="mapa">
+            <h2>Mapa da Viatura</h2>
+            <div id="map" style="height: 400px; width: 100%;"></div>
+        </section>
+    </main>
+</body>
+</html>

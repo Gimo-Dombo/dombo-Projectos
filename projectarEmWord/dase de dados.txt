@@ -1,0 +1,36 @@
+'CREATE TABLE `clientes` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nome` varchar(255) NOT NULL,
+  `tipo` varchar(50) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci'
+
+'CREATE TABLE `filas_espera` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `cliente_id` int(11) DEFAULT NULL,
+  `tipo_servico` enum(''Atendimento'',''Depósito'') NOT NULL,
+  `data_entrada` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `cliente_id` (`cliente_id`),
+  CONSTRAINT `filas_espera_ibfk_1` FOREIGN KEY (`cliente_id`) REFERENCES `clientes` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci'
+
+'CREATE TABLE `historico_atendimentos` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `cliente_id` int(11) DEFAULT NULL,
+  `tipo_servico` enum(''Atendimento'',''Depósito'') NOT NULL,
+  `data_atendimento` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `cliente_id` (`cliente_id`),
+  CONSTRAINT `historico_atendimentos_ibfk_1` FOREIGN KEY (`cliente_id`) REFERENCES `clientes` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci'
+
+
+'CREATE TABLE `relatorios` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `total_atendimentos` int(11) DEFAULT NULL,
+  `total_depositos` int(11) DEFAULT NULL,
+  `periodo_inicio` datetime DEFAULT NULL,
+  `periodo_fim` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci'

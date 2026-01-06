@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Alertas de Estoque</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #333;
+            color: #fff;
+        }
+        .alerta {
+            background-color: #ffdddd;
+            color: #a00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Produtos com Estoque Baixo</h2>
+    <table id="tabela-estoque">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Unidade</th>
+                <th>Alerta Mínimo</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: 'estoque_alerta.php',
+                method: 'GET',
+                dataType: 'json',
+                success: function (dados) {
+                    const tbody = $('#tabela-estoque tbody');
+                    tbody.empty();
+
+                    if (dados.length === 0) {
+                        tbody.append('<tr><td colspan="5">Nenhum produto com estoque baixo.</td></tr>');
+                    } else {
+                        dados.forEach(produto => {
+                            const row = `
+                                <tr class="alerta">
+                                    <td>${produto.nome_produto}</td>
+                                    <td>${produto.quantidade}</td>
+                                    <td>${produto.unidade}</td>
+                                    <td>${produto.alerta_minimo}</td>
+                                    <td>⚠️ Estoque Baixo</td>
+                                </tr>
+                            `;
+                            tbody.append(row);
+                        });
+                    }
+                },
+                error: function () {
+                    alert("Erro ao carregar os dados do estoque!");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+/* Definindo o estilo para o corpo da página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+/* Contêiner principal */
+.container {
+    width: 80%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo do título */
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Estilo do contêiner de pesquisa */
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 10px auto;
+}
+
+/* Campo de pesquisa */
+#search {
+    width: 100%;
+    padding: 10px 30px 10px 15px; /* Espaçamento à direita para o ícone */
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    display: block;
+}
+
+/* Ícone de pesquisa */
+#search-icon {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    color: #007bff;  /* Cor do ícone */
+    font-size: 20px;
+}
+
+/* Estilo do botão de atualização */
+#refresh {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    display: block;
+    margin: 20px auto;
+}
+
+#refresh:hover {
+    background-color: #21be2e;
+}
+
+/* Estilo da tabela */
+#currencyTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#currencyTable th,
+#currencyTable td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#currencyTable th {
+    background-color: #f2f2f2;
+    color: #333;
+}
+
+#currencyTable tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#currencyTable tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Mensagem de erro */
+#noResults {
+    text-align: center;
+    color: #e74c3c;
+    font-size: 18px;
+    display: none;
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serviços para Proprietários</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<header>
+<h1>Serviços para Proprietários</h1>
+</header>
+<main>
+<section id="servicos-proprietario">
+<h2>Registro de Viatura</h2>
+<form id="form-registro-viatura">
+<label for="matricula">Matrícula:</label>
+<input type="text" id="matricula" name="matricula" required>
+
+<label for="cor">Cor:</label>
+<input type="text" id="cor" name="cor" required>
+
+<label for="modelo">Modelo:</label>
+<input type="text" id="modelo" name="modelo" required>
+
+<label for="rota_id">Rota:</label>
+<select id="rota_id" name="rota_id"></select>
+
+<label for="gps">GPS:</label>
+<input type="text" id="gps" name="gps" required>
+
+<label for="categoria">Categoria:</label>
+<input type="text" id="categoria" name="categoria" required>
+
+<label for="tipo">Tipo:</label>
+<input type="text" id="tipo" name="tipo" required>
+
+<label for="lotacao">Lotação:</label>
+<input type="number" id="lotacao" name="lotacao" required>
+
+<label for="estado">Estado:</label>
+<input type="text" id="estado" name="estado" required>
+
+<button type="submit">Registrar</button>
+</form>
+
+<h2>Associação de Motorista</h2>
+<form id="form-associacao-motorista">
+<label for="motorista_id">Motorista:</label>
+<select id="motorista_id" name="motorista_id"></select>
+
+<label for="viatura_id">Viatura:</label>
+<select id="viatura_id" name="viatura_id"></select>
+
+<button type="submit">Associar</button>
+</form>
+
+<h2>Associação de Cobrador</h2>
+<form id="form-associacao-cobrador">
+<label for="cobrador_id">Cobrador:</label>
+<select id="cobrador_id" name="cobrador_id"></select>
+
+<label for="viatura_id">Viatura:</label>
+<select id="viatura_id" name="viatura_id"></select>
+
+<button type="submit">Associar</button>
+</form>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            // Carregar opções de rotas, motoristas, cobradores e viaturas dinamicamente
+            $.ajax({
+                type: 'GET',
+                url: 'get_rotas.php',
+                success: function(data) {
+                    var rotas = JSON.parse(data);
+                    rotas.forEach(function(rota) {
+                        $('#rota_id').append('<option value="' + rota.id + '">' + rota.provincia + ' - ' + rota.cidade + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar rotas.');
+                }
+            });
+
+            $.ajax({
+                type: 'GET',
+                url: 'get_motoristas.php',
+                success: function(data) {
+                    var motoristas = JSON.parse(data);
+                    motoristas.forEach(function(motorista) {
+                        $('#motorista_id').append('<option value="' + motorista.id + '">' + motorista.nome + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar motoristas.');
+                }
+            });
+
+            $.ajax({
+                type: 'GET',
+                url: 'get_cobradores.php',
+                success: function(data) {
+                    var cobradores = JSON.parse(data);
+                    cobradores.forEach(function(cobrador) {
+                        $('#cobrador_id').append('<option value="' + cobrador.id + '">' + cobrador.nome + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar cobradores.');
+                }
+            });
+
+            $.ajax({
+                type: 'GET',
+                url: 'get_viaturas.php',
+                success: function(data) {
+                    var viaturas = JSON.parse(data);
+                    viaturas.forEach(function(viatura) {
+                        $('#viatura_id').append('<option value="' + viatura.id + '">' + viatura.matricula + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar viaturas.');
+                }
+            });
+
+            // Submeter formulário de registro de viatura
+            $('#form-registro-viatura').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'cadastro_viatura.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao registrar viatura.');
+                    }
+                });
+            });
+
+            // Submeter formulário de associação de motorista
+            $('#form-associacao-motorista').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'associacao_motorista.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao associar motorista.');
+                    }
+                });
+            });
+
+            // Submeter formulário de associação de cobrador
+            $('#form-associacao-cobrador').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'associacao_cobrador.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao associar cobrador.');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

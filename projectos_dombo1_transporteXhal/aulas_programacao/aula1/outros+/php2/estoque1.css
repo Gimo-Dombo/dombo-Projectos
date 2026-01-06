@@ -1,0 +1,218 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f7f7f7, #e3e3e3);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  /* Flex Container */
+  .flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+  
+  /* Animação ao aproximar a coluna */
+  .container {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .container:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Formulários */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  label {
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  
+  input, select, button {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: all 0.3s ease;
+  }
+  
+  input:focus, select:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 8px rgba(74, 144, 226, 0.5);
+    transform: scale(1.02);
+  }
+  
+  /* Expansão do campo ao digitar */
+  input:not(:placeholder-shown) {
+    transform: scale(1.02);
+  }
+  
+  /* Select com efeito ao abrir */
+  select:active, select:focus-visible {
+    background-color: #eef6ff;
+  }
+  
+  /* Botões */
+  button {
+    background-color: #4a90e2;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+  }
+  
+  button:hover {
+    background-color: #3a7ac9;
+    transform: scale(1.03);
+  }
+  
+  /* Esconder div dinamicamente */
+  .hidden {
+    display: none;
+  }
+  
+  /* Mensagens */
+  .success {
+    color: green;
+    margin-top: 10px;
+  }
+  .error {
+    color: red;
+    margin-top: 10px;
+  }
+  
+  /* Tabela de duplicados */
+  #tabela-duplicados {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  #tabela-duplicados th, #tabela-duplicados td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+  }
+  
+  #tabela-duplicados th {
+    background-color: #4a90e2;
+    color: white;
+  }
+  
+  #tabela-duplicados tr:hover {
+    background-color: #f1f9ff;
+  }
+  
+  /* Animação de fade-in */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  
+  /* Responsivo */
+@media (max-width: 768px) {
+    .flex-container {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .container {
+      width: 90%;
+    }
+  
+    #tabela-duplicados th, #tabela-duplicados td {
+      font-size: 14px;
+      padding: 10px;
+    }
+  }
+  
+  /* Ícones opcionais (requer font-awesome) */
+  label::before {
+    content: "";
+    margin-right: 6px;
+    display: inline-block;
+    vertical-align: middle;
+    transition: transform 0.3s;
+  }
+  
+  label:hover::before {
+    transform: scale(1.2);
+  }
+  
+  /* Exemplo com ícones personalizados: Adicione classes específicas se quiser */
+  label[for="produto"]::before { content: "\f187"; font-family: "Font Awesome 5 Free"; font-weight: 900; }
+  label[for="quantidade"]::before { content: "\f0ce"; font-family: "Font Awesome 5 Free"; font-weight: 900; }
+  
+  /* Modo Escuro automático */
+  @media (prefers-color-scheme: dark) {
+    body {
+      background: linear-gradient(135deg, #1f1f1f, #2e2e2e);
+      color: #f0f0f0;
+    }
+  
+    .container {
+      background-color: #2a2a2a;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    }
+  
+    input, select, button {
+      background-color: #3a3a3a;
+      color: #f0f0f0;
+      border-color: #555;
+    }
+  
+    input:focus, select:focus {
+      box-shadow: 0 0 10px rgba(100, 160, 255, 0.5);
+    }
+  
+    button {
+      background-color: #5087e0;
+    }
+  
+    button:hover {
+      background-color: #3b6dbd;
+    }
+  
+    #tabela-duplicados {
+      background-color: #3a3a3a;
+      color: #f0f0f0;
+    }
+  
+    #tabela-duplicados th {
+      background-color: #3f6ec5;
+    }
+  
+    #tabela-duplicados tr:hover {
+      background-color: #4a4a4a;
+    }
+  }
+  

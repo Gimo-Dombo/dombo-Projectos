@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotações de Moedas</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        input {
+            width: 300px;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f4f4f4;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .no-results {
+            color: red;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cotações de Moedas em Relação ao USD</h1>
+
+    <input type="text" id="search" placeholder="Pesquise por código ou nome da moeda...">
+    <button id="refresh">Atualizar Cotações</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Código da Moeda</th>
+                <th>Nome da Moeda</th>
+                <th>Valor em relação ao USD</th>
+            </tr>
+        </thead>
+        <tbody id="currency-table">
+            <tr class="no-results">
+                <td colspan="3">Carregando dados...</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        // Mapeamento dos nomes das moedas (pode ser expandido conforme necessário)
+        const currencyNames = {
+            USD: "Dólar Americano",
+            EUR: "Euro",
+            MZN: "Metical",
+            BRL: "Real Brasileiro",
+            GBP: "Libra Esterlina",
+            JPY: "Iene Japonês"
+        };
+
+        // Função para formatar os valores numéricos
+        function formatValue(value) {
+            return value.toFixed(4);
+        }
+
+        // Função para buscar e exibir os dados
+        function fetchCurrencyData() {
+            $.ajax({
+                url: "https://api.coingecko.com/api/v3/exchange_rates",
+                method: "GET",
+                success: function (data) {
+                    const rates = data.rates;
+                    const tableBody = $("#currency-table");
+                    tableBody.empty();
+
+                    Object.entries(rates).forEach(([currency, rate]) => {
+                        const name = currencyNames[currency] || "Nome desconhecido";
+
+                        tableBody.append(`
+                            <tr>
+                                <td>${currency}</td>
+                                <td>${name}</td>
+                                <td>${formatValue(rate)}</td>
+                            </tr>
+                        `);
+                    });
+                },
+                error: function () {
+                    const tableBody = $("#currency-table");
+                    tableBody.html('<tr class="no-results"><td colspan="3">Erro ao carregar os dados. Tente novamente mais tarde.</td></tr>');
+                }
+            });
+        }
+
+        // Função para filtro dinâmico
+        function filterTable(query) {
+            const rows = $("#currency-table tr");
+            let visibleCount = 0;
+
+            rows.each(function () {
+                const rowText = $(this).text().toLowerCase();
+                const isVisible = rowText.includes(query);
+                $(this).toggle(isVisible);
+
+                if (isVisible) {
+                    visibleCount++;
+                }
+            });
+
+            // Exibe mensagem "sem resultados" se necessário
+            if (visibleCount === 0) {
+                $("#currency-table").html('<tr class="no-results"><td colspan="3">Nenhum resultado encontrado.</td></tr>');
+            }
+        }
+
+        // Evento para campo de busca
+        $("#search").on("input", function () {
+            const query = $(this).val().toLowerCase();
+            filterTable(query);
+        });
+
+        // Evento para atualizar manualmente
+        $("#refresh").on("click", function () {
+            fetchCurrencyData();
+        });
+
+        // Carrega os dados inicialmente
+        fetchCurrencyData();
+    </script>
+</body>
+</html>

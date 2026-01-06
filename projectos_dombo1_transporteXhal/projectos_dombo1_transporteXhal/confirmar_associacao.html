@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirmação de Associações</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Confirmação de Associações</h1>
+<table id="tabela-notificacoes">
+<thead>
+<tr>
+<th>Tipo de Associação</th>
+<th>Usuário</th>
+<th>Viatura</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<!-- Dados das notificações serão inseridos aqui -->
+</tbody>
+</table>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            var proprietario_id = 1; // Substitua pelo ID do proprietário logado
+
+            $.ajax({
+                type: 'GET',
+                url: 'get_notificacoes.php',
+                data: { proprietario_id: proprietario_id },
+                success: function(data) {
+                    var notificacoes = JSON.parse(data);
+                    notificacoes.forEach(function(notificacao) {
+                        $('#tabela-notificacoes tbody').append(
+'<tr>' +
+'<td>' + notificacao.tipo_associacao + '</td>' +
+'<td>' + notificacao.usuario_nome + '</td>' +
+'<td>' + notificacao.viatura_matricula + '</td>' +
+'<td>' +
+'<button class="aceitar" data-id="' + notificacao.id + '">Aceitar</button>' +
+'<button class="recusar" data-id="' + notificacao.id + '">Recusar</button>' +
+'</td>' +
+'</tr>'
+                        );
+                    });
+
+                    $('.aceitar').on('click', function() {
+                        var notificacao_id = $(this).data('id');
+                        $.ajax({
+                            type: 'POST',
+                            url: 'confirmar_associacao.php',
+                            data: { notificacao_id: notificacao_id, acao: 'aceitar' },
+                            success: function(response) {
+                                alert(response);
+                                location.reload();
+                            },
+                            error: function() {
+                                alert('Erro ao aceitar associação.');
+                            }
+                        });
+                    });
+
+                    $('.recusar').on('click', function() {
+                        var notificacao_id = $(this).data('id');
+                        $.ajax({
+                            type: 'POST',
+                            url: 'confirmar_associacao.php',
+                            data: { notificacao_id: notificacao_id, acao: 'recusar' },
+                            success: function(response) {
+                                alert(response);
+                                location.reload();
+                            },
+                            error: function() {
+                                alert('Erro ao recusar associação.');
+                            }
+                        });
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar notificações.');
+                }
+            });
+        });
+</script>
+</body>
+</html>

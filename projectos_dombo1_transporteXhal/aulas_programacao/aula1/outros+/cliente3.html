@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio do Dia - Restaurante</title>
+  <link rel="stylesheet" href="estilo7bbb2.css"> <!-- seu CSS principal -->
+  <style>
+    body {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      animation: gradientBG 20s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 30px;
+      color: #ffd700;
+    }
+
+    #lista_cardapio,
+    #lista_bar,
+    #lista_promocoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .item-cardapio {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 15px;
+      width: 30%;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .item-cardapio:hover {
+      transform: scale(1.03);
+    }
+
+    .item-cardapio img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .item-cardapio h3 {
+      margin-top: 10px;
+      color: #ffd700;
+    }
+
+    .item-cardapio p {
+      margin: 5px 0;
+    }
+
+    .item-cardapio del {
+      color: #ccc;
+      font-size: 0.9em;
+    }
+
+    #modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    #modal-content {
+      background-color: #1e1e2f;
+      padding: 20px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+
+    #modal-content img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    #modal-close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .item-cardapio {
+        width: 45%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .item-cardapio {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Cardápio do Dia</h1>
+  <div id="lista_cardapio"></div>
+
+  <h1>Menu do Bar</h1>
+  <div id="lista_bar"></div>
+
+  <h1>Promoções do Dia</h1>
+  <div id="lista_promocoes"></div>
+
+  <div id="modal">
+    <div id="modal-content">
+      <span id="modal-close">&times;</span>
+      <img id="modal-img" src="" alt="">
+      <h3 id="modal-nome"></h3>
+      <p id="modal-categoria"></p>
+      <p id="modal-descricao"></p>
+      <p id="modal-preco"></p>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $.ajax({
+        url: 'php/obter_cardapio.php',
+        method: 'GET',
+        dataType: 'json',
+        success: function (data) {
+          let html = '';
+          data.forEach(item => {
+            html += `
+              <div class="item-cardapio">
+                <img src="data:image/jpeg;base64,${item.imagem}" alt="${item.nome}" />
+                <h3>${item.nome}</h3>
+                <p><strong>Categoria:</strong> ${item.categoria}</p>
+                <p>${item.descricao}</p>
+                <p><strong>Preço:</strong> ${item.preco} MZN</p>
+              </div>
+            `;
+          });
+          $('#lista_cardapio').html(html);
+        },
+        error: function () {
+          $('#lista_cardapio').html('<p>Erro ao carregar o cardápio.</p>');
+        }
+      });
+
+      $.ajax({
+        url: 'php/obter_cardapioBar.php',
+        method: 'GET',
+        dataType: 'json',
+        success: function (data) {
+          let html = '';
+          data.forEach(item => {
+            html += `
+              <div class="item-cardapio">
+                <img src="data:image/jpeg;base64,${item.imagem}" alt="${item.nome}" />
+                <h3>${item.nome}</h3>
+                <p><strong>Categoria:</strong> ${item.categoria}</p>
+                <p>${item.descricao}</p>
+                <p><strong>Preço:</strong> ${item.preco} MZN</p>
+              </div>
+            `;
+          });
+          $('#lista_bar').html(html);
+        },
+        error: function () {
+          $('#lista_bar').html('<p>Erro ao carregar o cardápio do Bar.</p>');
+        }
+      });
+
+      $.ajax({
+        url: 'php/obter_promocoes.php',
+        method: 'GET',
+        dataType: 'json',
+        success: function (data) {
+          let html = '';
+          data.forEach(item => {
+            html += `
+              <div class="item-cardapio">
+                <img src="data:image/jpeg;base64,${item.imagem}" alt="${item.nome}" />
+                <h3>${item.nome}</h3>
+                <p><strong>Categoria:</strong> ${item.categoria}</p>
+                <p>${item.descricao}</p>
+                <p><strong>Preço Promocional:</strong> ${item.preco_promocional} MZN</p>
+                <p><del>Preço Original: ${item.preco_original} MZN</del></p>
+              </div>
+            `;
+          });
+          $('#lista_promocoes').html(html);
+        },
+        error: function () {
+          $('#lista_promocoes').html('<p>Erro ao carregar as promoções.</p>');
+        }
+      });
+    });
+
+    $(document).on('click', '.item-cardapio', function () {
+      const imgSrc = $(this).find('img').attr('src');
+      const nome = $(this).find('h3').text();
+      const categoria = $(this).find('p').eq(0).text();
+      const descricao = $(this).find('p').eq(1).text();
+      const preco = $(this).find('p').eq(2).text();
+
+      $('#modal-img').attr('src', imgSrc);
+      $('#modal-nome').text(nome);
+      $('#modal-categoria').text(categoria);
+      $('#modal-descricao').text(descricao);
+      $('#modal-preco').text(preco);
+
+      $('#modal').fadeIn();
+    });
+
+    $('#modal-close, #modal').on('click', function (e) {
+      if (e.target.id === 'modal' || e.target.id === 'modal-close') {
+        $('#modal').fadeOut();
+      }
+    });
+  </script>
+</body>
+</html>

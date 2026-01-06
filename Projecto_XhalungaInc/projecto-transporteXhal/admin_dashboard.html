@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Principal</title>
+    <link rel="stylesheet" href="style11.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>Dashboard Principal - Admin</h1>
+        </header>
+        <div class="content">
+            <aside class="sidebar">
+                <nav>
+                    <ul>
+                        <li><a href="#usuarios">Usuários</a></li>
+                        <li><a href="#veiculos">Veículos</a></li>
+                        <li><a href="#estatisticas">Estatísticas</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main>
+                <section id="estatisticas">
+                    <h2>Estatísticas Gerais</h2>
+                    <canvas id="graficoUsuarios"></canvas>
+                </section>
+                <section id="usuarios">
+                    <h2>Gestão de Usuários</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Nome</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaUsuarios"></tbody>
+                    </table>
+                </section>
+                <section id="veiculos">
+                    <h2>Relatório de Veículos</h2>
+                    <div id="relatorioVeiculos"></div>
+                </section>
+                
+                
+<section id="usuarios">
+    <h2>Gestão de Usuários</h2>
+    <input type="text" id="filtroUsuario" placeholder="Filtrar por nome...">
+    <button onclick="filtrarUsuarios()">Filtrar</button>
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Nome</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="listaUsuarios"></tbody>
+    </table>
+</section>
+
+<section id="reclamacoes">
+    <h2>Gestão de Reclamações</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Passageiro</th>
+                <th>Motorista</th>
+                <th>Data</th>
+                <th>Descrição</th>
+            </tr>
+        </thead>
+        <tbody id="listaReclamacoes"></tbody>
+    </table>
+</section>
+
+
+<!-- para admin_dashboard do proprietario    -->
+<section id="veiculos">
+    <h2>Relatório de Veículos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Modelo</th>
+                <th>Status</th>
+                <th>Última Manutenção</th>
+            </tr>
+        </thead>
+        <tbody id="relatorioVeiculos"></tbody>
+    </table>
+</section>
+
+<section id="viagens">
+    <h2>Relatório de Viagens</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Motorista</th>
+                <th>Data</th>
+                <th>Ponto de Partida</th>
+                <th>Ponto de Chegada</th>
+                <th>Feedback</th>
+            </tr>
+        </thead>
+        <tbody id="listaViagens"></tbody>
+    </table>
+</section>
+
+<section id="estatisticas">
+    <h2>Estatísticas do Sistema</h2>
+    <canvas id="graficoViagens" width="400" height="200"></canvas>
+    <canvas id="graficoReclamacoes" width="400" height="200"></canvas>
+</section>
+
+                
+            </main>
+        </div>
+    </div>
+    
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <script>
+        $(document).ready(function() {
+            // Buscar estatísticas
+            $.ajax({
+                url: 'api/admin_dashboard.php',
+                type: 'GET',
+                success: function(response) {
+                    if (response.status === "sucesso") {
+                        const dados = response.dados;
+
+                        // Gráfico de usuários
+                        const ctx = document.getElementById('graficoUsuarios').getContext('2d');
+                        new Chart(ctx, {
+                            type: 'pie',
+                            data: {
+                                labels: ['Motoristas', 'Cobradores', 'Passageiros'],
+                                datasets: [{
+                                    data: [dados.motoristas, dados.cobradores, dados.passageiros],
+                                    backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56'],
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                plugins: {
+                                    legend: {
+                                        position: 'top',
+                                    }
+                                }
+                            }
+                        });
+                    } else {
+                        alert(response.mensagem);
+                    }
+                },
+                error: function() {
+                    alert('Erro ao carregar dados.');
+                }
+            });
+
+            // Listagem de usuários (mock para exemplo)
+            $("#listaUsuarios").html(`
+                <tr>
+                    <td>Motorista</td>
+                    <td>João Silva</td>
+                    <td>Ativo</td>
+                    <td><button>Editar</button> <button>Desativar</button></td>
+                </tr>
+                <tr>
+                    <td>Cobrador</td>
+                    <td>Maria Santos</td>
+                    <td>Inativo</td>
+                    <td><button>Editar</button> <button>Ativar</button></td>
+                </tr>
+            `);
+
+            // Relatório de veículos (mock para exemplo)
+            $("#relatorioVeiculos").html(`
+                <p>Total de veículos: 10</p>
+                <p>Em manutenção: 2</p>
+                <p>Ativos: 8</p>
+            `);
+        });
+        
+        
+function filtrarUsuarios() {
+        const filtro = $("#filtroUsuario").val();
+        $.ajax({
+            url: 'api/listar_usuarios.php',
+            type: 'GET',
+            success: function(response) {
+                if (response.status === "sucesso") {
+                    let usuarios = response.usuarios;
+                    if (filtro) {
+                        usuarios = usuarios.filter(usuario => usuario.nome.toLowerCase().includes(filtro.toLowerCase()));
+                    }
+                    atualizarListaUsuarios(usuarios);
+                } else {
+                    alert(response.mensagem);
+                }
+            },
+            error: function() {
+                alert('Erro ao carregar dados.');
+            }
+        });
+    }
+
+    function atualizarListaUsuarios(usuarios) {
+        const tabela = $("#listaUsuarios");
+        tabela.empty();
+        usuarios.forEach(usuario => {
+            tabela.append(`
+                <tr>
+                    <td>${usuario.tipo_usuario}</td>
+                    <td>${usuario.nome}</td>
+                    <td>${usuario.status}</td>
+                    <td>
+                        <button onclick="editarUsuario(${usuario.id}, '${usuario.status}')">Alterar Status</button>
+                    </td>
+                </tr>
+            `);
+        });
+    }
+
+    function editarUsuario(usuarioId, statusAtual) {
+        const novoStatus = statusAtual === 'Ativo' ? 'Inativo' : 'Ativo';
+        $.ajax({
+            url: 'api/editar_usuario.php',
+            type: 'POST',
+            data: {
+                usuario_id: usuarioId,
+                status: novoStatus
+            },
+            success: function(response) {
+                if (response.status === "sucesso") {
+                    alert(response.mensagem);
+                    filtrarUsuarios(); // Recarregar a lista
+                } else {
+                    alert(response.mensagem);
+                }
+            },
+            error: function() {
+                alert('Erro ao editar o usuário.');
+            }
+        });
+    }
+
+    // Carregar usuários ao abrir a página
+    $(document).ready(function() {
+        filtrarUsuarios();
+    });
+        
+  $(document).ready(function() {
+        $.ajax({
+            url: 'api/relatorio_veiculos.php',
+            type: 'GET',
+            success: function(response) {
+                if (response.status === "sucesso") {
+                    const veiculos = response.veiculos;
+                    let tabela = $("#relatorioVeiculos");
+                    tabela.empty();
+                    veiculos.forEach(veiculo => {
+                        tabela.append(`
+                            <tr>
+                                <td>${veiculo.modelo}</td>
+                                <td>${veiculo.status}</td>
+                                <td>${veiculo.data_manutencao ? veiculo.data_manutencao : 'Nenhuma'}</td>
+                            </tr>
+                        `);
+                    });
+                } else {
+                    alert(response.mensagem);
+                }
+            },
+            error: function() {
+                alert('Erro ao carregar dados.');
+            }
+        });
+    });
+        
+$(document).ready(function() {
+        $.ajax({
+            url: 'api/listar_reclamacoes.php',
+            type: 'GET',
+            success: function(response) {
+                if (response.status === "sucesso") {
+                    const reclamacoes = response.reclamacoes;
+                    let tabela = $("#listaReclamacoes");
+                    tabela.empty();
+                    reclamacoes.forEach(reclamacao => {
+                        tabela.append(`
+                            <tr>
+                                <td>${reclamacao.passageiro}</td>
+                                <td>${reclamacao.motorista}</td>
+                                <td>${reclamacao.data}</td>
+                                <td>${reclamacao.descricao}</td>
+                            </tr>
+                        `);
+                    });
+                } else {
+                    alert(response.mensagem);
+                }
+            },
+            error: function() {
+                alert('Erro ao carregar reclamações.');
+            }
+        });
+    });
+    
+ $(document).ready(function() {
+        $.ajax({
+            url: 'api/listar_viagens.php',
+            type: 'GET',
+            success: function(response) {
+                if (response.status === "sucesso") {
+                    const viagens = response.viagens;
+                    let tabela = $("#listaViagens");
+                    tabela.empty();
+                    viagens.forEach(viagem => {
+                        tabela.append(`
+                            <tr>
+                                <td>${viagem.motorista}</td>
+                                <td>${viagem.data}</td>
+                                <td>${viagem.ponto_partida}</td>
+                                <td>${viagem.ponto_chegada}</td>
+                                <td>${viagem.feedback}</td>
+                            </tr>
+                        `);
+                    });
+                } else {
+                    alert(response.mensagem);
+                }
+            },
+            error: function() {
+                alert('Erro ao carregar viagens.');
+            }
+        });
+    });
+    
+    // Exemplo de gráfico de viagens
+    $.ajax({
+        url: 'api/listar_viagens.php',
+        type: 'GET',
+        success: function(response) {
+            if (response.status === "sucesso") {
+                const viagens = response.viagens;
+                const meses = {};
+                viagens.forEach(viagem => {
+                    const mes = new Date(viagem.data).getMonth();
+                    meses[mes] = (meses[mes] || 0) + 1;
+                });
+
+                const dadosViagens = Object.values(meses);
+
+                const ctx = document.getElementById('graficoViagens').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+                        datasets: [{
+                            label: 'Viagens por Mês',
+                            data: dadosViagens,
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+        },
+        error: function() {
+            alert('Erro ao carregar dados de viagens.');
+        }
+    });
+
+    // Exemplo de gráfico de reclamações
+    $.ajax({
+        url: 'api/listar_reclamacoes.php',
+        type: 'GET',
+        success: function(response) {
+            if (response.status === "sucesso") {
+                const reclamacoes = response.reclamacoes;
+                const meses = {};
+                reclamacoes.forEach(reclamacao => {
+                    const mes = new Date(reclamacao.data).getMonth();
+                    meses[mes] = (meses[mes] || 0) + 1;
+                });
+
+                const dadosReclamacoes = Object.values(meses);
+
+                const ctx = document.getElementById('graficoReclamacoes').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+                        datasets: [{
+                            label: 'Reclamações por Mês',
+                            data: dadosReclamacoes,
+                            fill: false,
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            tension: 0.1
+                        }]
+                    }
+                });
+            }
+        },
+        error: function() {
+            alert('Erro ao carregar dados de reclamações.');
+        }
+    });
+        
+    </script>
+</body>
+</html>

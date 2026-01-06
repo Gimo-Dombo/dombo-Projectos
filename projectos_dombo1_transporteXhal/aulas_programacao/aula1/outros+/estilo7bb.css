@@ -1,0 +1,190 @@
+/* Fundo animado com gradiente */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    background-size: 400% 400%;
+    color: #fff;
+    animation: gradientBG 20s ease infinite;
+    display: flex;
+  }
+  
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center; /* ou space-between, conforme desejado */
+    align-items: flex-start;
+  }
+ 
+  
+  .item-cardapio {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 15px;
+    width: 30%; /* 3 por linha com espaço */
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    color: #fff;
+  }
+  
+  .item-cardapio img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  
+  .item-cardapio h3 {
+    margin-top: 10px;
+    color: #ffd700;
+  }
+  
+  .item-cardapio p {
+    margin: 5px 0;
+  }
+    
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+    
+  }
+  
+  /* Sidebar */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    background: #111;
+    padding: 20px;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+  }
+  
+  .sidebar .logo {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: #ffd700;
+  }
+  
+  .sidebar nav a {
+    color: #eee;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 4px 0;
+    display: block;
+    transition: 0.3s;
+  }
+  
+  .sidebar nav a:hover {
+    background: #333;
+    color: #ffd700;
+  }
+  
+  /* Conteúdo Principal */
+  .conteudo {
+    margin-left: 260px;
+    padding: 30px;
+    flex: 1;
+  }
+  
+  h2 {
+    text-align: center;
+    color: #ffd700;
+    margin-bottom: 20px;
+  }
+  
+  section {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  }
+  
+  label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    color: #ffd700;
+  }
+  
+  input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 15px;
+  }
+  
+  input:focus, select:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.25);
+  }
+  
+  .botoes {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  button {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #ffd700, #ffcc00);
+    color: #222;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button i {
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+  }
+  
+  button:hover i {
+    transform: rotate(10deg) scale(1.1);
+  }
+  
+  
+  button:hover {
+    background: linear-gradient(135deg, #ffea00, #ffd700);
+    transform: scale(1.05);
+  }
+  
+  /* Tabela */
+  table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    color:
+   #fff;
+  }
+  

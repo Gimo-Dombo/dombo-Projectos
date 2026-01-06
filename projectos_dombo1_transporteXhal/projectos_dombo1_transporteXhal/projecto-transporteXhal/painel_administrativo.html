@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Painel Administrativo</h1>
+        <hr>
+
+        <!-- Tabelas para Visualizar Usuários -->
+        <div>
+            <h3>Usuários Cadastrados</h3>
+            <div id="usuarios">
+                <!-- Tabelas serão geradas aqui via AJAX -->
+            </div>
+        </div>
+        <hr>
+
+        <!-- Tabela de Atividades -->
+        <div>
+            <h3>Atividades do Sistema</h3>
+            <table class="table table-striped" id="atividadesTabela">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Usuário</th>
+                        <th>Atividade</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Atividades carregadas dinamicamente -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        $(document).ready(function () {
+            // Carregar usuários
+            carregarUsuarios();
+
+            // Carregar atividades
+            carregarAtividades();
+
+            function carregarUsuarios() {
+                $.ajax({
+                    url: "carregar_usuarios.php",
+                    method: "GET",
+                    dataType: "json",
+                    success: function (response) {
+                        let html = '';
+                        const categorias = ['proprietario', 'motorista', 'cobrador', 'passageiro'];
+
+                        categorias.forEach(categoria => {
+                            html += `<h4>${categoria.charAt(0).toUpperCase() + categoria.slice(1)}s</h4>`;
+                            html += `<table class="table table-bordered"><thead>
+                                <tr><th>ID</th><th>Nome</th><th>Email</th><th>Ações</th></tr>
+                            </thead><tbody>`;
+                            response.filter(user => user.categoria === categoria).forEach(user => {
+                                html += `<tr>
+                                    <td>${user.id}</td>
+                                    <td>${user.nome}</td>
+                                    <td>${user.email}</td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm editar-usuario" data-id="${user.id}">Editar</button>
+                                        <button class="btn btn-danger btn-sm remover-usuario" data-id="${user.id}">Remover</button>
+                                    </td>
+                                </tr>`;
+                            });
+                            html += '</tbody></table>';
+                        });
+
+                        $('#usuarios').html(html);
+                    },
+                    error: function () {
+                        alert("Erro ao carregar usuários!");
+                    }
+                });
+            }
+
+            function carregarAtividades() {
+                $.ajax({
+                    url: "carregar_atividades.php",
+                    method: "GET",
+                    dataType: "json",
+                    success: function (response) {
+                        let html = '';
+                        response.forEach((atividade, index) => {
+                            html += `<tr>
+                                <td>${index + 1}</td>
+                                <td>${atividade.usuario_nome}</td>
+                                <td>${atividade.atividade}</td>
+                                <td>${atividade.data_atividade}</td>
+                            </tr>`;
+                        });
+                        $('#atividadesTabela tbody').html(html);
+                    },
+                    error: function () {
+                        alert("Erro ao carregar atividades!");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Passageiros</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<main>
+<section>
+<h1>Cadastro de Passageiros</h1>
+<form id="form-cadastro-passageiro" method="POST" action="cadastro_passageiro.php">
+<label for="usuario_id">Usuário:</label>
+<select id="usuario_id" name="usuario_id"></select>
+
+<label for="rota_id">Rota:</label>
+<select id="rota_id" name="rota_id"></select>
+
+<label for="nova_rota">Nova Rota:</label>
+<input type="text" id="nova_rota" name="nova_rota" placeholder="Partida - Destino">
+
+<button type="submit">Cadastrar</button>
+</form>
+</section>
+</main>
+<script>
+        $(document).ready(function() {
+            // Carregar opções de usuários dinamicamente
+            $.ajax({
+                type: 'GET',
+                url: 'get_usuarios.php',
+                success: function(data) {
+                    var usuarios = JSON.parse(data);
+                    usuarios.forEach(function(usuario) {
+                        $('#usuario_id').append('<option value="' + usuario.id + '">' + usuario.nome + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar usuários.');
+                }
+            });
+
+            // Carregar opções de rotas dinamicamente
+            $.ajax({
+                type: 'GET',
+                url: 'get_rotas.php',
+                success: function(data) {
+                    var rotas = JSON.parse(data);
+                    rotas.forEach(function(rota) {
+                        $('#rota_id').append('<option value="' + rota.id + '">' + rota.partida + ' - ' + rota.destino + '</option>');
+                    });
+                },
+                error: function() {
+                    alert('Erro ao carregar rotas.');
+                }
+            });
+
+            // Submeter formulário de cadastro de passageiro
+            $('#form-cadastro-passageiro').on('submit', function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'cadastro_passageiro.php',
+                    data: formData,
+                    success: function(response) {
+                        alert(response);
+                    },
+                    error: function() {
+                        alert('Erro ao cadastrar passageiro.');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

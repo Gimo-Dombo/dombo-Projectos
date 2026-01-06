@@ -1,0 +1,156 @@
+/* Estilos Globais */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #004183; /* Fundo mais claro */
+    color: #333;
+}
+
+/* Estilos do Container Principal */
+.container {
+    max-width: 1000px; /* Aumenta a largura do container */
+    margin: 40px auto; /* Margem mais ampla */
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+/* Estilos do Cabeçalho */
+h1, h2 {
+    text-align: center;
+    color: #1e2a47;
+    margin-bottom: 20px;
+}
+
+/* Estilos para o Menu */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Ajusta melhor os itens do menu */
+    gap: 20px;
+    justify-items: stretch; /* Preenche o espaço disponível */
+    margin-top: 30px;
+}
+
+/* Links do Menu */
+a {
+    text-decoration: none;
+    padding: 15px 20px;
+    font-weight: bold;
+    font-size: 16px;
+    color: #ffffff;
+    background: #1976d2;
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: block; /* Faz com que o link ocupe toda a largura disponível */
+    box-sizing: border-box;
+}
+
+/* Efeito de Hover nos Links */
+a:hover {
+    background: #1565c0;
+    transform: scale(1.05);
+}
+
+/* Estilo para Link Voltar */
+a.voltar {
+    background: #757575;
+}
+
+a.voltar:hover {
+    background: #616161;
+}
+
+/* Estilos para Mensagens */
+.mensagem {
+    background-color: #1976d2;
+    color: #ffffff;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+/* Estilo para o Rodapé (caso necessário) */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #1e2a47;
+    color: white;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
+
+/* Media Queries para dispositivos menores */
+@media (max-width: 767px) {
+    .container {
+        padding: 20px; /* Menos espaçamento em telas menores */
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr; /* Coluna única em telas pequenas */
+        gap: 10px;
+    }
+
+    a {
+        font-size: 14px; /* Texto menor em telas pequenas */
+        padding: 12px;
+    }
+}
+/* Estilos para a Tabela */
+/* Estilos para a Tabela */
+.tabela-historico {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #f4f6f9; /* Fundo claro para a tabela */
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #1976d2;  /* Cor de fundo para o cabeçalho */
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #e3f2fd;  /* Cor de fundo alternada nas linhas */
+}
+
+tr:nth-child(odd) {
+    background-color: #ffffff;  /* Cor de fundo alternada nas linhas */
+}
+
+/* Estilo para o Link Voltar */
+a.voltar {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #1976d2;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+a.voltar:hover {
+    background-color: #1565c0;
+}

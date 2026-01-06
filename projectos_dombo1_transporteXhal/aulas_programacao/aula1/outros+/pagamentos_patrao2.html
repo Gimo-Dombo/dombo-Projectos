@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Pagamentos - Patrão</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body { font-family: Arial; background: linear-gradient(to right, #1f4037, #99f2c8); color: #fff; padding: 20px; }
+    select, button, input { padding: 10px; margin: 5px; }
+    .resultado, .historico, .totais { background: #fff; color: #000; padding: 15px; border-radius: 10px; margin-top: 15px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <h2>Painel de Pagamentos - Acesso Exclusivo do Patrão</h2>
+
+  <!-- Filtro por cargo -->
+  <label for="cargo">Filtrar por Cargo:</label>
+  <select id="cargo">
+    <option value="">Todos</option>
+    <option value="gerente">Gerente</option>
+    <option value="funcionario-plus">Funcionário Plus</option>
+    <option value="funcionario-balcao">Funcionário Balcão</option>
+  </select>
+
+  <label for="funcionario">Selecionar Funcionário:</label>
+  <select id="funcionario"></select>
+  <button id="calcular">Calcular Pagamento</button>
+
+  <div class="resultado hidden">
+    <h3>Resumo do Pagamento</h3>
+    <p id="salario_mensal"></p>
+    <p id="adicional_noturno"></p>
+    <p id="decimo_terceiro"></p>
+    <p id="ferias"></p>
+    <button id="confirmar_pagamento">Confirmar Pagamento</button>
+    <button id="liberar_ferias">Liberar Férias</button>
+    <button id="exportar_pdf">Exportar PDF</button>
+  </div>
+
+  <div class="totais hidden">
+    <h3>Total de Pagamentos no Mês</h3>
+    <p id="total_pagamentos"></p>
+  </div>
+
+  <div class="historico hidden">
+    <h3>Histórico de Pagamentos</h3>
+    <ul id="lista_historico"></ul>
+  </div>
+
+  <script>
+    function carregarFuncionarios(cargo = "") {
+      $('#funcionario').empty();
+      $.getJSON("php1/buscar_funcionario.php", { cargo: cargo }, function(data) {
+        $.each(data, function(index, item) {
+          $('#funcionario').append('<option value="'+item.id+'">'+item.nome+'</option>');
+        });
+      });
+    }
+
+    $(document).ready(function () {
+      carregarFuncionarios();
+
+      // Atualizar lista ao mudar cargo
+      $('#cargo').change(function () {
+        carregarFuncionarios($(this).val());
+      });
+
+      $('#calcular').click(function () {
+        let id = $('#funcionario').val();
+
+        $.ajax({
+          url: 'php1/calcular_pagamentos.php',
+          method: 'POST',
+          data: { id_funcionario: id },
+          dataType: 'json',
+          success: function (res) {
+            $('.resultado').show();
+            $('#salario_mensal').text("Salário Mensal: " + res.salario_mensal + " MZN");
+            $('#adicional_noturno').text("Adicional Noturno: " + res.adicional_noturno + " MZN");
+            $('#decimo_terceiro').text("Décimo Terceiro: " + res.decimo_terceiro + " MZN");
+            $('#ferias').text("Férias: " + res.ferias + " MZN");
+
+            $('#confirmar_pagamento').off().click(function () {
+              $.post('php1/confirmar_pagamento.php', { id_funcionario: id }, function(resp) {
+                alert(resp.mensagem);
+              }, 'json');
+            });
+
+            $('#liberar_ferias').off().click(function () {
+              $.post('php1/liberar_ferias.php', { id_funcionario: id }, function(resp) {
+                alert(resp.mensagem);
+              }, 'json');
+            });
+
+            $('#exportar_pdf').off().click(function () {
+              alert('📄 Exportar PDF: Funcionalidade em desenvolvimento...');
+              // Poderia acionar um backend que gera o PDF (ex: PHP + dompdf)
+            });
+          }
+        });
+
+        // Buscar total de pagamentos
+        $.post('php1/total_pagamentos.php', { id_funcionario: id }, function(resp) {
+          $('.totais').show();
+          $('#total_pagamentos').text(resp.total + " MZN");
+        }, 'json');
+
+        // Buscar histórico
+        $.post('php1/historico_pagamentos.php', { id_funcionario: id }, function(resp) {
+          $('.historico').show();
+          $('#lista_historico').empty();
+          $.each(resp.historico, function(i, pagamento) {
+            $('#lista_historico').append('<li>' + pagamento.data + ' - ' + pagamento.valor + ' MZN</li>');
+          });
+        }, 'json');
+      });
+    });
+  </script>
+
+</body>
+</html>

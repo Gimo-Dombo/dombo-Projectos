@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotações de Moedas</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Link para o Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Cotações de Moedas em relação ao USD</h1>
+        
+        <!-- Campo de pesquisa com ícone dentro -->
+        <div class="search-container">
+            <input type="text" id="search" placeholder="     Pesquisar por código ou nome da moeda" />
+                  <i class="fas fa-search" id="search-icon"></i>
+        </div>
+        
+        <!-- Botão para atualizar a tabela -->
+        <button id="refresh" class="btn-refresh">Atualizar cotações</button>
+
+        <!-- Tabela para exibição das cotações -->
+        <table id="currencyTable">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nome</th>
+                    <th>Valor em relação ao USD</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Dados serão inseridos aqui via jQuery -->
+            </tbody>
+        </table>
+
+        <!-- Mensagem de erro -->
+        <p id="noResults" style="display:none;">Nenhuma moeda encontrada para o filtro aplicado.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

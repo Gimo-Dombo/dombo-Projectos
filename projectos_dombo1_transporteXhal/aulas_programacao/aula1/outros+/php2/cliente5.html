@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Restaurante</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const secções = {
+        dashboard: document.getElementById("sec-dashboard"),
+        pedidos: document.getElementById("sec-pedidos"),
+        estoque: document.getElementById("sec-estoque"),
+        funcionarios: document.getElementById("sec-funcionarios"),
+        cardapio: document.getElementById("sec-cardapio")
+      };
+
+      function mostrarSecao(secaoId) {
+        for (let id in secções) {
+          secções[id].style.display = "none";
+        }
+        secções[secaoId].style.display = "block";
+      }
+
+      document.querySelectorAll("nav a").forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const alvo = e.target.getAttribute("data-target");
+          mostrarSecao(alvo);
+        });
+      });
+
+      mostrarSecao("dashboard"); // Exibe dashboard por padrão
+
+      // Exemplo de fetch de dados
+      fetch("obter_estatisticas.php")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("pedidos").innerText = data.pedidos;
+          document.getElementById("receita").innerText = data.receita + " MZN";
+          document.getElementById("clientes").innerText = data.clientes;
+        });
+
+      fetch("obter_pedidos.php")
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.getElementById("tabela-pedidos");
+          data.forEach(pedido => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td class="py-2">${pedido.nome_cliente}</td>
+              <td>${pedido.item}</td>
+              <td><span class="font-semibold text-green-600">${pedido.estado}</span></td>
+              <td>${pedido.data_pedido}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        });
+    });
+  </script>
+</head>
+<body class="bg-gray-100 flex h-screen">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-md px-6 py-4 flex flex-col">
+    <h2 class="text-2xl font-bold text-green-600 mb-6">Restaurante</h2>
+    <nav class="flex flex-col gap-4 text-gray-700">
+      <a href="#" data-target="dashboard" class="hover:text-green-600">🏠 Dashboard</a>
+      <a href="#" data-target="cardapio" class="hover:text-green-600">🍽️ Cardápio</a>
+      <a href="#" data-target="pedidos" class="hover:text-green-600">🧾 Pedidos</a>
+      <a href="#" data-target="estoque" class="hover:text-green-600">📦 Estoque</a>
+      <a href="#" data-target="funcionarios" class="hover:text-green-600">👥 Funcionários</a>
+    </nav>
+  </aside>
+
+  <!-- Conteúdo -->
+  <main class="flex-1 p-8 overflow-auto space-y-8">
+
+    <!-- Seção: Dashboard -->
+    <section id="sec-dashboard">
+      <h1 class="text-3xl font-bold mb-6 text-gray-800">Painel de Controle</h1>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-xl p-6 shadow">
+          <h2 class="text-lg font-semibold text-gray-600">Pedidos do Dia</h2>
+          <p class="text-3xl font-bold text-green-600 mt-2" id="pedidos">...</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow">
+          <h2 class="text-lg font-semibold text-gray-600">Receita (MZN)</h2>
+          <p class="text-3xl font-bold text-green-600 mt-2" id="receita">...</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow">
+          <h2 class="text-lg font-semibold text-gray-600">Clientes Atendidos</h2>
+          <p class="text-3xl font-bold text-green-600 mt-2" id="clientes">...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção: Pedidos -->
+    <section id="sec-pedidos" style="display:none;">
+      <h2 class="text-2xl font-bold mb-4">Pedidos Recentes</h2>
+      <table class="w-full text-left bg-white rounded-xl shadow p-6">
+        <thead>
+          <tr class="text-gray-500 border-b">
+            <th class="py-2">Cliente</th>
+            <th>Pedido</th>
+            <th>Status</th>
+            <th>Hora</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-pedidos"></tbody>
+      </table>
+    </section>
+
+    <!-- Seção: Estoque -->
+    <section id="sec-estoque" style="display:none;">
+      <h2 class="text-2xl font-bold mb-4">Gestão de Estoque</h2>
+      <p class="text-gray-600">Exemplo: Listagem de produtos no estoque.</p>
+      <!-- Pode ser substituído por fetch PHP -->
+      <ul class="mt-4 space-y-2">
+        <li class="bg-white p-4 rounded shadow">🍅 Tomate - 20 unidades</li>
+        <li class="bg-white p-4 rounded shadow">🥩 Carne - 15 kg</li>
+        <li class="bg-white p-4 rounded shadow">🍞 Pão - 50 unidades</li>
+      </ul>
+    </section>
+
+    <!-- Seção: Funcionários -->
+    <section id="sec-funcionarios" style="display:none;">
+      <h2 class="text-2xl font-bold mb-4">Funcionários</h2>
+      <p class="text-gray-600">Lista de funcionários com cargo e turno.</p>
+      <!-- Substituir por fetch PHP -->
+      <ul class="mt-4 space-y-2">
+        <li class="bg-white p-4 rounded shadow">👨‍🍳 João - Cozinheiro (Manhã)</li>
+        <li class="bg-white p-4 rounded shadow">👩‍🍳 Maria - Garçonete (Noite)</li>
+        <li class="bg-white p-4 rounded shadow">🧼 Carlos - Limpeza (Tarde)</li>
+      </ul>
+    </section>
+
+    <!-- Seção: Cardápio -->
+    <section id="sec-cardapio" style="display:none;">
+      <h2 class="text-2xl font-bold mb-4">Cardápio do Dia</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <!-- Exemplo de pratos -->
+        <div class="bg-white p-4 rounded shadow">
+          <h3 class="text-lg font-semibold">Frango Grelhado</h3>
+          <p class="text-sm text-gray-600">Acompanhado com batatas fritas</p>
+        </div>
+        <div class="bg-white p-4 rounded shadow">
+          <h3 class="text-lg font-semibold">Salada Tropical</h3>
+          <p class="text-sm text-gray-600">Com frutas frescas da estação</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

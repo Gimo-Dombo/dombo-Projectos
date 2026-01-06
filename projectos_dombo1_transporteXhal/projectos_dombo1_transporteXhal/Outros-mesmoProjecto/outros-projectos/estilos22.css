@@ -1,0 +1,112 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header.top-bar {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header.top-bar h1 {
+    font-size: 24px;
+}
+
+header.top-bar .user-info {
+    display: flex;
+    align-items: center;
+}
+
+header.top-bar .user-info span {
+    margin-right: 10px;
+}
+
+header.top-bar .user-info a {
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 10px;
+    background-color: #ff6347;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+header.top-bar .user-info a:hover {
+    background-color: #ff4500;
+}
+
+.main-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+aside.sidebar {
+    background-color: #333;
+    color: #fff;
+    width: 250px;
+    padding: 20px;
+    transition: width 0.3s;
+}
+
+aside.sidebar ul {
+    list-style: none;
+}
+
+aside.sidebar ul li {
+    margin-bottom: 10px;
+}
+
+aside.sidebar ul li a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    background-color: #444;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+aside.sidebar ul li a:hover {
+    background-color: #555;
+}
+
+main.content {
+    flex: 1;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    aside.sidebar {
+        width: 100%;
+        order: 2;
+    }
+
+    main.content {
+        order: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    header.top-bar h1 {
+        font-size: 18px;
+    }
+
+    header.top-bar .user-info a {
+        padding: 5px;
+    }
+
+    aside.sidebar ul li a {
+        padding: 8px;
+    }
+}
